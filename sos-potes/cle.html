@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>SOS Potes · Clé de sécurité</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #121417; color: #e9ebee; font: 16px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; padding: 28px 16px; }
+  main { width: 100%; max-width: 440px; }
+  .marque { font-size: 14px; color: #9aa1ab; margin: 0 0 18px; }
+  h1 { font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 650; }
+  p { margin: 0 0 14px; color: #c3c8d0; }
+  .carte { background: #1b1e23; border: 1px solid #2c3037; border-radius: 10px; padding: 16px; margin: 0 0 16px; }
+  .nombre { font: 650 40px/1.1 ui-monospace, Consolas, monospace; letter-spacing: 6px; color: #fff; margin: 4px 0 8px; }
+  .petit { font-size: 14px; color: #9aa1ab; margin: 0; }
+  label { display: block; font-size: 14px; color: #9aa1ab; margin: 0 0 6px; }
+  input { width: 100%; background: #121417; color: #e9ebee; border: 1px solid #3a3f48; border-radius: 8px; padding: 11px 12px; font: inherit; margin: 0 0 16px; }
+  input:focus, button:focus-visible { outline: 2px solid #7fb0ff; outline-offset: 2px; }
+  button { width: 100%; border: 0; border-radius: 8px; padding: 14px 16px; font: 600 16px/1.2 inherit; cursor: pointer; background: #d8343b; color: #fff; }
+  button:disabled { background: #3a3f48; color: #9aa1ab; cursor: default; }
+  button.autre { background: #2c3037; color: #e9ebee; margin-top: 10px; }
+  .erreur { color: #ff9c9c; }
+  .codes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; font: 600 17px/1.2 ui-monospace, Consolas, monospace; }
+  .codes li { background: #121417; border: 1px solid #2c3037; border-radius: 6px; padding: 9px 6px; text-align: center; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="marque">SOS Potes</p>
+
+  <section id="attente">
+    <h1>Un instant</h1>
+    <p>La page prépare ta clé de sécurité.</p>
+  </section>
+
+  <section id="vide" hidden>
+    <h1>Cette page s'ouvre depuis l'appli</h1>
+    <p>Elle sert à toucher ta clé de sécurité quand SOS Potes te le demande. Ouvre l'appli, puis choisis « Toucher ma clé ».</p>
+    <p>Si quelqu'un t'a envoyé un lien vers cette page, ne le suis pas.</p>
+  </section>
+
+  <section id="perime" hidden>
+    <h1>Cette demande n'est plus valable</h1>
+    <p>Elle dure 5 minutes et ne sert qu'une fois. Retourne dans SOS Potes et recommence.</p>
+  </section>
+
+  <section id="pret" hidden>
+    <h1 id="titre"></h1>
+    <div class="carte">
+      <p class="petit">Le nombre affiché dans l'appli doit être</p>
+      <p class="nombre" id="nombre"></p>
+      <p class="petit">S'il est différent, ou si tu n'as rien demandé dans l'appli, ferme cette page.</p>
+    </div>
+    <div id="champNom" hidden>
+      <label for="nom">Nom de la clé (pour la reconnaître)</label>
+      <input id="nom" maxlength="40" autocomplete="off" placeholder="Ma clé">
+    </div>
+    <p id="aide"></p>
+    <button id="toucher" type="button">Toucher ma clé</button>
+    <p class="erreur" id="erreur" role="alert" hidden style="margin-top:14px"></p>
+  </section>
+
+  <section id="fini" hidden>
+    <h1>C'est bon</h1>
+    <p>Ta clé est reconnue. Tu peux fermer cette page et retourner dans SOS Potes.</p>
+  </section>
+
+  <section id="ajoutee" hidden>
+    <h1>Ta clé est enregistrée</h1>
+    <p>À partir de maintenant, SOS Potes la demandera après ton mot de passe à chaque nouvelle connexion.</p>
+    <div id="blocCodes" hidden>
+      <div class="carte">
+        <p><strong>Tes codes de secours</strong></p>
+        <ul class="codes" id="codes"></ul>
+        <p class="petit">Note-les sur un papier maintenant : ils ne seront plus jamais affichés. Si tu perds ta clé, un seul de ces codes te rend ton compte. Sans clé et sans code, le compte est perdu.</p>
+      </div>
+      <button id="copier" type="button" class="autre">Copier les codes</button>
+    </div>
+    <p style="margin-top:16px">Tu peux ensuite fermer cette page et retourner dans SOS Potes.</p>
+  </section>
+
+  <section id="pasPossible" hidden>
+    <h1>Ce navigateur ne sait pas utiliser une clé</h1>
+    <p>Ouvre cette page avec Chrome, Edge, Firefox ou Safari à jour, puis recommence depuis l'appli.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  // L'adresse de la fonction « sos-cle ». En local (essais), c'est le faux serveur lui-même.
+  var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var FONCTION = local ? "/functions/v1/sos-cle" : "https://hpebvqylxynjovzzaxke.supabase.co/functions/v1/sos-cle";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function montrer(id) {
+    ["attente", "vide", "perime", "pret", "fini", "ajoutee", "pasPossible"].forEach(function (s) { $(s).hidden = s !== id; });
+  }
+  function b64(octets) {
+    var o = new Uint8Array(octets), s = "";
+    for (var i = 0; i < o.length; i++) s += String.fromCharCode(o[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function de64(s) {
+    var b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
+    var o = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i);
+    return o;
+  }
+  // Les vieux navigateurs ne donnent pas les données de la clé à part : on les retrouve dans la réponse.
+  function donneesDans(objet) {
+    var o = new Uint8Array(objet), mot = [0x68, 0x61, 0x75, 0x74, 0x68, 0x44, 0x61, 0x74, 0x61];
+    for (var i = 0; i + mot.length + 3 < o.length; i++) {
+      var j = 0;
+      while (j < mot.length && o[i + j] === mot[j]) j++;
+      if (j < mot.length) continue;
+      var p = i + mot.length;
+      if (o[p] === 0x58) return o.slice(p + 2, p + 2 + o[p + 1]);
+      if (o[p] === 0x59) return o.slice(p + 3, p + 3 + ((o[p + 1] << 8) | o[p + 2]));
+    }
+    throw new Error("réponse illisible");
+  }
+  function appeler(corps) {
+    return fetch(FONCTION, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { statut: r.status, corps: j }; }); });
+  }
+  function dire(message) { $("erreur").textContent = message; $("erreur").hidden = !message; }
+
+  // Le code arrive après le « # » : il n'est jamais envoyé au site, et on l'enlève tout de suite de la barre d'adresse.
+  var m = /(?:^#|&)d=([0-9a-f]{64})(?:&|$)/.exec(location.hash);
+  var code = m ? m[1] : null;
+  try { history.replaceState(null, "", location.pathname); } catch (e) { }
+  // L'appli rouvre la même page avec un nouveau code : on repart de zéro.
+  window.addEventListener("hashchange", function () { if (/d=[0-9a-f]{64}/.test(location.hash)) location.reload(); });
+  if (!code) { montrer("vide"); return; }
+  if (!window.PublicKeyCredential || !navigator.credentials) { montrer("pasPossible"); return; }
+
+  var genre = null, options = null;
+  function preparer() {
+    return appeler({ action: "debut", code: code }).then(function (r) {
+      if (r.statut !== 200) { montrer("perime"); return false; }
+      genre = r.corps.genre;
+      options = r.corps.options;
+      $("nombre").textContent = r.corps.nombre;
+      $("titre").textContent = genre === "ajout" ? "Enregistrer ta clé de sécurité" : "Touche ta clé de sécurité";
+      $("champNom").hidden = genre !== "ajout";
+      $("aide").textContent = "Branche ta clé sur l'appareil (ou tiens-la prête), appuie sur le bouton, puis touche la clé quand elle clignote.";
+      montrer("pret");
+      return true;
+    });
+  }
+
+  $("toucher").addEventListener("click", function () {
+    var bouton = $("toucher");
+    bouton.disabled = true;
+    dire("");
+    var demande;
+    if (genre === "ajout") {
+      var c = JSON.parse(JSON.stringify(options));
+      c.challenge = de64(c.challenge);
+      c.user.id = de64(c.user.id);
+      c.excludeCredentials = (c.excludeCredentials || []).map(function (x) { return { type: x.type, id: de64(x.id) }; });
+      demande = navigator.credentials.create({ publicKey: c });
+    } else {
+      var g = JSON.parse(JSON.stringify(options));
+      g.challenge = de64(g.challenge);
+      g.allowCredentials = (g.allowCredentials || []).map(function (x) { return { type: x.type, id: de64(x.id) }; });
+      demande = navigator.credentials.get({ publicKey: g });
+    }
+    demande.then(function (cred) {
+      var r = cred.response;
+      var reponse = { id: b64(cred.rawId), clientDataJSON: b64(r.clientDataJSON) };
+      if (genre === "ajout") {
+        reponse.authenticatorData = b64(r.getAuthenticatorData ? r.getAuthenticatorData() : donneesDans(r.attestationObject));
+      } else {
+        reponse.authenticatorData = b64(r.authenticatorData);
+        reponse.signature = b64(r.signature);
+      }
+      return appeler({ action: "fin", code: code, reponse: reponse, nom: $("nom").value });
+    }).then(function (r) {
+      if (r.statut === 200 && r.corps.ok) {
+        if (genre !== "ajout") { montrer("fini"); return; }
+        var codes = r.corps.codes || [];
+        $("blocCodes").hidden = codes.length === 0;
+        $("codes").textContent = "";
+        codes.forEach(function (c) { var li = document.createElement("li"); li.textContent = c; $("codes").appendChild(li); });
+        $("copier").onclick = function () {
+          navigator.clipboard.writeText(codes.join("\n")).then(function () { $("copier").textContent = "Codes copiés"; }, function () { $("copier").textContent = "Copie impossible : note-les à la main"; });
+        };
+        montrer("ajoutee");
+        return;
+      }
+      if (r.statut === 404) { montrer("perime"); return; }
+      if (r.statut === 409) { dire("Cette clé est déjà enregistrée sur un compte."); return rearmer(); }
+      if (r.statut === 403) { dire("La clé n'a pas été acceptée. Vérifie que c'est bien la clé de ce compte, puis réessaie."); return rearmer(); }
+      dire("Le serveur n'a pas répondu comme prévu. Réessaie dans un instant.");
+      return rearmer();
+    }).catch(function (e) {
+      var n = e && e.name;
+      if (n === "InvalidStateError") dire("Cette clé est déjà enregistrée sur ce compte.");
+      else if (n === "NotAllowedError") dire("Rien n'a été fait : la clé n'a pas été touchée à temps, ou tu as annulé.");
+      else if (n === "SecurityError") dire("Cette page n'est pas à la bonne adresse pour utiliser la clé.");
+      else dire("Pas de réponse. Vérifie ta connexion internet, puis réessaie.");
+      return rearmer();
+    });
+
+    // Chaque essai a besoin d'un défi tout neuf.
+    function rearmer() {
+      return preparer().then(function (ok) { if (ok) bouton.disabled = false; });
+    }
+  });
+
+  preparer().catch(function () {
+    montrer("pret");
+    $("titre").textContent = "Pas de connexion";
+    $("nombre").textContent = "----";
+    $("toucher").disabled = true;
+    dire("La page n'arrive pas à joindre le serveur. Vérifie internet, puis recharge la page depuis l'appli.");
+  });
+})();
+</script>
+</body>
+</html>
