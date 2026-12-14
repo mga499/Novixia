@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Balizo · Packs de pièces · Novixia</title>
+<meta name="description" content="Connecte-toi avec ton compte Balizo et prends des packs de pièces pour l'appli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0907; --bg2:#12100b; --ink:#efe8d8; --mut:#9d9480; --line:#2c2719; --gold:#c8a24a; --gold2:#e3c57c;
+          --serif:"Bodoni Moda", Georgia, serif; --err:#e58b7a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Jost, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); font-size:17px; line-height:1.6;
+         -webkit-font-smoothing:antialiased; min-height:100vh; }
+  a { color:var(--gold2); }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px clamp(18px,5vw,56px);
+           border-bottom:1px solid var(--line); }
+  .logo { font-family:var(--serif); font-size:20px; letter-spacing:.36em; text-transform:uppercase; color:var(--ink); text-decoration:none; }
+  header .retour { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); text-decoration:none; }
+  header .retour:hover { color:var(--gold2); }
+  main { max-width:880px; margin:0 auto; padding:clamp(40px,7vw,80px) clamp(18px,5vw,40px) 80px; }
+  .sur { font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+  h1 { font-family:var(--serif); font-weight:400; font-size:clamp(38px,6vw,68px); line-height:1.05; margin-bottom:20px; }
+  h1 em { color:var(--gold); }
+  .intro { color:var(--mut); max-width:560px; margin-bottom:44px; }
+  .boite { border:1px solid var(--line); background:var(--bg2); padding:clamp(22px,4vw,36px); max-width:460px; }
+  .boite h2 { font-family:var(--serif); font-weight:400; font-size:28px; margin-bottom:6px; }
+  .boite p { color:var(--mut); font-size:15px; margin-bottom:22px; }
+  label { display:block; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--mut); margin-bottom:8px; }
+  input { width:100%; background:var(--bg); color:var(--ink); border:1px solid var(--line); padding:13px 14px; font:inherit; margin-bottom:18px; border-radius:0; }
+  input:focus { outline:none; border-color:var(--gold); }
+  button { font:500 13px/1 Jost, sans-serif; letter-spacing:.18em; text-transform:uppercase; border:1px solid var(--gold);
+           background:var(--gold); color:#0a0907; padding:16px 22px; cursor:pointer; border-radius:0; transition:background .25s, color .25s; }
+  button:hover:not(:disabled) { background:transparent; color:var(--gold2); }
+  button:focus-visible { outline:2px solid var(--gold2); outline-offset:3px; }
+  button:disabled { background:transparent; border-color:var(--line); color:var(--mut); cursor:default; }
+  button.lien { background:transparent; border:0; color:var(--mut); padding:6px 0; letter-spacing:.12em; }
+  button.lien:hover { color:var(--gold2); }
+  .large { width:100%; }
+  .erreur { color:var(--err); font-size:15px; margin-top:16px; }
+  .compte { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line);
+            border-bottom:1px solid var(--line); padding:18px 0; margin-bottom:40px; flex-wrap:wrap; }
+  .compte b { font-family:var(--serif); font-weight:400; font-size:24px; }
+  .compte span { color:var(--mut); font-size:14px; display:block; }
+  .packs { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px; }
+  .pack { border:1px solid var(--line); background:var(--bg2); padding:26px 24px 24px; display:flex; flex-direction:column; }
+  .pack.ferme { opacity:.6; }
+  .pack .rythme { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+  .pack h3 { font-family:var(--serif); font-weight:400; font-size:25px; line-height:1.15; margin-bottom:6px; }
+  .pack .nb { font-family:var(--serif); font-size:46px; line-height:1; color:var(--gold2); margin:14px 0 4px; }
+  .pack .nb small { font-family:Jost, sans-serif; font-size:14px; color:var(--mut); letter-spacing:.06em; margin-left:6px; }
+  .pack p { color:var(--mut); font-size:15px; flex:1; margin-bottom:22px; }
+  .pack .etat { font-size:14px; color:var(--mut); min-height:22px; margin-top:12px; }
+  .pack .etat.bon { color:var(--gold2); }
+  .note { color:var(--mut); font-size:14px; margin-top:44px; max-width:620px; }
+  footer { border-top:1px solid var(--line); padding:26px clamp(18px,5vw,56px); color:var(--mut); font-size:13px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="https://novixia.ch/">Novixia</a>
+  <a class="retour" href="https://novixia.ch/">Retour à la boutique</a>
+</header>
+
+<main>
+  <p class="sur">Balizo · Packs de pièces</p>
+  <h1>Des pièces pour <em>Balizo</em>, avec ton compte.</h1>
+  <p class="intro">Connecte-toi avec l'e-mail et le mot de passe de ton compte Balizo, puis prends un pack. Les pièces arrivent dans l'appli la prochaine fois que tu l'ouvres. Tu les dépenses dans Potes, Pro et boutique.</p>
+
+  <section id="connexion">
+    <form class="boite" id="formulaire" novalidate>
+      <h2>Connexion</h2>
+      <p>Le même compte que dans l'appli.</p>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="mdp">Mot de passe</label>
+      <input id="mdp" type="password" autocomplete="current-password" required>
+      <button id="entrer" class="large" type="submit">Se connecter</button>
+      <p class="erreur" id="erreurConnexion" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section id="espace" hidden>
+    <div class="compte">
+      <div><span>Connecté avec le compte</span><b id="pseudo"></b></div>
+      <button class="lien" id="sortir" type="button">Se déconnecter</button>
+    </div>
+    <div class="packs" id="packs"></div>
+    <p class="erreur" id="erreurPacks" role="alert" hidden></p>
+    <p class="note">Les pièces ne s'achètent pas pour l'instant : les packs ouverts sont gratuits. Chaque pack a sa règle, une fois par compte, une fois par jour ou une fois par semaine.</p>
+  </section>
+</main>
+
+<footer>Novixia · Valais · <a href="https://novixia.ch/legal.html">Mentions et confidentialité</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var SERVEUR = local ? location.origin : "https://hpebvqylxynjovzzaxke.supabase.co";
+  var CLE = "sb_publishable_Z9xyjcWjeKRhjAyJg6dGCA_4bT9hfhS";
+  var RYTHMES = { une_fois: "Une fois par compte", jour: "Chaque jour", semaine: "Chaque semaine" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var session = null;
+  try { session = JSON.parse(sessionStorage.getItem("balizo-session") || "null"); } catch (e) { session = null; }
+
+  function garder(s) {
+    session = s;
+    if (s) sessionStorage.setItem("balizo-session", JSON.stringify(s)); else sessionStorage.removeItem("balizo-session");
+  }
+
+  function appel(methode, chemin, corps, avecCompte) {
+    var entetes = { apikey: CLE, "Content-Type": "application/json" };
+    if (avecCompte && session) entetes.Authorization = "Bearer " + session.jeton;
+    return fetch(SERVEUR + chemin, { method: methode, headers: entetes, body: corps ? JSON.stringify(corps) : undefined })
+      .then(function (r) {
+        return r.text().then(function (t) {
+          var j = null;
+          try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+          return { ok: r.ok, code: r.status, json: j };
+        });
+      });
+  }
+
+  function recevoirSession(j) {
+    var uid = j.user && j.user.id;
+    if (!j.access_token || !uid) return false;
+    garder({ jeton: j.access_token, relance: j.refresh_token, fin: Date.now() + (j.expires_in || 3600) * 1000, uid: uid });
+    return true;
+  }
+
+  // Le jeton dure une heure : on le renouvelle un peu avant.
+  function jetonFrais() {
+    if (!session) return Promise.resolve(false);
+    if (Date.now() < session.fin - 60000) return Promise.resolve(true);
+    return appel("POST", "/auth/v1/token?grant_type=refresh_token", { refresh_token: session.relance }, false)
+      .then(function (r) { return r.ok && recevoirSession(r.json); })
+      .catch(function () { return false; });
+  }
+
+  function montrer(connecte) {
+    $("connexion").hidden = connecte;
+    $("espace").hidden = !connecte;
+  }
+
+  function erreur(id, texte) {
+    $(id).textContent = texte || "";
+    $(id).hidden = !texte;
+  }
+
+  $("formulaire").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = $("email").value.trim(), mdp = $("mdp").value;
+    if (!email || !mdp) { erreur("erreurConnexion", "Écris ton e-mail et ton mot de passe."); return; }
+    erreur("erreurConnexion", "");
+    $("entrer").disabled = true;
+    $("entrer").textContent = "Connexion…";
+    appel("POST", "/auth/v1/token?grant_type=password", { email: email, password: mdp }, false)
+      .then(function (r) {
+        if (r.ok && recevoirSession(r.json)) {
+          $("mdp").value = "";
+          return ouvrir();
+        }
+        var m = r.json && (r.json.error_code || r.json.error || "");
+        erreur("erreurConnexion", m === "invalid_credentials" || m === "invalid_grant" || r.code === 400
+          ? "E-mail ou mot de passe faux."
+          : r.code === 429 ? "Trop d'essais. Attends quelques minutes."
+          : "Connexion impossible pour l'instant. Réessaie plus tard.");
+      })
+      .catch(function () { erreur("erreurConnexion", "Pas de connexion internet ?"); })
+      .then(function () {
+        $("entrer").disabled = false;
+        $("entrer").textContent = "Se connecter";
+      });
+  });
+
+  $("sortir").addEventListener("click", function () {
+    if (session) appel("POST", "/auth/v1/logout", null, true).catch(function () {});
+    garder(null);
+    $("packs").innerHTML = "";
+    montrer(false);
+  });
+
+  function quand(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    var demain = new Date(); demain.setDate(demain.getDate() + 1);
+    var heure = d.toLocaleTimeString("fr-CH", { hour: "2-digit", minute: "2-digit" });
+    if (d.toDateString() === new Date().toDateString()) return "aujourd'hui à " + heure;
+    if (d.toDateString() === demain.toDateString()) return "demain à " + heure;
+    return "le " + d.toLocaleDateString("fr-CH", { weekday: "long", day: "numeric", month: "long" }) + " à " + heure;
+  }
+
+  // Quand ce pack pourra être repris (null = maintenant). « jamais » pour un pack déjà pris une fois.
+  function prochain(pack, dernier) {
+    if (!dernier) return null;
+    var d = new Date(dernier);
+    if (pack.rythme === "une_fois") return "jamais";
+    if (pack.rythme === "semaine") {
+      var s = new Date(d.getTime() + 7 * 86400000);
+      return s > new Date() ? s.toISOString() : null;
+    }
+    // Chaque jour : à minuit, heure de Suisse.
+    var jourPris = d.toLocaleDateString("fr-CH", { timeZone: "Europe/Zurich" });
+    var aujourdhui = new Date().toLocaleDateString("fr-CH", { timeZone: "Europe/Zurich" });
+    return jourPris === aujourdhui ? "demain" : null;
+  }
+
+  function dessiner(packs, pris) {
+    var dernier = {};
+    pris.forEach(function (p) { if (!dernier[p.pack] || p.pris_le > dernier[p.pack]) dernier[p.pack] = p.pris_le; });
+    var boite = $("packs");
+    boite.innerHTML = "";
+    packs.forEach(function (p) {
+      var carte = document.createElement("article");
+      carte.className = "pack";
+      var r = document.createElement("p"); r.className = "rythme";
+      r.textContent = p.gratuit ? RYTHMES[p.rythme] || "" : "Bientôt";
+      var h = document.createElement("h3"); h.textContent = p.nom;
+      var nb = document.createElement("div"); nb.className = "nb";
+      nb.textContent = p.pieces.toLocaleString("fr-CH");
+      var petit = document.createElement("small"); petit.textContent = "pièces"; nb.appendChild(petit);
+      var d = document.createElement("p"); d.textContent = p.detail || "";
+      var b = document.createElement("button"); b.type = "button";
+      var etat = document.createElement("div"); etat.className = "etat"; etat.setAttribute("aria-live", "polite");
+      var attente = p.gratuit ? prochain(p, dernier[p.code]) : null;
+      if (!p.gratuit) {
+        carte.classList.add("ferme");
+        b.textContent = "Bientôt"; b.disabled = true;
+      } else if (attente === "jamais") {
+        b.textContent = "Déjà pris"; b.disabled = true;
+        etat.textContent = "Ce pack se prend une seule fois.";
+      } else if (attente) {
+        b.textContent = "Déjà pris"; b.disabled = true;
+        etat.textContent = attente === "demain" ? "Tu pourras le reprendre demain." : "Tu pourras le reprendre " + quand(attente) + ".";
+      } else {
+        b.textContent = "Prendre le pack";
+        b.addEventListener("click", function () { prendre(p, b, etat); });
+      }
+      [r, h, nb, d, b, etat].forEach(function (x) { carte.appendChild(x); });
+      boite.appendChild(carte);
+    });
+    if (!packs.length) erreur("erreurPacks", "Aucun pack pour le moment.");
+  }
+
+  function prendre(p, b, etat) {
+    b.disabled = true;
+    b.textContent = "Un instant…";
+    jetonFrais().then(function (ok) {
+      if (!ok) return finSession();
+      return appel("POST", "/rest/v1/rpc/sos_prendre_pack", { p_code: p.code }, true).then(function (r) {
+        var j = r.json || {};
+        if (r.code === 401) return finSession();
+        if (r.ok && j.ok) {
+          b.textContent = "Pris";
+          etat.className = "etat bon";
+          etat.textContent = j.pieces + " pièces t'attendent dans Balizo. Ouvre l'appli pour les recevoir.";
+          return;
+        }
+        b.textContent = "Déjà pris";
+        etat.textContent = j.raison === "deja"
+          ? (j.prochain ? "Tu pourras le reprendre " + quand(j.prochain) + "." : "Ce pack se prend une seule fois.")
+          : j.raison === "bientot" ? "Ce pack n'est pas encore ouvert."
+          : "Ça n'a pas marché. Recharge la page et réessaie.";
+      });
+    }).catch(function () {
+      b.disabled = false;
+      b.textContent = "Prendre le pack";
+      etat.textContent = "Pas de connexion internet ?";
+    });
+  }
+
+  function finSession() {
+    garder(null);
+    montrer(false);
+    erreur("erreurConnexion", "Ta connexion a expiré. Reconnecte-toi.");
+  }
+
+  function ouvrir() {
+    return jetonFrais().then(function (ok) {
+      if (!ok) { garder(null); montrer(false); return; }
+      montrer(true);
+      erreur("erreurPacks", "");
+      return Promise.all([
+        appel("GET", "/rest/v1/profils?id=eq." + encodeURIComponent(session.uid) + "&select=pseudo", null, true),
+        appel("GET", "/rest/v1/packs_site?select=code,nom,detail,pieces,gratuit,rythme&order=ordre", null, true),
+        appel("GET", "/rest/v1/packs_pris?select=pack,pris_le&order=pris_le.desc&limit=200", null, true)
+      ]).then(function (rs) {
+        if (rs.some(function (r) { return r.code === 401; })) return finSession();
+        var prof = rs[0].ok && rs[0].json && rs[0].json[0];
+        $("pseudo").textContent = prof ? prof.pseudo : "ton compte";
+        if (!rs[1].ok || !rs[2].ok) {
+          erreur("erreurPacks", "Les packs ne sont pas encore prêts sur le serveur. Reviens un peu plus tard.");
+          return;
+        }
+        dessiner(rs[1].json || [], rs[2].json || []);
+      });
+    }).catch(function () { erreur("erreurPacks", "Pas de connexion internet ?"); });
+  }
+
+  if (session) ouvrir(); else montrer(false);
+})();
+</script>
+</body>
+</html>
