@@ -371,6 +371,32 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 .acts{margin-left:28px}
 @media (max-width:1240px){.accb .ps,.accb .tx{display:none}.accb .ic{display:inline-grid}}
 
+/* Petite fenêtre de connexion */
+.accm label{display:block;margin-top:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.accm input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:15px;letter-spacing:0;text-transform:none;padding:9px 11px;outline:0;transition:border-color .3s}
+.accm input:focus{border-color:var(--gold)}
+.accm .btn{width:100%;margin-top:14px;padding:13px 16px;text-align:center;border:0;color:var(--bg);font-size:12.5px}
+.accm .btn:hover{color:var(--bg)}
+#accF{width:280px;padding-bottom:16px}
+.accerr{margin-top:10px;font-size:14px;line-height:1.4;color:#d98a6a}
+.accnote{margin-top:10px;font-size:13px;line-height:1.4;color:var(--mut)}
+/* Packs de pièces Balizo */
+.pkintro{max-width:640px;color:var(--mut);margin:-24px 0 40px}
+.pkqui{color:var(--mut);font-size:15px}.pkqui b{color:var(--ink);font-weight:500}
+.pk{position:relative;display:flex;flex-direction:column;gap:8px;padding:28px 26px 24px;background:var(--bg2);border:1px solid var(--line);animation:rise .9s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
+.pk .lab{color:var(--gold)}
+.pk h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.18}
+.pk .nb{font-family:var(--serif);font-size:54px;line-height:1;color:var(--gold2);margin:8px 0 2px}
+.pk .nb small{font-family:Jost,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-left:10px}
+.pk p{color:var(--mut);font-size:15.5px}
+.pk .add{align-self:flex-start;margin-top:auto}
+.pk .st{min-height:22px;font-size:14.5px;line-height:1.45;color:var(--mut)}
+.pk .st.ok{color:var(--gold2)}
+.pk.ferme{opacity:.6}
+.pk:hover .b{transform:none}
+.pkerr{margin-top:22px;color:var(--mut)}
+@media (max-width:620px){.accm,#accF{position:fixed;left:14px;right:14px;top:72px;width:auto}}
+
 /* ===== Petits écrans ===== */
 @media (max-width:980px){
  .hero{grid-template-columns:1fr;gap:50px;min-height:0;padding:40px 0 70px}
@@ -430,16 +456,25 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <header id="hd"><div class="wrap bar">
  <a class="logo" href="#top">Novixia</a>
  <nav class="nav" id="nav">
-  <a href="#boutique">Boutique</a><a href="#service">Comment ça marche</a><a href="#atelier">L'atelier</a><a href="#faq">Questions</a><a href="sos-potes/packs.html">Balizo</a><a href="#contact">Contact</a>
+  <a href="#boutique">Boutique</a><a href="#service">Comment ça marche</a><a href="#atelier">L'atelier</a><a href="#faq">Questions</a><a href="#balizo">Balizo</a><a href="#contact">Contact</a>
  </nav>
  <div class="acts">
   <button class="menub" id="menub" aria-controls="nav">Menu</button>
   <div class="acc" id="acc">
-   <a class="accb" id="accIn" href="packs.html"><span class="tx">Connexion</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span></a>
-   <button class="accb" id="accOn" hidden aria-haspopup="true" aria-expanded="false"><span class="av" id="accAv"></span><span class="ps" id="accPs"></span></button>
+   <button type="button" class="accb" id="accIn" aria-haspopup="true" aria-expanded="false"><span class="tx">Connexion</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span></button>
+   <button type="button" class="accb" id="accOn" hidden aria-haspopup="true" aria-expanded="false"><span class="av" id="accAv"></span><span class="ps" id="accPs"></span></button>
+   <!-- Petite fenêtre de connexion (compte de l'appli Balizo) -->
+   <form class="accm" id="accF" hidden novalidate>
+    <small>Compte Balizo</small><b>Connexion</b>
+    <label>E-mail<input id="accE" type="email" autocomplete="username" maxlength="120"></label>
+    <label>Mot de passe<input id="accP" type="password" autocomplete="current-password" maxlength="100"></label>
+    <p class="accerr" id="accErr" role="status" hidden></p>
+    <button class="btn" id="accGo">Se connecter</button>
+    <p class="accnote">Le même e-mail et le même mot de passe que dans l'appli.</p>
+   </form>
    <div class="accm" id="accM" hidden>
     <small>Compte Balizo</small><b id="accNom"></b>
-    <a href="sos-potes/packs.html">Mes packs de pièces</a>
+    <a href="#balizo" id="accPk">Mes packs de pièces</a>
     <button type="button" id="accOut">Se déconnecter</button>
    </div>
   </div>
@@ -479,6 +514,14 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
    <div class="head"><div><span class="num">01</span><h2><span>La boutique</span></h2></div><div class="cfilter" id="cfilter"></div></div>
    <div class="grid" id="grid"></div>
    <div class="empty" id="empty"><h3>Bientôt en ligne</h3><p>Les premiers fichiers arrivent très vite.</p></div>
+  </section>
+
+  <!-- Packs de pièces pour l'appli Balizo : on se connecte avec son compte de l'appli, on prend un pack, les pièces arrivent dans l'appli -->
+  <section id="balizo">
+   <div class="head"><div><span class="num">Appli Balizo</span><h2><span>Packs de pièces</span></h2></div><p class="pkqui" id="pkQui"></p></div>
+   <p class="pkintro">Connecte-toi avec ton compte Balizo et prends un pack. À la prochaine ouverture de l'appli, les pièces arrivent toutes seules. Les packs sont gratuits pour l'instant.</p>
+   <div class="grid" id="pkGrid"></div>
+   <p class="pkerr" id="pkErr" role="status" hidden></p>
   </section>
  </div>
 
@@ -539,7 +582,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <footer><div class="wrap">
  <div class="fgrid">
   <div><a class="logo" href="#top">Novixia</a><p style="margin-top:12px">Fichiers numériques à télécharger.<br>Grône, Valais, Suisse.</p></div>
-  <div><h4>Boutique</h4><ul><li><a href="#boutique">Tous les fichiers</a></li><li><a href="#service">Comment ça marche</a></li><li><a href="#atelier">L'atelier</a></li><li><a href="sos-potes/packs.html">Pièces pour Balizo</a></li></ul></div>
+  <div><h4>Boutique</h4><ul><li><a href="#boutique">Tous les fichiers</a></li><li><a href="#service">Comment ça marche</a></li><li><a href="#atelier">L'atelier</a></li><li><a href="#balizo">Pièces pour Balizo</a></li></ul></div>
   <div><h4>Aide</h4><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="legal.html#remboursement">Remboursement</a></li><li><a href="#contact">Contact</a></li></ul></div>
   <div><h4>Légal</h4><ul><li><a href="legal.html#cgv">Conditions de vente</a></li><li><a href="legal.html#mentions">Mentions légales</a></li><li><a href="legal.html#confidentialite">Confidentialité</a></li><li><a href="legal.html#cookies">Cookies</a></li></ul></div>
  </div>
@@ -1085,29 +1128,93 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(cv);
  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1})})();
 
-// ===== Compte Balizo : la connexion se fait sur sos-potes/packs.html, et elle est gardée dans ce navigateur =====
+// ===== Compte Balizo et packs de pièces =====
+// On se connecte avec le compte de l'appli Balizo (petite fenêtre en haut). La connexion est gardée dans ce navigateur.
+// Un pack pris ici est donné par l'appli à sa prochaine ouverture (fonction sos_recevoir_packs côté serveur).
 (function(){const SERVEUR=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?location.origin:"https://hpebvqylxynjovzzaxke.supabase.co",CLE="sb_publishable_Z9xyjcWjeKRhjAyJg6dGCA_4bT9hfhS",K="balizo-session";
- const lire=()=>{try{return JSON.parse(localStorage.getItem(K)||"null")}catch(e){return null}};
- const garder=s=>{try{s?localStorage.setItem(K,JSON.stringify(s)):localStorage.removeItem(K)}catch(e){}};
- const appel=(m,c,corps,s)=>fetch(SERVEUR+c,{method:m,headers:Object.assign({apikey:CLE,"Content-Type":"application/json"},s?{Authorization:"Bearer "+s.jeton}:{}),body:corps?JSON.stringify(corps):undefined});
- function montrer(s){const on=!!(s&&s.uid);$("accIn").hidden=on;$("accOn").hidden=!on;if(!on){$("accM").hidden=true;return}
-  const nom=s.pseudo||"Mon compte";$("accPs").textContent=nom;$("accNom").textContent=nom;$("accAv").textContent=(nom.trim()[0]||"B")}
- // Le jeton dure une heure : renouvelé s'il le faut. Refusé = déconnecté.
- async function frais(s){if(Date.now()<s.fin-60000)return s;
-  const r=await appel("POST","/auth/v1/token?grant_type=refresh_token",{refresh_token:s.relance});if(!r.ok)return r.status>=400&&r.status<500?null:s;
-  const j=await r.json();if(!j.access_token)return null;return Object.assign({},s,{jeton:j.access_token,relance:j.refresh_token,fin:Date.now()+(j.expires_in||3600)*1000})}
- async function relire(){let s=lire();montrer(s);if(!s)return;
-  try{s=await frais(s);if(!s){garder(null);montrer(null);return}
-   const r=await appel("GET","/rest/v1/profils?id=eq."+encodeURIComponent(s.uid)+"&select=pseudo",null,s);
-   if(r.status==401){garder(null);montrer(null);return}
-   if(r.ok){const a=await r.json();if(a[0]&&a[0].pseudo)s.pseudo=a[0].pseudo}garder(s);montrer(s)}catch(e){}}
- $("accOn").addEventListener("click",e=>{e.stopPropagation();const o=$("accM").hidden;$("accM").hidden=!o;$("accOn").setAttribute("aria-expanded",o)});
- document.addEventListener("click",e=>{if(!e.target.closest("#acc"))$("accM").hidden=true});
- addEventListener("keydown",e=>{if(e.key=="Escape")$("accM").hidden=true});
- $("accOut").addEventListener("click",()=>{const s=lire();if(s)appel("POST","/auth/v1/logout",null,s).catch(()=>{});garder(null);montrer(null)});
- // Connexion ou déconnexion dans un autre onglet : le haut de page suit.
- addEventListener("storage",e=>{if(e.key==K)montrer(lire())});
- relire()})();
+ const RYTHMES={une_fois:"Une fois par compte",jour:"Chaque jour",semaine:"Chaque semaine"};
+ let ses=null;try{ses=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+ const garder=s=>{ses=s;try{s?localStorage.setItem(K,JSON.stringify(s)):localStorage.removeItem(K)}catch(e){}};
+ const appel=async(m,c,corps,compte)=>{const r=await fetch(SERVEUR+c,{method:m,headers:Object.assign({apikey:CLE,"Content-Type":"application/json"},compte&&ses?{Authorization:"Bearer "+ses.jeton}:{}),body:corps?JSON.stringify(corps):undefined});
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,code:r.status,json:j}};
+ const prendSession=j=>{const uid=j&&j.user&&j.user.id;if(!j||!j.access_token||!uid)return false;
+  garder({jeton:j.access_token,relance:j.refresh_token,fin:Date.now()+(j.expires_in||3600)*1000,uid,pseudo:ses&&ses.uid==uid?ses.pseudo:undefined});return true};
+ // Le jeton dure une heure : renouvelé un peu avant. Refusé = déconnecté.
+ async function frais(){if(!ses)return false;if(Date.now()<ses.fin-60000)return true;
+  const r=await appel("POST","/auth/v1/token?grant_type=refresh_token",{refresh_token:ses.relance});
+  if(r.ok)return prendSession(r.json);if(r.code>=400&&r.code<500)garder(null);return false}
+
+ // ----- Haut de page -----
+ const fermer=()=>{$("accF").hidden=$("accM").hidden=true;$("accIn").setAttribute("aria-expanded",false);$("accOn").setAttribute("aria-expanded",false)};
+ function haut(){const on=!!(ses&&ses.uid);$("accIn").hidden=on;$("accOn").hidden=!on;fermer();
+  const nom=on?ses.pseudo||"Mon compte":"";$("accPs").textContent=$("accNom").textContent=nom;$("accAv").textContent=nom.trim()[0]||"B";
+  $("pkQui").innerHTML=on?"Connecté : <b>"+esc(nom)+"</b>":""}
+ function ouvrirConnexion(msg){fermer();$("accF").hidden=false;$("accIn").setAttribute("aria-expanded",true);
+  $("accErr").textContent=msg||"";$("accErr").hidden=!msg;setTimeout(()=>$("accE").focus({preventScroll:true}),30)}
+ $("accIn").addEventListener("click",e=>{e.stopPropagation();$("accF").hidden?ouvrirConnexion():fermer()});
+ $("accOn").addEventListener("click",e=>{e.stopPropagation();const o=$("accM").hidden;fermer();$("accM").hidden=!o;$("accOn").setAttribute("aria-expanded",o)});
+ $("accPk").addEventListener("click",fermer);
+ document.addEventListener("click",e=>{if(!e.target.closest("#acc"))fermer()});
+ addEventListener("keydown",e=>{if(e.key=="Escape")fermer()});
+ $("accF").addEventListener("submit",async e=>{e.preventDefault();const email=$("accE").value.trim(),mdp=$("accP").value,b=$("accGo"),err=t=>{$("accErr").textContent=t;$("accErr").hidden=!t};
+  if(!email||!mdp)return err("Écris ton e-mail et ton mot de passe.");
+  err("");b.disabled=true;b.textContent="Connexion…";
+  try{const r=await appel("POST","/auth/v1/token?grant_type=password",{email,password:mdp});
+   if(r.ok&&prendSession(r.json)){$("accP").value="";haut();await charger()}
+   else{const m=r.json&&(r.json.error_code||r.json.error||"");
+    err(m=="invalid_credentials"||m=="invalid_grant"||r.code==400?"E-mail ou mot de passe faux.":r.code==429?"Trop d'essais. Attends quelques minutes.":"Connexion impossible pour l'instant. Réessaie plus tard.")}}
+  catch(x){err("Pas de connexion internet ?")}
+  b.disabled=false;b.textContent="Se connecter"});
+ $("accOut").addEventListener("click",()=>{if(ses)appel("POST","/auth/v1/logout",null,true).catch(()=>{});garder(null);haut();charger()});
+ // Connexion ou déconnexion dans un autre onglet : la page suit.
+ addEventListener("storage",e=>{if(e.key==K){try{ses=JSON.parse(e.newValue||"null")}catch(x){ses=null}haut();charger()}});
+
+ // ----- Les packs -----
+ const quandP=iso=>{const d=new Date(iso);if(isNaN(d))return"";const dm=new Date();dm.setDate(dm.getDate()+1);
+  const h=d.toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
+  return d.toDateString()==new Date().toDateString()?"aujourd'hui à "+h:d.toDateString()==dm.toDateString()?"demain à "+h:"le "+d.toLocaleDateString("fr-CH",{weekday:"long",day:"numeric",month:"long"})+" à "+h};
+ // Quand ce pack pourra être repris (null = maintenant, « jamais » = une seule fois)
+ function prochain(p,der){if(!der)return null;const d=new Date(der);if(p.rythme=="une_fois")return"jamais";
+  if(p.rythme=="semaine"){const s=new Date(d.getTime()+7*864e5);return s>new Date()?s.toISOString():null}
+  const z={timeZone:"Europe/Zurich"};return d.toLocaleDateString("fr-CH",z)==new Date().toLocaleDateString("fr-CH",z)?"demain":null}
+ const pkErr=t=>{$("pkErr").textContent=t||"";$("pkErr").hidden=!t};
+ let packs=[];
+ function dessiner(pris){const der={};pris.forEach(p=>{if(!der[p.pack]||p.pris_le>der[p.pack])der[p.pack]=p.pris_le});
+  $("pkGrid").innerHTML=packs.map((p,i)=>{const at=ses&&p.gratuit?prochain(p,der[p.code]):null;
+   let bt="Prendre le pack",dis=false,st="";
+   if(!p.gratuit){bt="Bientôt";dis=true}
+   else if(at=="jamais"){bt="Déjà pris";dis=true;st="Ce pack se prend une seule fois."}
+   else if(at){bt="Déjà pris";dis=true;st=at=="demain"?"Tu pourras le reprendre demain.":"Tu pourras le reprendre "+quandP(at)+"."}
+   return `<article class="pk${p.gratuit?"":" ferme"}" style="--i:${i}"><span class="lab">${esc(p.gratuit?RYTHMES[p.rythme]||"":"Bientôt")}</span>
+    <h3>${esc(p.nom)}</h3><div class="nb">${Number(p.pieces).toLocaleString("fr-CH")}<small>pièces</small></div><p>${esc(p.detail||"")}</p>
+    <button type="button" class="add" data-pk="${esc(p.code)}"${dis?" disabled":""}>${bt}</button><div class="st" aria-live="polite">${esc(st)}</div>
+    <i class="b t"></i><i class="b r"></i><i class="b bt"></i><i class="b l"></i></article>`}).join("");
+  if(!packs.length)pkErr("Aucun pack pour le moment.")}
+ async function charger(){pkErr("");
+  try{const co=ses?await frais():false;   // false aussi si le serveur ne répond pas : on montre les packs sans compte
+   if(!ses)haut();
+   const rs=await Promise.all([appel("GET","/rest/v1/packs_site?select=code,nom,detail,pieces,gratuit,rythme&order=ordre",null,co),
+    co?appel("GET","/rest/v1/packs_pris?select=pack,pris_le&order=pris_le.desc&limit=200",null,true):Promise.resolve({ok:true,json:[]}),
+    co?appel("GET","/rest/v1/profils?id=eq."+encodeURIComponent(ses.uid)+"&select=pseudo",null,true):Promise.resolve({ok:true,json:[]})]);
+   if(co&&rs.some(r=>r.code==401)){garder(null);haut();return charger()}
+   const pr=rs[2].json&&rs[2].json[0];if(pr&&pr.pseudo&&ses){ses.pseudo=pr.pseudo;garder(ses);haut()}
+   if(!rs[0].ok||!rs[1].ok){packs=[];$("pkGrid").innerHTML="";return pkErr("Les packs ne sont pas encore prêts. Reviens un peu plus tard.")}
+   packs=rs[0].json||[];dessiner(rs[1].json||[])}
+  catch(e){pkErr("Les packs n'ont pas pu se charger. Vérifie ta connexion internet.")}}
+ $("pkGrid").addEventListener("click",async e=>{const b=e.target.closest("[data-pk]");if(!b||b.disabled)return;
+  const st=b.nextElementSibling;
+  if(!ses){e.stopPropagation();ouvrirConnexion("Connecte-toi pour prendre ce pack.");return}   // sinon ce même clic referme la fenêtre
+  b.disabled=true;b.textContent="Un instant…";
+  try{if(!await frais()){haut();ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.");b.disabled=false;b.textContent="Prendre le pack";return}
+   const r=await appel("POST","/rest/v1/rpc/sos_prendre_pack",{p_code:b.dataset.pk},true),j=r.json||{};
+   if(r.code==401){garder(null);haut();ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.");b.disabled=false;b.textContent="Prendre le pack";return}
+   if(r.ok&&j.ok){b.textContent="Pris";st.className="st ok";st.textContent=j.pieces+" pièces t'attendent. Ouvre l'appli Balizo pour les recevoir.";return}
+   b.textContent="Déjà pris";st.textContent=j.raison=="deja"?(j.prochain?"Tu pourras le reprendre "+quandP(j.prochain)+".":"Ce pack se prend une seule fois.")
+    :j.raison=="bientot"?"Ce pack n'est pas encore ouvert.":"Ça n'a pas marché. Recharge la page et réessaie."}
+  catch(x){b.disabled=false;b.textContent="Prendre le pack";st.textContent="Pas de connexion internet ?"}});
+
+ // Arrivée par le lien de l'appli (novixia.ch/#balizo) : on va droit aux packs une fois qu'ils sont là.
+ haut();charger().then(()=>{if(location.hash=="#balizo")scrollTo({top:scrollY+$("balizo").getBoundingClientRect().top-70,behavior:"instant"})})})();
 
 renderShop();
 </script>
