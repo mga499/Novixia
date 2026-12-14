@@ -395,6 +395,14 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 .pk.ferme{opacity:.6}
 .pk:hover .b{transform:none}
 .pkerr{margin-top:22px;color:var(--mut)}
+#accK{width:290px;padding-bottom:10px}
+#accK .btn{margin-bottom:6px}
+#accKSec{margin-bottom:8px}
+.cpnote{color:var(--mut);font-size:15px}
+.cpval{font-size:16px;line-height:1.5;color:var(--ink)}
+.cpmsg{margin-top:12px;font-size:15px;color:#d98a6a;min-height:1px}
+.cpmsg.bon{color:var(--gold2)}
+#cpt .inl input{margin:0}
 @media (max-width:620px){.accm,#accF{position:fixed;left:14px;right:14px;top:72px;width:auto}}
 
 /* ===== Petits écrans ===== */
@@ -472,8 +480,19 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
     <button class="btn" id="accGo">Se connecter</button>
     <p class="accnote">Le même e-mail et le même mot de passe que dans l'appli.</p>
    </form>
+   <!-- Si le compte a une clé de sécurité : elle est demandée juste après le mot de passe -->
+   <div class="accm" id="accK" hidden>
+    <small>Compte Balizo</small><b>Clé de sécurité</b>
+    <p class="accnote">Ton compte demande aussi ta clé. Branche-la (ou tiens-la contre le téléphone), appuie sur le bouton, puis touche-la quand elle clignote.</p>
+    <p class="accerr" id="accKErr" role="status" hidden></p>
+    <button type="button" class="btn" id="accKGo">Toucher ma clé</button>
+    <form id="accKSec" hidden novalidate><label>Un code de secours<input id="accKCode" maxlength="24" autocomplete="off" spellcheck="false"></label><button class="btn">Valider le code</button></form>
+    <button type="button" id="accKPerdu">J'ai perdu ma clé</button>
+    <button type="button" id="accKNon">Annuler</button>
+   </div>
    <div class="accm" id="accM" hidden>
     <small>Compte Balizo</small><b id="accNom"></b>
+    <button type="button" id="accCpt">Mon compte</button>
     <a href="#balizo" id="accPk">Mes packs de pièces</a>
     <button type="button" id="accOut">Se déconnecter</button>
    </div>
@@ -612,6 +631,33 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 </div></div>
 
 <div id="toast" role="status"><span id="toastT"></span><button type="button" id="toastB">Voir le panier</button></div>
+
+<!-- Mon compte (compte de l'appli Balizo) : pseudo, e-mail, mot de passe, clé, déconnexion partout -->
+<div class="win panel" id="cpt" role="dialog" aria-modal="true" aria-label="Mon compte">
+ <div class="stop"><div><span class="lab">Compte Balizo</span><h3>Mon compte</h3></div><button class="x" data-close>Fermer</button></div>
+ <div class="sbody">
+  <h4>Pseudo</h4>
+  <p class="cpnote">Le nom que tes potes voient dans l'appli.</p>
+  <div class="inl"><input id="cpPs" maxlength="20" autocomplete="nickname" aria-label="Pseudo"><button type="button" class="add" id="cpPsOk">Enregistrer</button></div>
+  <p class="cpmsg" id="cpPsMsg" role="status"></p>
+  <h4>E-mail</h4>
+  <p class="cpval" id="cpMail"></p>
+  <h4>Mot de passe</h4>
+  <form id="cpMdp" novalidate>
+   <label>Mot de passe actuel<input type="password" id="cpM0" autocomplete="current-password" maxlength="100"></label>
+   <label>Nouveau mot de passe<input type="password" id="cpM1" autocomplete="new-password" maxlength="100"></label>
+   <label>Encore une fois le nouveau<input type="password" id="cpM2" autocomplete="new-password" maxlength="100"></label>
+   <div class="inl"><button class="btn" id="cpMOk">Changer le mot de passe</button></div>
+   <p class="cpmsg" id="cpMMsg" role="status"></p>
+  </form>
+  <h4>Clé de sécurité</h4>
+  <p class="cpval" id="cpCle"></p>
+  <h4>Appareils connectés</h4>
+  <p class="cpnote">Si tu as perdu un téléphone ou oublié de te déconnecter quelque part.</p>
+  <div class="inl"><button type="button" class="lk" id="cpTout">Se déconnecter partout</button></div>
+  <p class="cpmsg" id="cpToutMsg" role="status"></p>
+ </div>
+</div>
 
 <!-- Entrée cachée de l'admin : bouton invisible dans le coin en bas à gauche, rester appuyé 5 secondes -->
 <button id="secret" aria-hidden="true" tabindex="-1"></button>
@@ -799,7 +845,7 @@ $("grid").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.classList.c
 
 // ===== Panneaux (un seul ouvert à la fois) =====
 function openL(id){closeAll();$(id).classList.add("open");$("shade").classList.add("open");document.body.classList.add("lock")}
-function closeAll(){["drawer","panel","modal"].forEach(l=>$(l).classList.remove("open"));$("shade").classList.remove("open");document.body.classList.remove("lock","menu")}
+function closeAll(){["drawer","panel","modal","cpt"].forEach(l=>$(l).classList.remove("open"));$("shade").classList.remove("open");document.body.classList.remove("lock","menu")}
 $("shade").addEventListener("click",closeAll);
 $("modal").addEventListener("click",e=>{if(e.target==$("modal"))closeAll()});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeAll));
@@ -1128,44 +1174,152 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(cv);
  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1})})();
 
-// ===== Compte Balizo et packs de pièces =====
+// ===== Compte Balizo, clé de sécurité, « Mon compte » et packs de pièces =====
 // On se connecte avec le compte de l'appli Balizo (petite fenêtre en haut). La connexion est gardée dans ce navigateur.
+// Si le compte a une clé de sécurité, le serveur ne donne rien tant que la clé n'a pas été touchée :
+// la page la demande juste après le mot de passe (même fonction « sos-cle » que la page cle.html).
 // Un pack pris ici est donné par l'appli à sa prochaine ouverture (fonction sos_recevoir_packs côté serveur).
-(function(){const SERVEUR=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?location.origin:"https://hpebvqylxynjovzzaxke.supabase.co",CLE="sb_publishable_Z9xyjcWjeKRhjAyJg6dGCA_4bT9hfhS",K="balizo-session";
+(function(){const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),SERVEUR=LOCAL?location.origin:"https://hpebvqylxynjovzzaxke.supabase.co",CLE="sb_publishable_Z9xyjcWjeKRhjAyJg6dGCA_4bT9hfhS",K="balizo-session";
  const RYTHMES={une_fois:"Une fois par compte",jour:"Chaque jour",semaine:"Chaque semaine"};
  let ses=null;try{ses=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
  const garder=s=>{ses=s;try{s?localStorage.setItem(K,JSON.stringify(s)):localStorage.removeItem(K)}catch(e){}};
- const appel=async(m,c,corps,compte)=>{const r=await fetch(SERVEUR+c,{method:m,headers:Object.assign({apikey:CLE,"Content-Type":"application/json"},compte&&ses?{Authorization:"Bearer "+ses.jeton}:{}),body:corps?JSON.stringify(corps):undefined});
-  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,code:r.status,json:j}};
- const prendSession=j=>{const uid=j&&j.user&&j.user.id;if(!j||!j.access_token||!uid)return false;
-  garder({jeton:j.access_token,relance:j.refresh_token,fin:Date.now()+(j.expires_in||3600)*1000,uid,pseudo:ses&&ses.uid==uid?ses.pseudo:undefined});return true};
+ const appel=async(m,c,corps,compte,jeton)=>{const h={apikey:CLE,"Content-Type":"application/json"};const j=jeton||(compte&&ses&&ses.jeton);if(j)h.Authorization="Bearer "+j;
+  const r=await fetch(SERVEUR+c,{method:m,headers:h,body:corps?JSON.stringify(corps):undefined});
+  const t=await r.text();let x=null;try{x=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,code:r.status,json:x}};
+ const nouvelle=(j,email)=>{const uid=j&&j.user&&j.user.id;if(!j||!j.access_token||!uid)return null;
+  return{jeton:j.access_token,relance:j.refresh_token,fin:Date.now()+(j.expires_in||3600)*1000,uid,email:email||(j.user.email||""),pseudo:ses&&ses.uid==uid?ses.pseudo:undefined,cle:"?"}};
+ const connecte=()=>!!(ses&&ses.uid&&ses.cle=="ok");
  // Le jeton dure une heure : renouvelé un peu avant. Refusé = déconnecté.
  async function frais(){if(!ses)return false;if(Date.now()<ses.fin-60000)return true;
   const r=await appel("POST","/auth/v1/token?grant_type=refresh_token",{refresh_token:ses.relance});
-  if(r.ok)return prendSession(r.json);if(r.code>=400&&r.code<500)garder(null);return false}
+  if(r.ok&&r.json&&r.json.access_token){garder(Object.assign({},ses,{jeton:r.json.access_token,relance:r.json.refresh_token,fin:Date.now()+(r.json.expires_in||3600)*1000}));return true}
+  if(r.code>=400&&r.code<500){garder(null);haut()}return false}
+ // La clé de sécurité : { cle: le compte en a une, ok: elle est passée pour cette connexion }.
+ // Un serveur sans la clé (fonction absente) = compte normal : le site marche quand même.
+ async function etatCle(){const r=await appel("POST","/rest/v1/rpc/sos_cle_etat",{},true);
+  if(r.ok&&r.json)return r.json;if(r.code==404)return{cle:false,ok:true};throw new Error("etat "+r.code)}
+ // Se déconnecter de CE navigateur seulement (scope=local) : l'appli et les autres appareils restent connectés.
+ async function sortir(partout){const s=ses;garder(null);haut();charger();if(!s)return;
+  try{await appel("POST","/rest/v1/rpc/sos_cle_fin",{},false,s.jeton)}catch(e){}
+  try{await appel("POST","/auth/v1/logout?scope="+(partout?"global":"local"),null,false,s.jeton)}catch(e){}}
 
- // ----- Haut de page -----
- const fermer=()=>{$("accF").hidden=$("accM").hidden=true;$("accIn").setAttribute("aria-expanded",false);$("accOn").setAttribute("aria-expanded",false)};
- function haut(){const on=!!(ses&&ses.uid);$("accIn").hidden=on;$("accOn").hidden=!on;fermer();
+ // ----- Haut de page : les petites fenêtres -----
+ const FEN=["accF","accK","accM"];
+ const fermer=()=>{FEN.forEach(f=>$(f).hidden=true);$("accIn").setAttribute("aria-expanded",false);$("accOn").setAttribute("aria-expanded",false)};
+ const montrerFen=f=>{fermer();$(f).hidden=false;(f=="accM"?$("accOn"):$("accIn")).setAttribute("aria-expanded",true)};
+ function haut(){const on=connecte();$("accIn").hidden=on;$("accOn").hidden=!on;if(!on)$("accM").hidden=true;
   const nom=on?ses.pseudo||"Mon compte":"";$("accPs").textContent=$("accNom").textContent=nom;$("accAv").textContent=nom.trim()[0]||"B";
-  $("pkQui").innerHTML=on?"Connecté : <b>"+esc(nom)+"</b>":""}
- function ouvrirConnexion(msg){fermer();$("accF").hidden=false;$("accIn").setAttribute("aria-expanded",true);
-  $("accErr").textContent=msg||"";$("accErr").hidden=!msg;setTimeout(()=>$("accE").focus({preventScroll:true}),30)}
- $("accIn").addEventListener("click",e=>{e.stopPropagation();$("accF").hidden?ouvrirConnexion():fermer()});
- $("accOn").addEventListener("click",e=>{e.stopPropagation();const o=$("accM").hidden;fermer();$("accM").hidden=!o;$("accOn").setAttribute("aria-expanded",o)});
+  $("pkQui").innerHTML=on?"Connecté : <b>"+esc(nom)+"</b>":"";if(!on&&$("cpt").classList.contains("open"))closeAll()}
+ const dire=(id,t)=>{$(id).textContent=t||"";$(id).hidden=!t};
+ function ouvrirConnexion(msg){if(ses&&ses.cle=="attente")return ouvrirCle(msg);
+  montrerFen("accF");dire("accErr",msg);setTimeout(()=>$("accE").focus({preventScroll:true}),30)}
+ function ouvrirCle(msg){montrerFen("accK");$("accKSec").hidden=true;dire("accKErr",msg);$("accKGo").disabled=false;$("accKGo").textContent="Toucher ma clé"}
+ $("accIn").addEventListener("click",e=>{e.stopPropagation();($("accF").hidden&&$("accK").hidden)?ouvrirConnexion():fermer()});
+ $("accOn").addEventListener("click",e=>{e.stopPropagation();$("accM").hidden?montrerFen("accM"):fermer()});
  $("accPk").addEventListener("click",fermer);
  document.addEventListener("click",e=>{if(!e.target.closest("#acc"))fermer()});
  addEventListener("keydown",e=>{if(e.key=="Escape")fermer()});
- $("accF").addEventListener("submit",async e=>{e.preventDefault();const email=$("accE").value.trim(),mdp=$("accP").value,b=$("accGo"),err=t=>{$("accErr").textContent=t;$("accErr").hidden=!t};
-  if(!email||!mdp)return err("Écris ton e-mail et ton mot de passe.");
-  err("");b.disabled=true;b.textContent="Connexion…";
-  try{const r=await appel("POST","/auth/v1/token?grant_type=password",{email,password:mdp});
-   if(r.ok&&prendSession(r.json)){$("accP").value="";haut();await charger()}
+
+ // Après le mot de passe (ou en rouvrant la page) : la clé est-elle demandée ?
+ async function suiteConnexion(){const et=await etatCle();
+  if(et.cle&&!et.ok){ses.cle="attente";garder(ses);haut();ouvrirCle();return false}
+  ses.cle="ok";garder(ses);haut();fermer();await charger();return true}
+ $("accF").addEventListener("submit",async e=>{e.preventDefault();const email=$("accE").value.trim(),mdp=$("accP").value,b=$("accGo");
+  if(!email||!mdp)return dire("accErr","Écris ton e-mail et ton mot de passe.");
+  dire("accErr","");b.disabled=true;b.textContent="Connexion…";
+  try{const r=await appel("POST","/auth/v1/token?grant_type=password",{email,password:mdp}),s=r.ok&&nouvelle(r.json,email);
+   if(s){$("accP").value="";garder(s);await suiteConnexion()}
    else{const m=r.json&&(r.json.error_code||r.json.error||"");
-    err(m=="invalid_credentials"||m=="invalid_grant"||r.code==400?"E-mail ou mot de passe faux.":r.code==429?"Trop d'essais. Attends quelques minutes.":"Connexion impossible pour l'instant. Réessaie plus tard.")}}
-  catch(x){err("Pas de connexion internet ?")}
+    dire("accErr",m=="invalid_credentials"||m=="invalid_grant"||r.code==400?"E-mail ou mot de passe faux.":r.code==429?"Trop d'essais. Attends quelques minutes.":"Connexion impossible pour l'instant. Réessaie plus tard.")}}
+  catch(x){if(ses&&ses.cle=="?"){garder(null);haut()}dire("accErr","Pas de réponse du serveur. Vérifie ta connexion internet.")}
   b.disabled=false;b.textContent="Se connecter"});
- $("accOut").addEventListener("click",()=>{if(ses)appel("POST","/auth/v1/logout",null,true).catch(()=>{});garder(null);haut();charger()});
+
+ // ----- La clé de sécurité, touchée ici même (novixia.ch est le site de la clé) -----
+ const b64=o=>{o=new Uint8Array(o);let s="";for(const x of o)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+ const de64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
+ const FONCTION=SERVEUR+"/functions/v1/sos-cle";
+ const fonction=async corps=>{const r=await fetch(FONCTION,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corps)});
+  return{code:r.status,json:await r.json().catch(()=>({}))}};
+ $("accKGo").addEventListener("click",async()=>{const b=$("accKGo");
+  if(!window.PublicKeyCredential||!navigator.credentials)return dire("accKErr","Ce navigateur ne sait pas lire les clés de sécurité. Essaie avec Chrome, Edge, Firefox ou Safari à jour.");
+  b.disabled=true;b.textContent="Touche ta clé…";dire("accKErr","");
+  try{if(!await frais())throw{fin:true};
+   const d=await appel("POST","/rest/v1/rpc/sos_cle_demande",{genre_voulu:"verif"},true);
+   if(d.code==401)throw{fin:true};
+   if(!d.ok||!d.json||!d.json.code)throw{msg:"Le serveur n'a pas préparé la clé. Réessaie dans un instant."};
+   const deb=await fonction({action:"debut",code:d.json.code});
+   if(deb.code!=200||!deb.json.options)throw{msg:"Le serveur n'a pas préparé la clé. Réessaie dans un instant."};
+   const g=JSON.parse(JSON.stringify(deb.json.options));g.challenge=de64(g.challenge);
+   g.allowCredentials=(g.allowCredentials||[]).map(x=>({type:x.type,id:de64(x.id)}));
+   const cred=await navigator.credentials.get({publicKey:g}),rr=cred.response;
+   const fin=await fonction({action:"fin",code:d.json.code,reponse:{id:b64(cred.rawId),clientDataJSON:b64(rr.clientDataJSON),authenticatorData:b64(rr.authenticatorData),signature:b64(rr.signature)}});
+   if(fin.code==200&&fin.json.ok){await suiteConnexion();return}
+   throw{msg:fin.code==403?"La clé n'a pas été acceptée. Vérifie que c'est bien la clé de ce compte, puis réessaie.":"Le serveur n'a pas répondu comme prévu. Réessaie."}}
+  catch(x){if(x&&x.fin){garder(null);haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
+   const n=x&&x.name;
+   dire("accKErr",x&&x.msg?x.msg:n=="NotAllowedError"?"La clé n'a pas été touchée à temps, ou tu as annulé. Réessaie.":n=="SecurityError"?"Cette page n'est pas à la bonne adresse pour utiliser la clé.":n=="InvalidStateError"?"Cette clé n'est pas celle du compte.":"Pas de réponse. Vérifie ta connexion internet, puis réessaie.")}
+  b.disabled=false;b.textContent="Toucher ma clé"});
+ $("accKPerdu").addEventListener("click",()=>{$("accKSec").hidden=false;dire("accKErr","");$("accKCode").focus()});
+ // Clé perdue : un des 8 codes de secours enlève les clés du compte (comme dans l'appli).
+ $("accKSec").addEventListener("submit",async e=>{e.preventDefault();const c=$("accKCode").value.trim();if(!c)return dire("accKErr","Écris un de tes codes de secours.");
+  try{if(!await frais()){garder(null);haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
+   const r=await appel("POST","/rest/v1/rpc/sos_cle_secours",{code_secours:c},true);
+   if(r.ok&&r.json=="ok"){$("accKCode").value="";await suiteConnexion();say("Ta clé est enlevée du compte. Tu peux en mettre une nouvelle dans l'appli Balizo.");return}
+   dire("accKErr",r.json=="attente"?"Trop d'erreurs. Attends une heure avant de réessayer.":"Ce code n'est pas bon. Vérifie-le, ou essaie un autre code.")}
+  catch(x){dire("accKErr","Pas de réponse du serveur. Réessaie.")}});
+ $("accKNon").addEventListener("click",()=>{fermer();sortir(false)});
+
+ // ----- Le menu du compte -----
+ $("accOut").addEventListener("click",()=>{fermer();sortir(false)});
+ $("accCpt").addEventListener("click",()=>{fermer();ouvrirCompte()});
+
+ // ----- La fenêtre « Mon compte » -----
+ const msg=(id,t,bon)=>{$(id).textContent=t||"";$(id).className="cpmsg"+(bon?" bon":"")};
+ async function ouvrirCompte(){if(!connecte())return;
+  $("cpPs").value=ses.pseudo||"";$("cpMail").textContent=ses.email||"…";$("cpCle").textContent="…";$("cpMdp").reset();
+  ["cpPsMsg","cpMMsg","cpToutMsg"].forEach(i=>msg(i,""));$("cpTout").textContent="Se déconnecter partout";$("cpTout").dataset.sur="";
+  openL("cpt");
+  try{if(!await frais())return;
+   const [u,et]=await Promise.all([appel("GET","/auth/v1/user",null,true),etatCle()]);
+   if(u.ok&&u.json&&u.json.email){ses.email=u.json.email;garder(ses);$("cpMail").textContent=u.json.email}
+   if(et.cle&&!et.ok){ses.cle="attente";garder(ses);closeAll();haut();return ouvrirCle("Ton compte demande ta clé.")}
+   const cl=et.cles||[];
+   $("cpCle").textContent=!et.cle?"Pas de clé sur ce compte. Tu peux en ajouter une dans l'appli Balizo (Potes, Réglages, Mon compte).":
+    (cl.length>1?cl.length+" clés : ":"Active : ")+cl.map(c=>c.nom).join(", ")+". Codes de secours qui restent : "+(et.secours||0)+". Pour ajouter ou enlever une clé, passe par l'appli."}
+  catch(e){$("cpCle").textContent="Pas pu lire l'état de la clé."}}
+ $("cpPsOk").addEventListener("click",async()=>{const p=$("cpPs").value.trim(),b=$("cpPsOk");
+  if(p.length<2||p.length>20)return msg("cpPsMsg","Choisis un pseudo de 2 à 20 lettres.");
+  if(p==ses.pseudo)return msg("cpPsMsg","C'est déjà ton pseudo.");
+  b.disabled=true;
+  try{if(!await frais())throw 0;
+   const r=await fetch(SERVEUR+"/rest/v1/profils?id=eq."+encodeURIComponent(ses.uid),{method:"PATCH",headers:{apikey:CLE,"Content-Type":"application/json",Authorization:"Bearer "+ses.jeton,Prefer:"return=representation"},body:JSON.stringify({pseudo:p})});
+   const a=await r.json().catch(()=>null);
+   if(r.ok&&Array.isArray(a)&&a.length){ses.pseudo=p;garder(ses);haut();msg("cpPsMsg","C'est fait. Tes potes verront ton nouveau pseudo dans quelques secondes.",true)}
+   else msg("cpPsMsg","Ça n'a pas marché. Ce pseudo est peut-être déjà pris, ou trop spécial. Essaie-en un autre.")}
+  catch(e){msg("cpPsMsg","Pas de réponse du serveur. Réessaie.")}
+  b.disabled=false});
+ // Mot de passe : on vérifie d'abord l'ancien (une connexion d'essai, refermée tout de suite), puis on met le nouveau.
+ $("cpMdp").addEventListener("submit",async e=>{e.preventDefault();const a=$("cpM0").value,n1=$("cpM1").value,n2=$("cpM2").value,b=$("cpMOk");
+  if(!a||!n1)return msg("cpMMsg","Remplis les trois cases.");
+  if(n1.length<6)return msg("cpMMsg","Le nouveau mot de passe doit faire 6 caractères au moins.");
+  if(n1!=n2)return msg("cpMMsg","Les deux nouveaux mots de passe ne sont pas pareils.");
+  if(n1==a)return msg("cpMMsg","Le nouveau mot de passe est le même que l'ancien.");
+  b.disabled=true;b.textContent="Un instant…";msg("cpMMsg","");
+  try{if(!await frais())throw 0;
+   const t=await appel("POST","/auth/v1/token?grant_type=password",{email:ses.email,password:a});
+   if(!t.ok){msg("cpMMsg",t.code==429?"Trop d'essais. Attends quelques minutes.":"Ton mot de passe actuel n'est pas le bon.")}
+   else{if(t.json&&t.json.access_token)appel("POST","/auth/v1/logout?scope=local",null,false,t.json.access_token).catch(()=>{});
+    const r=await appel("PUT","/auth/v1/user",{password:n1},true),c=r.json&&(r.json.error_code||r.json.code||"");
+    if(r.ok){$("cpMdp").reset();msg("cpMMsg","Ton mot de passe est changé. Sers-t'en la prochaine fois que tu te connectes, ici ou dans l'appli.",true)}
+    else msg("cpMMsg",c=="same_password"?"Le nouveau mot de passe est le même que l'ancien.":c=="weak_password"?"Ce mot de passe est trop simple. Prends-en un plus long.":c=="reauthentication_needed"?"Le serveur demande une vérification en plus. Change ton mot de passe depuis l'appli.":"Ça n'a pas marché. Réessaie dans un instant.")}}
+  catch(x){msg("cpMMsg","Pas de réponse du serveur. Réessaie.")}
+  b.disabled=false;b.textContent="Changer le mot de passe"});
+ // Se déconnecter partout : deux clics, pour ne pas le faire par erreur.
+ $("cpTout").addEventListener("click",()=>{const b=$("cpTout");
+  if(!b.dataset.sur){b.dataset.sur="1";b.textContent="Clique encore pour confirmer";msg("cpToutMsg","Tu seras déconnecté du site et de l'appli Balizo sur tous tes appareils.");
+   setTimeout(()=>{b.dataset.sur="";b.textContent="Se déconnecter partout"},6000);return}
+  closeAll();sortir(true);say("Tu es déconnecté partout.")});
+
  // Connexion ou déconnexion dans un autre onglet : la page suit.
  addEventListener("storage",e=>{if(e.key==K){try{ses=JSON.parse(e.newValue||"null")}catch(x){ses=null}haut();charger()}});
 
@@ -1180,7 +1334,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  const pkErr=t=>{$("pkErr").textContent=t||"";$("pkErr").hidden=!t};
  let packs=[];
  function dessiner(pris){const der={};pris.forEach(p=>{if(!der[p.pack]||p.pris_le>der[p.pack])der[p.pack]=p.pris_le});
-  $("pkGrid").innerHTML=packs.map((p,i)=>{const at=ses&&p.gratuit?prochain(p,der[p.code]):null;
+  $("pkGrid").innerHTML=packs.map((p,i)=>{const at=connecte()&&p.gratuit?prochain(p,der[p.code]):null;
    let bt="Prendre le pack",dis=false,st="";
    if(!p.gratuit){bt="Bientôt";dis=true}
    else if(at=="jamais"){bt="Déjà pris";dis=true;st="Ce pack se prend une seule fois."}
@@ -1191,8 +1345,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
     <i class="b t"></i><i class="b r"></i><i class="b bt"></i><i class="b l"></i></article>`}).join("");
   if(!packs.length)pkErr("Aucun pack pour le moment.")}
  async function charger(){pkErr("");
-  try{const co=ses?await frais():false;   // false aussi si le serveur ne répond pas : on montre les packs sans compte
-   if(!ses)haut();
+  try{const co=connecte()?await frais():false;   // false aussi si le serveur ne répond pas : on montre les packs sans compte
    const rs=await Promise.all([appel("GET","/rest/v1/packs_site?select=code,nom,detail,pieces,gratuit,rythme&order=ordre",null,co),
     co?appel("GET","/rest/v1/packs_pris?select=pack,pris_le&order=pris_le.desc&limit=200",null,true):Promise.resolve({ok:true,json:[]}),
     co?appel("GET","/rest/v1/profils?id=eq."+encodeURIComponent(ses.uid)+"&select=pseudo",null,true):Promise.resolve({ok:true,json:[]})]);
@@ -1203,19 +1356,24 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   catch(e){pkErr("Les packs n'ont pas pu se charger. Vérifie ta connexion internet.")}}
  $("pkGrid").addEventListener("click",async e=>{const b=e.target.closest("[data-pk]");if(!b||b.disabled)return;
   const st=b.nextElementSibling;
-  if(!ses){e.stopPropagation();ouvrirConnexion("Connecte-toi pour prendre ce pack.");return}   // sinon ce même clic referme la fenêtre
-  b.disabled=true;b.textContent="Un instant…";
-  try{if(!await frais()){haut();ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.");b.disabled=false;b.textContent="Prendre le pack";return}
+  if(!connecte()){e.stopPropagation();ouvrirConnexion("Connecte-toi pour prendre ce pack.");return}   // stop : sinon ce même clic referme la fenêtre
+  e.stopPropagation();b.disabled=true;b.textContent="Un instant…";
+  const remettre=()=>{b.disabled=false;b.textContent="Prendre le pack"};
+  try{if(!await frais()){haut();ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.");return remettre()}
    const r=await appel("POST","/rest/v1/rpc/sos_prendre_pack",{p_code:b.dataset.pk},true),j=r.json||{};
-   if(r.code==401){garder(null);haut();ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.");b.disabled=false;b.textContent="Prendre le pack";return}
+   if(r.code==401){garder(null);haut();ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.");return remettre()}
+   if(r.code==403){ses.cle="attente";garder(ses);haut();ouvrirCle("Ton compte demande ta clé.");return remettre()}
    if(r.ok&&j.ok){b.textContent="Pris";st.className="st ok";st.textContent=j.pieces+" pièces t'attendent. Ouvre l'appli Balizo pour les recevoir.";return}
    b.textContent="Déjà pris";st.textContent=j.raison=="deja"?(j.prochain?"Tu pourras le reprendre "+quandP(j.prochain)+".":"Ce pack se prend une seule fois.")
     :j.raison=="bientot"?"Ce pack n'est pas encore ouvert.":"Ça n'a pas marché. Recharge la page et réessaie."}
-  catch(x){b.disabled=false;b.textContent="Prendre le pack";st.textContent="Pas de connexion internet ?"}});
+  catch(x){remettre();st.textContent="Pas de connexion internet ?"}});
 
+ // À l'ouverture : la connexion gardée est relue (jeton, clé), puis les packs.
  // Arrivée par le lien de l'appli (novixia.ch/#balizo) : on va droit aux packs une fois qu'ils sont là.
- haut();charger().then(()=>{if(location.hash=="#balizo")scrollTo({top:scrollY+$("balizo").getBoundingClientRect().top-70,behavior:"instant"})})})();
-
+ (async()=>{haut();
+  if(ses&&ses.uid){try{if(await frais()){const et=await etatCle();ses.cle=et.cle&&!et.ok?"attente":"ok";garder(ses);haut()}}catch(e){}}
+  await charger();
+  if(location.hash=="#balizo")scrollTo({top:scrollY+$("balizo").getBoundingClientRect().top-70,behavior:"instant"})})()})();
 renderShop();
 </script>
 </body>
