@@ -355,6 +355,22 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 .arow small{color:var(--mut);font-size:14px}
 .tools{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}
 
+/* ===== Compte Balizo : « Connexion », ou le rond avec le pseudo ===== */
+.acc{position:relative}
+.accb{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:6px 0;transition:color .3s}
+.accb:hover{color:var(--ink)}
+.accb .av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--bg);font-family:var(--serif);font-size:14px;letter-spacing:0;text-transform:uppercase}
+.accb .ps{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.06em;text-transform:none;font-size:14px;color:var(--ink)}
+.accm{position:absolute;right:0;top:calc(100% + 14px);z-index:25;width:230px;background:var(--bg2);border:1px solid var(--gold);padding:16px 18px 12px}
+.accm small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.accm b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;margin:4px 0 12px;overflow-wrap:anywhere}
+.accm a,.accm button{display:block;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut);transition:color .3s}
+.accm a:hover,.accm button:hover{color:var(--gold2)}
+.accb .ic{display:none;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%}
+.accb .ic svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.acts{margin-left:28px}
+@media (max-width:1240px){.accb .ps,.accb .tx{display:none}.accb .ic{display:inline-grid}}
+
 /* ===== Petits écrans ===== */
 @media (max-width:980px){
  .hero{grid-template-columns:1fr;gap:50px;min-height:0;padding:40px 0 70px}
@@ -418,6 +434,15 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
  </nav>
  <div class="acts">
   <button class="menub" id="menub" aria-controls="nav">Menu</button>
+  <div class="acc" id="acc">
+   <a class="accb" id="accIn" href="sos-potes/packs.html"><span class="tx">Connexion</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span></a>
+   <button class="accb" id="accOn" hidden aria-haspopup="true" aria-expanded="false"><span class="av" id="accAv"></span><span class="ps" id="accPs"></span></button>
+   <div class="accm" id="accM" hidden>
+    <small>Compte Balizo</small><b id="accNom"></b>
+    <a href="sos-potes/packs.html">Mes packs de pièces</a>
+    <button type="button" id="accOut">Se déconnecter</button>
+   </div>
+  </div>
   <button class="cartb" id="cartb">Panier <span class="n" id="count">0</span></button>
  </div>
 </div></header>
@@ -1059,6 +1084,30 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  if("ResizeObserver"in window)new ResizeObserver(()=>{size();kick()}).observe(cv);else addEventListener("resize",()=>{size();kick()});
  if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(cv);
  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1})})();
+
+// ===== Compte Balizo : la connexion se fait sur sos-potes/packs.html, et elle est gardée dans ce navigateur =====
+(function(){const SERVEUR=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?location.origin:"https://hpebvqylxynjovzzaxke.supabase.co",CLE="sb_publishable_Z9xyjcWjeKRhjAyJg6dGCA_4bT9hfhS",K="balizo-session";
+ const lire=()=>{try{return JSON.parse(localStorage.getItem(K)||"null")}catch(e){return null}};
+ const garder=s=>{try{s?localStorage.setItem(K,JSON.stringify(s)):localStorage.removeItem(K)}catch(e){}};
+ const appel=(m,c,corps,s)=>fetch(SERVEUR+c,{method:m,headers:Object.assign({apikey:CLE,"Content-Type":"application/json"},s?{Authorization:"Bearer "+s.jeton}:{}),body:corps?JSON.stringify(corps):undefined});
+ function montrer(s){const on=!!(s&&s.uid);$("accIn").hidden=on;$("accOn").hidden=!on;if(!on){$("accM").hidden=true;return}
+  const nom=s.pseudo||"Mon compte";$("accPs").textContent=nom;$("accNom").textContent=nom;$("accAv").textContent=(nom.trim()[0]||"B")}
+ // Le jeton dure une heure : renouvelé s'il le faut. Refusé = déconnecté.
+ async function frais(s){if(Date.now()<s.fin-60000)return s;
+  const r=await appel("POST","/auth/v1/token?grant_type=refresh_token",{refresh_token:s.relance});if(!r.ok)return r.status>=400&&r.status<500?null:s;
+  const j=await r.json();if(!j.access_token)return null;return Object.assign({},s,{jeton:j.access_token,relance:j.refresh_token,fin:Date.now()+(j.expires_in||3600)*1000})}
+ async function relire(){let s=lire();montrer(s);if(!s)return;
+  try{s=await frais(s);if(!s){garder(null);montrer(null);return}
+   const r=await appel("GET","/rest/v1/profils?id=eq."+encodeURIComponent(s.uid)+"&select=pseudo",null,s);
+   if(r.status==401){garder(null);montrer(null);return}
+   if(r.ok){const a=await r.json();if(a[0]&&a[0].pseudo)s.pseudo=a[0].pseudo}garder(s);montrer(s)}catch(e){}}
+ $("accOn").addEventListener("click",e=>{e.stopPropagation();const o=$("accM").hidden;$("accM").hidden=!o;$("accOn").setAttribute("aria-expanded",o)});
+ document.addEventListener("click",e=>{if(!e.target.closest("#acc"))$("accM").hidden=true});
+ addEventListener("keydown",e=>{if(e.key=="Escape")$("accM").hidden=true});
+ $("accOut").addEventListener("click",()=>{const s=lire();if(s)appel("POST","/auth/v1/logout",null,s).catch(()=>{});garder(null);montrer(null)});
+ // Connexion ou déconnexion dans un autre onglet : le haut de page suit.
+ addEventListener("storage",e=>{if(e.key==K)montrer(lire())});
+ relire()})();
 
 renderShop();
 </script>
