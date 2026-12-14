@@ -55,7 +55,8 @@ header.sc{border-color:var(--line)}
 .logo{font-family:var(--serif);font-size:21px;letter-spacing:.36em;text-transform:uppercase;color:var(--ink)}
 .nav{display:flex;gap:36px}
 .nav a,.tlink{position:relative;padding:6px 0}
-.nav a{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transition:color .3s}
+.nav a{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transition:color .3s;white-space:nowrap}
+@media (min-width:981px) and (max-width:1180px){.nav{gap:22px}.nav a{letter-spacing:.14em}}
 .nav a::after,.tlink::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .nav a:hover{color:var(--ink)}
 .nav a:hover::after,.tlink:hover::after{transform:scaleX(1);transform-origin:left}
@@ -262,8 +263,10 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 .win .stop{padding:22px 26px 18px}
 .win .stop h3{font-size:26px}
 .win .sbody{padding:6px 26px 26px}
-.tabs{display:flex;gap:26px;padding:0 26px;border-bottom:1px solid var(--line)}
-.tabs button{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:14px 0;border-bottom:1px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s}
+.tabs{display:flex;gap:22px;padding:0 26px;border-bottom:1px solid var(--line);overflow-x:auto}
+.perr{margin-top:16px;font-size:15px;color:#d98a6a}
+#pCv{display:block;width:100%;height:auto;margin-top:18px;border:1px solid var(--line)}
+.tabs button{flex:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:14px 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{color:var(--gold);border-color:var(--gold)}
 .stop{display:flex;justify-content:space-between;align-items:flex-end;padding:28px 30px 22px;border-bottom:1px solid var(--line)}
@@ -411,7 +414,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <header id="hd"><div class="wrap bar">
  <a class="logo" href="#top">Novixia</a>
  <nav class="nav" id="nav">
-  <a href="#boutique">Boutique</a><a href="#service">Comment ça marche</a><a href="#atelier">L'atelier</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+  <a href="#boutique">Boutique</a><a href="#service">Comment ça marche</a><a href="#atelier">L'atelier</a><a href="#faq">Questions</a><a href="sos-potes/packs.html">Balizo</a><a href="#contact">Contact</a>
  </nav>
  <div class="acts">
   <button class="menub" id="menub" aria-controls="nav">Menu</button>
@@ -511,7 +514,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <footer><div class="wrap">
  <div class="fgrid">
   <div><a class="logo" href="#top">Novixia</a><p style="margin-top:12px">Fichiers numériques à télécharger.<br>Grône, Valais, Suisse.</p></div>
-  <div><h4>Boutique</h4><ul><li><a href="#boutique">Tous les fichiers</a></li><li><a href="#service">Comment ça marche</a></li><li><a href="#atelier">L'atelier</a></li></ul></div>
+  <div><h4>Boutique</h4><ul><li><a href="#boutique">Tous les fichiers</a></li><li><a href="#service">Comment ça marche</a></li><li><a href="#atelier">L'atelier</a></li><li><a href="sos-potes/packs.html">Pièces pour Balizo</a></li></ul></div>
   <div><h4>Aide</h4><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="legal.html#remboursement">Remboursement</a></li><li><a href="#contact">Contact</a></li></ul></div>
   <div><h4>Légal</h4><ul><li><a href="legal.html#cgv">Conditions de vente</a></li><li><a href="legal.html#mentions">Mentions légales</a></li><li><a href="legal.html#confidentialite">Confidentialité</a></li><li><a href="legal.html#cookies">Cookies</a></li></ul></div>
  </div>
@@ -546,7 +549,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <button id="secret" aria-hidden="true" tabindex="-1"></button>
 <div class="win panel" id="panel" role="dialog" aria-modal="true" aria-label="Administration">
  <div class="stop"><div><span class="lab">Espace privé</span><h3>Administration</h3></div><button class="x" data-close>Fermer</button></div>
- <div class="tabs" id="aTabs"><button type="button" class="on" data-t="prod">Produits</button><button type="button" data-t="cat">Catégories</button><button type="button" data-t="out">Outils</button></div>
+ <div class="tabs" id="aTabs"><button type="button" class="on" data-t="prod">Produits</button><button type="button" data-t="cat">Catégories</button><button type="button" data-t="pay">Paiement</button><button type="button" data-t="out">Outils</button></div>
  <div class="sbody">
 
   <!-- Onglet Produits : la liste, ou la fiche à remplir -->
@@ -587,6 +590,30 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
    <h4>Catégories</h4>
    <div class="chips" id="chips"></div>
    <div class="inl"><input id="cN" placeholder="Nouvelle catégorie" maxlength="40"><button type="button" class="add" id="cAdd">Ajouter</button></div>
+  </div>
+
+  <!-- Onglet Paiement : fabrique un QR code de paiement (comme sur une QR-facture) à envoyer au client -->
+  <div data-pane="pay" hidden>
+   <h4>QR code de paiement</h4>
+   <p class="astate">Le client scanne ce code avec son appli bancaire : ton IBAN, ton nom et ton adresse se remplissent tout seuls. Tes infos restent sur cet ordinateur, elles ne sont pas mises sur le site.</p>
+   <label>Nom du titulaire du compte<input id="pN" maxlength="70" autocomplete="off"></label>
+   <div class="two">
+    <label>Rue<input id="pR" maxlength="70" autocomplete="off"></label>
+    <label>Numéro<input id="pU" maxlength="16" autocomplete="off"></label>
+   </div>
+   <div class="two">
+    <label>Code postal<input id="pZ" maxlength="16" autocomplete="off"></label>
+    <label>Localité<input id="pV" maxlength="35" autocomplete="off"></label>
+   </div>
+   <label>IBAN (CH ou LI)<input id="pI" maxlength="34" autocomplete="off" spellcheck="false"></label>
+   <div class="two">
+    <label>Montant en CHF (vide = le client choisit)<input id="pM" inputmode="decimal" autocomplete="off"></label>
+    <label>Message (facultatif)<input id="pT" maxlength="140" autocomplete="off"></label>
+   </div>
+   <label class="chk"><input type="checkbox" id="pK">Garder mes infos sur cet ordinateur</label>
+   <p class="perr" id="pErr" role="status"></p>
+   <canvas id="pCv" hidden></canvas>
+   <div class="inl"><button type="button" class="btn" id="pDl" disabled>Télécharger l'image</button></div>
   </div>
 
   <!-- Onglet Outils -->
@@ -766,6 +793,127 @@ function checkout(){renderCart();const ids=cartIds();if(!ids.length)return;let t
   <p>Ta messagerie ne s'est pas ouverte ? Copie ta commande et envoie-la à <a href="mailto:${SHOP_EMAIL}">${SHOP_EMAIL}</a>.</p>
   <textarea id="order" readonly>${esc(body)}</textarea><button class="add" id="copy">Copier la commande</button></div>`}
 $("cgo").addEventListener("click",checkout);
+
+// <QR-DEBUT>
+// ===== Fabriquer un QR code (norme ISO 18004), niveau de correction M, mode « octets » =====
+// Tout est calculé ici, sans librairie et sans Internet.
+const QR=(function(){
+ const ECC=[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28],   // octets de correction par bloc (versions 1 à 25)
+       BLK=[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21];                  // nombre de blocs (versions 1 à 25)
+ // Nombre de cases libres pour les données, puis nombre d'octets de données
+ const brut=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
+ const capa=v=>Math.floor(brut(v)/8)-ECC[v-1]*BLK[v-1];
+ // Correction d'erreurs Reed-Solomon
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+ function rsDiv(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;
+  for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){r[j]=mul(r[j],root);if(j+1<deg)r[j]^=r[j+1]}root=mul(root,2)}return r}
+ function rsReste(data,div){const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
+ // Positions des petits carrés d'alignement
+ function alignement(v){const n=v*4+17,na=v==1?0:Math.floor(v/7)+2,pos=[];
+  if(na){const pas=Math.ceil((n-13)/(na*2-2))*2;pos.push(6);for(let p=n-7;pos.length<na;p-=pas)pos.splice(1,0,p)}return pos}
+ const MASQUES=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,
+  (x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+
+ function make(texte){
+  // 1. Le texte en octets, et la plus petite taille de QR code qui suffit (25 au plus, règle des QR-factures)
+  const oct=[...new TextEncoder().encode(texte)];let v=1;
+  for(;;v++){if(v>25)throw new Error("texte trop long");if(4+(v<10?8:16)+8*oct.length<=capa(v)*8)break}
+  const bits=[],met=(val,nb)=>{for(let i=nb-1;i>=0;i--)bits.push((val>>>i)&1)},place=capa(v)*8;
+  met(4,4);met(oct.length,v<10?8:16);oct.forEach(b=>met(b,8));
+  met(0,Math.min(4,place-bits.length));met(0,(8-bits.length%8)%8);
+  for(let p=0xEC;bits.length<place;p^=0xEC^0x11)met(p,8);
+  const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bits[i+j];data.push(b)}
+  // 2. On coupe en blocs, on ajoute la correction d'erreurs, puis on mélange les blocs
+  const nb=BLK[v-1],ecl=ECC[v-1],tot=Math.floor(brut(v)/8),courts=nb-tot%nb,lg=Math.floor(tot/nb),div=rsDiv(ecl),blocs=[];
+  for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+lg-ecl+(i<courts?0:1));k+=d.length;const e=rsReste(d,div);if(i<courts)d.push(0);blocs.push(d.concat(e))}
+  const tout=[];for(let i=0;i<blocs[0].length;i++)blocs.forEach((b,j)=>{if(i!=lg-ecl||j>=courts)tout.push(b[i])});
+  // 3. Le dessin : M = cases noires, F = cases réservées (repères, format)
+  const n=v*4+17,M=[],F=[];for(let y=0;y<n;y++){M.push(new Array(n).fill(false));F.push(new Array(n).fill(false))}
+  const pose=(x,y,noir)=>{M[y][x]=noir;F[y][x]=true};
+  for(let i=0;i<n;i++){pose(6,i,i%2==0);pose(i,6,i%2==0)}
+  const coin=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;
+   if(x>=0&&x<n&&y>=0&&y<n)pose(x,y,d!=2&&d!=4)}};
+  coin(3,3);coin(n-4,3);coin(3,n-4);
+  const pos=alignement(v),na=pos.length;
+  for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i==0&&j==0)||(i==0&&j==na-1)||(i==na-1&&j==0))continue;
+   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)pose(pos[i]+dx,pos[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}
+  // Les 15 bits de format (niveau M + numéro du masque), écrits deux fois
+  const format=m=>{let r=m;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(m<<10|r)^0x5412,g=i=>((b>>>i)&1)!=0;
+   for(let i=0;i<=5;i++)pose(8,i,g(i));pose(8,7,g(6));pose(8,8,g(7));pose(7,8,g(8));for(let i=9;i<15;i++)pose(14-i,8,g(i));
+   for(let i=0;i<8;i++)pose(n-1-i,8,g(i));for(let i=8;i<15;i++)pose(8,n-15+i,g(i));pose(8,n-8,true)};
+  format(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;
+   for(let i=0;i<18;i++){const noir=((b>>>i)&1)!=0,a=n-11+i%3,c=Math.floor(i/3);pose(a,c,noir);pose(c,a,noir)}}
+  // 4. Les données, posées en zigzag de bas en haut depuis le coin en bas à droite
+  let k=0;for(let dr=n-1;dr>=1;dr-=2){if(dr==6)dr=5;
+   for(let ve=0;ve<n;ve++)for(let j=0;j<2;j++){const x=dr-j,monte=((dr+1)&2)==0,y=monte?n-1-ve:ve;
+    if(!F[y][x]&&k<tout.length*8){M[y][x]=((tout[k>>>3]>>>(7-(k&7)))&1)!=0;k++}}}
+  // 5. On essaie les 8 masques et on garde celui qui se lit le mieux
+  const masque=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MASQUES[m](x,y))M[y][x]=!M[y][x]};
+  const note=()=>{let s=0;const motif=[true,false,true,true,true,false,true,false,false,false,false];
+   for(let sens=0;sens<2;sens++)for(let a=0;a<n;a++){let suite=1;
+    for(let b=1;b<n;b++){if((sens?M[b][a]:M[a][b])==(sens?M[b-1][a]:M[a][b-1])){suite++;if(suite==5)s+=3;else if(suite>5)s++}else suite=1}
+    for(let b=0;b+11<=n;b++){let f=true,r=true;for(let i=0;i<11;i++){const c=sens?M[b+i][a]:M[a][b+i];if(c!=motif[i])f=false;if(c!=motif[10-i])r=false}if(f)s+=40;if(r)s+=40}}
+   for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c==M[y][x+1]&&c==M[y+1][x]&&c==M[y+1][x+1])s+=3}
+   let noirs=0;for(const l of M)for(const c of l)if(c)noirs++;
+   return s+Math.floor(Math.abs(noirs*20-n*n*10)/(n*n))*10};
+  let mieux=0,min=Infinity;for(let m=0;m<8;m++){masque(m);format(m);const p=note();if(p<min){min=p;mieux=m}masque(m)}
+  masque(mieux);format(mieux);
+  return{n,M,v,masque:mieux}}
+ return{make,_essais:{capa,rsDiv,rsReste,alignement}}})();
+
+// ===== QR code de paiement : le même code que sur une QR-facture suisse =====
+// Le client le scanne avec son appli bancaire : IBAN, nom et adresse se remplissent tout seuls.
+const ibanNet=s=>String(s||"").replace(/\s+/g,"").toUpperCase();
+function ibanOk(s){s=ibanNet(s);if(!/^(CH|LI)\d{2}[0-9A-Z]{17}$/.test(s))return false;       // IBAN suisse : 21 caractères
+ const t=(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);let r=0;for(const ch of t)r=(r*10+ +ch)%97;return r==1}
+const qrIban=s=>{const i=+ibanNet(s).slice(4,9);return i>=30000&&i<=31999};                   // ce type d'IBAN demande une référence
+const champ=(s,max)=>String(s||"").replace(/[\r\n\t]+/g," ").trim().slice(0,max);
+function montantPay(s){s=String(s||"").replace(/['’\s]/g,"").replace(",",".");if(!s)return"";
+ const v=Number(s);return !isFinite(v)||v<0.01||v>999999999.99?null:v.toFixed(2)}
+// Le texte caché dans le QR code : 31 lignes, dans l'ordre exact demandé par la norme suisse (version 0200)
+function texteQr(o){return["SPC","0200","1",ibanNet(o.iban),
+ "S",champ(o.nom,70),champ(o.rue,70),champ(o.num,16),champ(o.npa,16),champ(o.ville,35),"CH",     // à qui payer
+ "","","","","","","",                                                                             // 7 lignes vides (réservées)
+ o.montant||"","CHF",                                                                              // montant vide = le client choisit
+ "","","","","","","",                                                                             // qui paie : laissé vide
+ "NON","",champ(o.message,140),"EPD"].join("\n")}
+// <QR-FIN>
+
+// Le dessin de la carte de paiement : QR code avec la croix suisse à gauche, tes infos à droite
+function dessinePay(cv,o){const q=QR.make(texteQr(o)),L=1240,H=700,g=cv.getContext("2d");cv.width=L;cv.height=H;
+ g.fillStyle="#fff";g.fillRect(0,0,L,H);
+ const zone=560,px=Math.floor(zone/q.n),t=px*q.n,x0=60+Math.floor((zone-t)/2),y0=70+Math.floor((zone-t)/2);
+ g.fillStyle="#000";for(let y=0;y<q.n;y++)for(let x=0;x<q.n;x++)if(q.M[y][x])g.fillRect(x0+x*px,y0+y*px,px,px);
+ const s=Math.round(t*7/46),cx=x0+t/2,cy=y0+t/2,b=s*.84,a=b*.2,l=b*.62;           // croix suisse : 7 mm sur 46 mm
+ g.fillStyle="#fff";g.fillRect(cx-s/2,cy-s/2,s,s);g.fillStyle="#000";g.fillRect(cx-b/2,cy-b/2,b,b);
+ g.fillStyle="#fff";g.fillRect(cx-a/2,cy-l/2,a,l);g.fillRect(cx-l/2,cy-a/2,l,a);
+ let y=110;const X=690,LARG=L-X-50;g.fillStyle="#000";g.textBaseline="alphabetic";
+ const titre=t=>{g.font="bold 22px Arial,Helvetica,sans-serif";g.fillText(t,X,y);y+=38};
+ const ligne=(t,taille)=>{g.font=(taille||28)+"px Arial,Helvetica,sans-serif";let cur="";
+  for(const mot of String(t).split(" ")){const essai=cur?cur+" "+mot:mot;if(cur&&g.measureText(essai).width>LARG){g.fillText(cur,X,y);y+=38;cur=mot}else cur=essai}
+  if(cur){g.fillText(cur,X,y);y+=38}};
+ titre("Compte / Payable à");ligne(ibanNet(o.iban).replace(/(.{4})/g,"$1 ").trim());ligne(champ(o.nom,70));
+ if(champ(o.rue,70))ligne((champ(o.rue,70)+" "+champ(o.num,16)).trim());ligne(champ(o.npa,16)+" "+champ(o.ville,35));
+ y+=26;titre("Monnaie et montant");ligne("CHF "+(o.montant?Number(o.montant).toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2}):"(montant au choix)"));
+ if(champ(o.message,140)){y+=26;titre("Informations");ligne(champ(o.message,140),26)}
+ g.fillStyle="#555";g.font="22px Arial,Helvetica,sans-serif";g.fillText("À scanner avec une appli bancaire suisse.",60,H-36)}
+
+const PAY_CLE="novixia-or-paiement";
+function majPay(){
+ const o={nom:$("pN").value,rue:$("pR").value,num:$("pU").value,npa:$("pZ").value,ville:$("pV").value,iban:$("pI").value,message:$("pT").value},m=montantPay($("pM").value);
+ let err=!champ(o.nom,70)?"Écris le nom du titulaire du compte.":!champ(o.npa,16)||!champ(o.ville,35)?"Écris le code postal et la localité."
+  :!ibanNet(o.iban)?"Écris ton IBAN.":!ibanOk(o.iban)?"Cet IBAN n'est pas correct. Vérifie les chiffres."
+  :qrIban(o.iban)?"C'est un QR-IBAN : il demande un numéro de référence. Utilise plutôt ton IBAN normal.":m===null?"Le montant n'est pas correct.":"";
+ if(!err){o.montant=m;try{dessinePay($("pCv"),o)}catch(e){err="Le texte est trop long pour le QR code."}}
+ $("pErr").textContent=err;$("pCv").hidden=!!err;$("pDl").disabled=!!err;
+ // Tes infos ne sont gardées que si tu coches la case, et seulement dans ce navigateur
+ try{if($("pK").checked)localStorage.setItem(PAY_CLE,JSON.stringify({nom:o.nom,rue:o.rue,num:o.num,npa:o.npa,ville:o.ville,iban:o.iban}));else localStorage.removeItem(PAY_CLE)}catch(e){}}
+(function(){const d=get(PAY_CLE,null);
+ if(d&&typeof d=="object"){$("pN").value=d.nom||"";$("pR").value=d.rue||"";$("pU").value=d.num||"";$("pZ").value=d.npa||"";$("pV").value=d.ville||"";$("pI").value=d.iban||"";$("pK").checked=true}
+ document.querySelector('[data-pane="pay"]').addEventListener("input",majPay);
+ $("pDl").addEventListener("click",()=>$("pCv").toBlob(b=>{if(!b)return;const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="qr-paiement-novixia.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},"image/png"));
+ majPay()})();
 
 // ===== Admin (caché) : bouton invisible en bas à gauche, rester appuyé 5 secondes =====
 (function(){const s=$("secret");let t;
