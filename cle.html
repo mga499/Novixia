@@ -5,33 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>SOS Potes · Clé de sécurité</title>
+<title>Balizo · Clé de sécurité</title>
 <style>
+  /* Les couleurs et les formes de l'appli Balizo (thème sombre de Ui.java) */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { background: #121417; color: #e9ebee; font: 16px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; padding: 28px 16px; }
+  body { background: #0B0C10; color: #F4F5F8; font: 16px/1.5 Roboto, "Segoe UI", system-ui, Arial, sans-serif; display: flex; justify-content: center; padding: 28px 16px; }
   main { width: 100%; max-width: 440px; }
-  .marque { font-size: 14px; color: #9aa1ab; margin: 0 0 18px; }
-  h1 { font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 650; }
-  p { margin: 0 0 14px; color: #c3c8d0; }
-  .carte { background: #1b1e23; border: 1px solid #2c3037; border-radius: 10px; padding: 16px; margin: 0 0 16px; }
-  .nombre { font: 650 40px/1.1 ui-monospace, Consolas, monospace; letter-spacing: 6px; color: #fff; margin: 4px 0 8px; }
-  .petit { font-size: 14px; color: #9aa1ab; margin: 0; }
-  label { display: block; font-size: 14px; color: #9aa1ab; margin: 0 0 6px; }
-  input { width: 100%; background: #121417; color: #e9ebee; border: 1px solid #3a3f48; border-radius: 8px; padding: 11px 12px; font: inherit; margin: 0 0 16px; }
-  input:focus, button:focus-visible { outline: 2px solid #7fb0ff; outline-offset: 2px; }
-  button { width: 100%; border: 0; border-radius: 8px; padding: 14px 16px; font: 600 16px/1.2 inherit; cursor: pointer; background: #d8343b; color: #fff; }
-  button:disabled { background: #3a3f48; color: #9aa1ab; cursor: default; }
-  button.autre { background: #2c3037; color: #e9ebee; margin-top: 10px; }
-  .erreur { color: #ff9c9c; }
+  .marque { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; color: #F4F5F8; margin: 0 0 22px; }
+  .marque .logo { width: 44px; height: 44px; }
+  h1 { font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 700; }
+  p { margin: 0 0 14px; color: #9DA3B2; }
+  .carte { background: #16181F; border: 0; border-radius: 22px; padding: 18px; margin: 0 0 16px; }
+  .nombre { font: 700 40px/1.1 ui-monospace, Consolas, monospace; letter-spacing: 6px; color: #F4F5F8; margin: 4px 0 8px; }
+  .petit { font-size: 14px; color: #9DA3B2; margin: 0; }
+  label { display: block; font-size: 14px; color: #9DA3B2; margin: 0 0 6px; }
+  input { width: 100%; background: #242833; color: #F4F5F8; border: 1.5px solid transparent; border-radius: 16px; padding: 13px 14px; font: inherit; margin: 0 0 16px; outline: 0; }
+  input:focus { border-color: #5566F7; }
+  button:focus-visible { outline: 2px solid #97A2FF; outline-offset: 2px; }
+  button { width: 100%; min-height: 52px; border: 0; border-radius: 200px; padding: 14px 22px; font: 500 16px/1.2 inherit; font-family: inherit; cursor: pointer; background: #5566F7; color: #F4F5F8; }
+  button:hover { background: #4757E8; }
+  button:disabled { background: #242833; color: #9DA3B2; cursor: default; }
+  button.autre { background: #242833; color: #F4F5F8; margin-top: 10px; }
+  button.autre:hover { background: #2E3340; }
+  .erreur { color: #FF6B7A; }
   .codes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; font: 600 17px/1.2 ui-monospace, Consolas, monospace; }
-  .codes li { background: #121417; border: 1px solid #2c3037; border-radius: 6px; padding: 9px 6px; text-align: center; }
+  .codes li { background: #242833; border: 0; border-radius: 12px; padding: 10px 6px; text-align: center; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <p class="marque">SOS Potes</p>
+  <p class="marque"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bzF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="bzC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="bzM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#bzF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#bzC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#bzM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg>Balizo</p>
 
   <section id="attente">
     <h1>Un instant</h1>
@@ -40,13 +45,13 @@
 
   <section id="vide" hidden>
     <h1>Cette page s'ouvre depuis l'appli</h1>
-    <p>Elle sert à toucher ta clé de sécurité quand SOS Potes te le demande. Ouvre l'appli, puis choisis « Toucher ma clé ».</p>
+    <p>Elle sert à toucher ta clé de sécurité quand Balizo te le demande. Ouvre l'appli, puis choisis « Toucher ma clé ».</p>
     <p>Si quelqu'un t'a envoyé un lien vers cette page, ne le suis pas.</p>
   </section>
 
   <section id="perime" hidden>
     <h1>Cette demande n'est plus valable</h1>
-    <p>Elle dure 5 minutes et ne sert qu'une fois. Retourne dans SOS Potes et recommence.</p>
+    <p>Elle dure 5 minutes et ne sert qu'une fois. Retourne dans Balizo et recommence.</p>
   </section>
 
   <section id="pret" hidden>
@@ -67,12 +72,12 @@
 
   <section id="fini" hidden>
     <h1>C'est bon</h1>
-    <p>Ta clé est reconnue. Tu peux fermer cette page et retourner dans SOS Potes.</p>
+    <p>Ta clé est reconnue. Tu peux fermer cette page et retourner dans Balizo.</p>
   </section>
 
   <section id="ajoutee" hidden>
     <h1>Ta clé est enregistrée</h1>
-    <p>À partir de maintenant, SOS Potes la demandera après ton mot de passe à chaque nouvelle connexion.</p>
+    <p>À partir de maintenant, Balizo la demandera après ton mot de passe à chaque nouvelle connexion.</p>
     <div id="blocCodes" hidden>
       <div class="carte">
         <p><strong>Tes codes de secours</strong></p>
@@ -81,7 +86,7 @@
       </div>
       <button id="copier" type="button" class="autre">Copier les codes</button>
     </div>
-    <p style="margin-top:16px">Tu peux ensuite fermer cette page et retourner dans SOS Potes.</p>
+    <p style="margin-top:16px">Tu peux ensuite fermer cette page et retourner dans Balizo.</p>
   </section>
 
   <section id="pasPossible" hidden>
