@@ -435,6 +435,10 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 .cpmsg{margin-top:12px;font-size:15px;color:#d98a6a;min-height:1px}
 .cpmsg.bon{color:var(--gold2)}
 #cpt .inl input{margin:0}
+.cpconf{margin-top:16px;padding:16px 18px;border:1px solid var(--gold);background:var(--bg2)}
+.cpconf p.cpval{margin-bottom:4px}
+.cpconf .inl{margin-top:12px}
+.cpatt{margin-top:6px;color:var(--gold2);font-size:15px}
 @media (max-width:620px){.accm,#accF{position:fixed;left:14px;right:14px;top:72px;width:auto}}
 
 /* ===== Petits écrans ===== */
@@ -669,7 +673,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 
 <div id="toast" role="status"><span id="toastT"></span><button type="button" id="toastB">Voir le panier</button></div>
 
-<!-- Mon compte (compte de l'appli Balizo) : pseudo, e-mail, mot de passe, clé, déconnexion partout -->
+<!-- Mon compte (compte de l'appli Balizo) : pseudo, e-mail, mot de passe, clé, déconnexion partout. Version 6.1 : chaque changement se confirme (clé ou mot de passe) -->
 <div class="win panel" id="cpt" role="dialog" aria-modal="true" aria-label="Mon compte">
  <div class="stop"><div><span class="lab">Compte Balizo</span><h3>Mon compte</h3></div><button class="x" data-close>Fermer</button></div>
  <div class="sbody">
@@ -679,9 +683,14 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
   <p class="cpmsg" id="cpPsMsg" role="status"></p>
   <h4>E-mail</h4>
   <p class="cpval" id="cpMail"></p>
+  <p class="cpatt" id="cpMailAtt" hidden></p>
+  <form id="cpEm" novalidate>
+   <label>Nouvel e-mail<input type="email" id="cpE1" autocomplete="email" maxlength="120"></label>
+   <div class="inl"><button class="btn" id="cpEOk">Changer l'e-mail</button></div>
+   <p class="cpmsg" id="cpEMsg" role="status"></p>
+  </form>
   <h4>Mot de passe</h4>
   <form id="cpMdp" novalidate>
-   <label>Mot de passe actuel<input type="password" id="cpM0" autocomplete="current-password" maxlength="100"></label>
    <label>Nouveau mot de passe<input type="password" id="cpM1" autocomplete="new-password" maxlength="100"></label>
    <label>Encore une fois le nouveau<input type="password" id="cpM2" autocomplete="new-password" maxlength="100"></label>
    <div class="inl"><button class="btn" id="cpMOk">Changer le mot de passe</button></div>
@@ -689,6 +698,16 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
   </form>
   <h4>Clé de sécurité</h4>
   <p class="cpval" id="cpCle"></p>
+  <!-- Chaque changement se confirme : la clé si le compte en a une, sinon le mot de passe actuel. Cette boîte se pose sous le changement en cours. -->
+  <div class="cpconf" id="cpConf" hidden role="group" aria-labelledby="cpConfT">
+   <p class="cpval" id="cpConfT"></p>
+   <form id="cpConfP" novalidate>
+    <label>Mot de passe actuel<input type="password" id="cpConfM" autocomplete="current-password" maxlength="100"></label>
+    <div class="inl"><button class="btn" id="cpConfOk">Confirmer</button><button type="button" class="lk" data-annule>Annuler</button></div>
+   </form>
+   <div class="inl" id="cpConfC"><button type="button" class="btn" id="cpConfK">Toucher ma clé</button><button type="button" class="lk" data-annule>Annuler</button></div>
+   <p class="cpmsg" id="cpConfMsg" role="status"></p>
+  </div>
   <h4>Appareils connectés</h4>
   <p class="cpnote">Si tu as perdu un téléphone ou oublié de te déconnecter quelque part.</p>
   <div class="inl"><button type="button" class="lk" id="cpTout">Se déconnecter partout</button></div>
@@ -1267,7 +1286,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   try{const r=await appel("POST","/auth/v1/token?grant_type=password",{email,password:mdp}),s=r.ok&&nouvelle(r.json,email);
    if(s){$("accP").value="";garder(s);await suiteConnexion()}
    else{const m=r.json&&(r.json.error_code||r.json.error||"");
-    dire("accErr",m=="invalid_credentials"||m=="invalid_grant"||r.code==400?"E-mail ou mot de passe faux.":r.code==429?"Trop d'essais. Attends quelques minutes.":"Connexion impossible pour l'instant. Réessaie plus tard.")}}
+    dire("accErr",m=="email_not_confirmed"?"Ton adresse n'est pas encore confirmée. Clique sur le lien reçu par e-mail (regarde aussi dans les spams), puis reviens.":m=="invalid_credentials"||m=="invalid_grant"||r.code==400?"E-mail ou mot de passe faux.":r.code==429?"Trop d'essais. Attends quelques minutes.":"Connexion impossible pour l'instant. Réessaie plus tard.")}}
   catch(x){if(ses&&ses.cle=="?"){garder(null);haut()}dire("accErr","Pas de réponse du serveur. Vérifie ta connexion internet.")}
   b.disabled=false;b.textContent="Se connecter"});
 
@@ -1277,24 +1296,28 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  const FONCTION=SERVEUR+"/functions/v1/sos-cle";
  const fonction=async corps=>{const r=await fetch(FONCTION,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corps)});
   return{code:r.status,json:await r.json().catch(()=>({}))}};
+ // Toucher la clé pour CETTE connexion. Rend vrai si la clé est acceptée ; sinon lance {fin} (connexion finie), {msg} ou l'erreur du navigateur.
+ async function toucherCle(){
+  if(!window.PublicKeyCredential||!navigator.credentials)throw{msg:"Ce navigateur ne sait pas lire les clés de sécurité. Essaie avec Chrome, Edge, Firefox ou Safari à jour."};
+  if(!await frais())throw{fin:true};
+  const d=await appel("POST","/rest/v1/rpc/sos_cle_demande",{genre_voulu:"verif"},true);
+  if(d.code==401)throw{fin:true};
+  if(!d.ok||!d.json||!d.json.code)throw{msg:"Le serveur n'a pas préparé la clé. Réessaie dans un instant."};
+  const deb=await fonction({action:"debut",code:d.json.code});
+  if(deb.code!=200||!deb.json.options)throw{msg:"Le serveur n'a pas préparé la clé. Réessaie dans un instant."};
+  const g=JSON.parse(JSON.stringify(deb.json.options));g.challenge=de64(g.challenge);
+  g.allowCredentials=(g.allowCredentials||[]).map(x=>({type:x.type,id:de64(x.id)}));
+  const cred=await navigator.credentials.get({publicKey:g}),rr=cred.response;
+  const fin=await fonction({action:"fin",code:d.json.code,reponse:{id:b64(cred.rawId),clientDataJSON:b64(rr.clientDataJSON),authenticatorData:b64(rr.authenticatorData),signature:b64(rr.signature)}});
+  if(fin.code==200&&fin.json.ok)return true;
+  throw{msg:fin.code==403?"La clé n'a pas été acceptée. Vérifie que c'est bien la clé de ce compte, puis réessaie.":"Le serveur n'a pas répondu comme prévu. Réessaie."}}
+ const erreurCle=x=>{const n=x&&x.name;
+  return x&&x.msg?x.msg:n=="NotAllowedError"?"La clé n'a pas été touchée à temps, ou tu as annulé. Réessaie.":n=="SecurityError"?"Cette page n'est pas à la bonne adresse pour utiliser la clé.":n=="InvalidStateError"?"Cette clé n'est pas celle du compte.":"Pas de réponse. Vérifie ta connexion internet, puis réessaie."};
  $("accKGo").addEventListener("click",async()=>{const b=$("accKGo");
-  if(!window.PublicKeyCredential||!navigator.credentials)return dire("accKErr","Ce navigateur ne sait pas lire les clés de sécurité. Essaie avec Chrome, Edge, Firefox ou Safari à jour.");
   b.disabled=true;b.textContent="Touche ta clé…";dire("accKErr","");
-  try{if(!await frais())throw{fin:true};
-   const d=await appel("POST","/rest/v1/rpc/sos_cle_demande",{genre_voulu:"verif"},true);
-   if(d.code==401)throw{fin:true};
-   if(!d.ok||!d.json||!d.json.code)throw{msg:"Le serveur n'a pas préparé la clé. Réessaie dans un instant."};
-   const deb=await fonction({action:"debut",code:d.json.code});
-   if(deb.code!=200||!deb.json.options)throw{msg:"Le serveur n'a pas préparé la clé. Réessaie dans un instant."};
-   const g=JSON.parse(JSON.stringify(deb.json.options));g.challenge=de64(g.challenge);
-   g.allowCredentials=(g.allowCredentials||[]).map(x=>({type:x.type,id:de64(x.id)}));
-   const cred=await navigator.credentials.get({publicKey:g}),rr=cred.response;
-   const fin=await fonction({action:"fin",code:d.json.code,reponse:{id:b64(cred.rawId),clientDataJSON:b64(rr.clientDataJSON),authenticatorData:b64(rr.authenticatorData),signature:b64(rr.signature)}});
-   if(fin.code==200&&fin.json.ok){await suiteConnexion();return}
-   throw{msg:fin.code==403?"La clé n'a pas été acceptée. Vérifie que c'est bien la clé de ce compte, puis réessaie.":"Le serveur n'a pas répondu comme prévu. Réessaie."}}
+  try{await toucherCle();await suiteConnexion();return}
   catch(x){if(x&&x.fin){garder(null);haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
-   const n=x&&x.name;
-   dire("accKErr",x&&x.msg?x.msg:n=="NotAllowedError"?"La clé n'a pas été touchée à temps, ou tu as annulé. Réessaie.":n=="SecurityError"?"Cette page n'est pas à la bonne adresse pour utiliser la clé.":n=="InvalidStateError"?"Cette clé n'est pas celle du compte.":"Pas de réponse. Vérifie ta connexion internet, puis réessaie.")}
+   dire("accKErr",erreurCle(x))}
   b.disabled=false;b.textContent="Toucher ma clé"});
  $("accKPerdu").addEventListener("click",()=>{$("accKSec").hidden=false;dire("accKErr","");$("accKCode").focus()});
  // Clé perdue : un des 8 codes de secours enlève les clés du compte (comme dans l'appli).
@@ -1313,12 +1336,15 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  // ----- La fenêtre « Mon compte » -----
  const msg=(id,t,bon)=>{$(id).textContent=t||"";$(id).className="cpmsg"+(bon?" bon":"")};
  async function ouvrirCompte(){if(!connecte())return;
-  $("cpPs").value=ses.pseudo||"";$("cpMail").textContent=ses.email||"…";$("cpCle").textContent="…";$("cpMdp").reset();
-  ["cpPsMsg","cpMMsg","cpToutMsg"].forEach(i=>msg(i,""));$("cpTout").textContent="Se déconnecter partout";$("cpTout").dataset.sur="";
+  $("cpPs").value=ses.pseudo||"";$("cpMail").textContent=ses.email||"…";$("cpCle").textContent="…";$("cpMdp").reset();$("cpEm").reset();
+  aCle=null;if(attenteConf)attenteConf(false);$("cpMailAtt").hidden=true;
+  ["cpPsMsg","cpMMsg","cpEMsg","cpToutMsg"].forEach(i=>msg(i,""));$("cpTout").textContent="Se déconnecter partout";$("cpTout").dataset.sur="";
   openL("cpt");
   try{if(!await frais())return;
    const [u,et]=await Promise.all([appel("GET","/auth/v1/user",null,true),etatCle()]);
    if(u.ok&&u.json&&u.json.email){ses.email=u.json.email;garder(ses);$("cpMail").textContent=u.json.email}
+   attente(u.ok&&u.json&&u.json.new_email);
+   aCle=!!et.cle;
    if(et.cle&&!et.ok){ses.cle="attente";garder(ses);closeAll();haut();return ouvrirCle("Ton compte demande ta clé.")}
    const cl=et.cles||[];
    $("cpCle").textContent=!et.cle?"Pas de clé sur ce compte. Tu peux en ajouter une dans l'appli Balizo (Potes, Réglages, Mon compte).":
@@ -1327,6 +1353,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  $("cpPsOk").addEventListener("click",async()=>{const p=$("cpPs").value.trim(),b=$("cpPsOk");
   if(p.length<2||p.length>20)return msg("cpPsMsg","Choisis un pseudo de 2 à 20 lettres.");
   if(p==ses.pseudo)return msg("cpPsMsg","C'est déjà ton pseudo.");
+  msg("cpPsMsg","");if(!await confirmer("changer ton pseudo",$("cpPsMsg")))return;
   b.disabled=true;
   try{if(!await frais())throw 0;
    const r=await fetch(SERVEUR+"/rest/v1/profils?id=eq."+encodeURIComponent(ses.uid),{method:"PATCH",headers:{apikey:CLE,"Content-Type":"application/json",Authorization:"Bearer "+ses.jeton,Prefer:"return=representation"},body:JSON.stringify({pseudo:p})});
@@ -1335,20 +1362,60 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
    else msg("cpPsMsg","Ça n'a pas marché. Ce pseudo est peut-être déjà pris, ou trop spécial. Essaie-en un autre.")}
   catch(e){msg("cpPsMsg","Pas de réponse du serveur. Réessaie.")}
   b.disabled=false});
- // Mot de passe : on vérifie d'abord l'ancien (une connexion d'essai, refermée tout de suite), puis on met le nouveau.
- $("cpMdp").addEventListener("submit",async e=>{e.preventDefault();const a=$("cpM0").value,n1=$("cpM1").value,n2=$("cpM2").value,b=$("cpMOk");
-  if(!a||!n1)return msg("cpMMsg","Remplis les trois cases.");
+ // ----- Version 6.1 : chaque changement se confirme -----
+ // Le compte a une clé : on la touche. Sinon : le mot de passe actuel, vérifié par une connexion d'essai refermée tout de suite.
+ let aCle=null,attenteConf=null;
+ async function confirmer(quoi,ancre){if(attenteConf)attenteConf(false);
+  if(aCle===null){try{aCle=!!(await etatCle()).cle}catch(e){aCle=false}}
+  const c=$("cpConf");ancre.after(c);
+  $("cpConfT").textContent=(aCle?"Touche ta clé de sécurité pour ":"Écris ton mot de passe actuel pour ")+quoi+".";
+  $("cpConfP").hidden=aCle;$("cpConfC").hidden=!aCle;$("cpConfM").value="";msg("cpConfMsg","");
+  $("cpConfK").disabled=$("cpConfOk").disabled=false;$("cpConfK").textContent="Toucher ma clé";$("cpConfOk").textContent="Confirmer";
+  c.hidden=false;c.scrollIntoView({block:"nearest",behavior:"smooth"});
+  setTimeout(()=>(aCle?$("cpConfK"):$("cpConfM")).focus({preventScroll:true}),40);
+  return new Promise(ok=>{attenteConf=v=>{attenteConf=null;c.hidden=true;$("cpConfM").value="";ok(v)}})}
+ document.querySelectorAll("#cpConf [data-annule]").forEach(b=>b.addEventListener("click",()=>{if(attenteConf)attenteConf(false)}));
+ $("cpConfP").addEventListener("submit",async e=>{e.preventDefault();const m=$("cpConfM").value,b=$("cpConfOk");
+  if(!m)return msg("cpConfMsg","Écris ton mot de passe actuel.");
+  b.disabled=true;b.textContent="Un instant…";msg("cpConfMsg","");
+  try{const t=await appel("POST","/auth/v1/token?grant_type=password",{email:ses.email,password:m});
+   if(t.ok){if(t.json&&t.json.access_token)appel("POST","/auth/v1/logout?scope=local",null,false,t.json.access_token).catch(()=>{});
+    if(attenteConf)attenteConf(true);return}
+   msg("cpConfMsg",t.code==429?"Trop d'essais. Attends quelques minutes.":"Ce n'est pas le bon mot de passe.")}
+  catch(x){msg("cpConfMsg","Pas de réponse du serveur. Réessaie.")}
+  b.disabled=false;b.textContent="Confirmer"});
+ $("cpConfK").addEventListener("click",async()=>{const b=$("cpConfK");
+  b.disabled=true;b.textContent="Touche ta clé…";msg("cpConfMsg","");
+  try{await toucherCle();if(attenteConf)attenteConf(true);return}
+  catch(x){if(x&&x.fin){if(attenteConf)attenteConf(false);garder(null);closeAll();haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
+   msg("cpConfMsg",erreurCle(x))}
+  b.disabled=false;b.textContent="Toucher ma clé"});
+
+ // L'e-mail : le serveur envoie un lien de confirmation. L'adresse change quand on a cliqué dessus.
+ function attente(nv){$("cpMailAtt").hidden=!nv;$("cpMailAtt").textContent=nv?"En attente : "+nv+". Clique sur le lien reçu par e-mail pour finir le changement.":""}
+ $("cpEm").addEventListener("submit",async e=>{e.preventDefault();const n=$("cpE1").value.trim().toLowerCase(),b=$("cpEOk");
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(n))return msg("cpEMsg","Cette adresse e-mail n'a pas l'air juste.");
+  if(n==(ses.email||"").toLowerCase())return msg("cpEMsg","C'est déjà l'e-mail de ton compte.");
+  msg("cpEMsg","");if(!await confirmer("changer ton e-mail",$("cpEMsg")))return;
+  b.disabled=true;b.textContent="Un instant…";
+  try{if(!await frais())throw 0;
+   const r=await appel("PUT","/auth/v1/user",{email:n},true),c=r.json&&(r.json.error_code||r.json.code||"");
+   if(r.ok){$("cpEm").reset();attente(n);msg("cpEMsg","C'est envoyé. Un lien de confirmation part vers "+n+" (et parfois aussi vers ton adresse actuelle). Ton e-mail change quand tu as cliqué sur le lien. Ensuite, connecte-toi avec la nouvelle adresse, ici et dans l'appli.",true)}
+   else msg("cpEMsg",c=="email_exists"||/already/i.test(JSON.stringify(r.json||""))?"Cette adresse est déjà prise par un autre compte.":c=="email_address_invalid"?"Cette adresse e-mail n'est pas acceptée.":c=="over_email_send_rate_limit"||r.code==429?"Trop d'e-mails envoyés. Attends un peu avant de réessayer.":"Ça n'a pas marché. Réessaie dans un instant.")}
+  catch(x){msg("cpEMsg","Pas de réponse du serveur. Réessaie.")}
+  b.disabled=false;b.textContent="Changer l'e-mail"});
+
+ // Mot de passe : le nouveau deux fois, puis la confirmation (clé ou mot de passe actuel).
+ $("cpMdp").addEventListener("submit",async e=>{e.preventDefault();const n1=$("cpM1").value,n2=$("cpM2").value,b=$("cpMOk");
+  if(!n1)return msg("cpMMsg","Écris ton nouveau mot de passe deux fois.");
   if(n1.length<6)return msg("cpMMsg","Le nouveau mot de passe doit faire 6 caractères au moins.");
   if(n1!=n2)return msg("cpMMsg","Les deux nouveaux mots de passe ne sont pas pareils.");
-  if(n1==a)return msg("cpMMsg","Le nouveau mot de passe est le même que l'ancien.");
-  b.disabled=true;b.textContent="Un instant…";msg("cpMMsg","");
+  msg("cpMMsg","");if(!await confirmer("changer ton mot de passe",$("cpMMsg")))return;
+  b.disabled=true;b.textContent="Un instant…";
   try{if(!await frais())throw 0;
-   const t=await appel("POST","/auth/v1/token?grant_type=password",{email:ses.email,password:a});
-   if(!t.ok){msg("cpMMsg",t.code==429?"Trop d'essais. Attends quelques minutes.":"Ton mot de passe actuel n'est pas le bon.")}
-   else{if(t.json&&t.json.access_token)appel("POST","/auth/v1/logout?scope=local",null,false,t.json.access_token).catch(()=>{});
-    const r=await appel("PUT","/auth/v1/user",{password:n1},true),c=r.json&&(r.json.error_code||r.json.code||"");
-    if(r.ok){$("cpMdp").reset();msg("cpMMsg","Ton mot de passe est changé. Sers-t'en la prochaine fois que tu te connectes, ici ou dans l'appli.",true)}
-    else msg("cpMMsg",c=="same_password"?"Le nouveau mot de passe est le même que l'ancien.":c=="weak_password"?"Ce mot de passe est trop simple. Prends-en un plus long.":c=="reauthentication_needed"?"Le serveur demande une vérification en plus. Change ton mot de passe depuis l'appli.":"Ça n'a pas marché. Réessaie dans un instant.")}}
+   const r=await appel("PUT","/auth/v1/user",{password:n1},true),c=r.json&&(r.json.error_code||r.json.code||"");
+   if(r.ok){$("cpMdp").reset();msg("cpMMsg","Ton mot de passe est changé. Sers-t'en la prochaine fois que tu te connectes, ici ou dans l'appli.",true)}
+   else msg("cpMMsg",c=="same_password"?"Le nouveau mot de passe est le même que l'ancien.":c=="weak_password"?"Ce mot de passe est trop simple. Prends-en un plus long.":c=="reauthentication_needed"?"Le serveur demande une vérification en plus. Change ton mot de passe depuis l'appli.":"Ça n'a pas marché. Réessaie dans un instant.")}
   catch(x){msg("cpMMsg","Pas de réponse du serveur. Réessaie.")}
   b.disabled=false;b.textContent="Changer le mot de passe"});
  // Se déconnecter partout : deux clics, pour ne pas le faire par erreur.
