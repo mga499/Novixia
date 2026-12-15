@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Novixia · Fichiers numériques à télécharger</title>
-<meta name="description" content="Novixia vend des fichiers numériques à télécharger. Paiement par TWINT ou virement bancaire, livraison par e-mail.">
+<title>Novixia · Balizo, tes potes sur la carte et un bouton d'aide</title>
+<meta name="description" content="Novixia fait Balizo, une appli gratuite : tes potes sur la carte et un bouton pour leur demander de l'aide. Packs de pièces et boutique de l'appli.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== Couleurs : noir chaud, ivoire, or plein ===== */
-:root{--bg:#0a0907;--bg2:#12100b;--ink:#efe8d8;--mut:#9d9480;--line:#2c2719;--gold:#c8a24a;--gold2:#e3c57c;
+:root{--bg:#0B0C10;--bg2:#16181F;--ink:#F4F5F8;--mut:#9DA3B2;--line:#2E3240;--gold:#5566F7;--gold2:#97A2FF;
  --serif:"Bodoni Moda",Didot,"Bodoni MT","Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scrollbar-gutter:stable;scrollbar-color:var(--line) var(--bg)}
@@ -27,7 +27,7 @@ img{display:block;max-width:100%}
 
 /* ===== Rideau d'entrée ===== */
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
-#intro .pan{position:absolute;top:0;bottom:0;width:50%;background:#050403;border:0 solid var(--gold);transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
+#intro .pan{position:absolute;top:0;bottom:0;width:50%;background:#0B0C10;border:0 solid var(--gold);transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
 #intro .pan.l{left:0}#intro .pan.r{right:0}
 #intro.b .pan.l{transform:translateX(-101%);border-right-width:1px}
 #intro.b .pan.r{transform:translateX(101%);border-left-width:1px}
@@ -46,7 +46,7 @@ img{display:block;max-width:100%}
 #cur{position:fixed;left:-19px;top:-19px;width:38px;height:38px;pointer-events:none;z-index:90;opacity:0;transition:opacity .3s}
 #cur.v{opacity:1}
 #cur i{position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;transition:transform .35s var(--ease),background-color .35s}
-#cur.h i{transform:scale(1.7);background-color:rgba(200,162,74,.1)}
+#cur.h i{transform:scale(1.7);background-color:rgba(85,102,247,.14)}
 
 /* ===== Haut de page ===== */
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .4s}
@@ -134,7 +134,7 @@ body.go .fade{opacity:1;transform:none}
 .limb{position:absolute;top:14px;right:14px;z-index:2;background:var(--bg);border:1px solid var(--gold);color:var(--gold);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:4px 9px}
 .mlim{color:var(--gold2);font-size:15.5px}
 
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .facts div{padding:28px 26px 28px 0}
 .facts div+div{padding-left:26px;border-left:1px solid var(--line)}
 .facts dd{font-family:var(--serif);font-size:20px;line-height:1.3;margin-top:8px}
@@ -235,7 +235,7 @@ h2 span{display:block;transform:translateY(112%);transition:transform 1.1s var(-
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cfrow{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;margin-top:6px}
 .contact #cfS{flex:1;min-width:220px;margin:0;font-size:15px}
-#cfS.bad{color:#d98a6a}
+#cfS.bad{color:#FF6B7A}
 #cfS a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .sent{border:1px solid var(--line);padding:44px 36px}
 .sent i{display:block;height:1px;width:120px;background:var(--gold);transform-origin:left;animation:trace 1.2s var(--ease) both}
@@ -264,7 +264,7 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 .win .stop h3{font-size:26px}
 .win .sbody{padding:6px 26px 26px}
 .tabs{display:flex;gap:22px;padding:0 26px;border-bottom:1px solid var(--line);overflow-x:auto}
-.perr{margin-top:16px;font-size:15px;color:#d98a6a}
+.perr{margin-top:16px;font-size:15px;color:#FF6B7A}
 #pCv{display:block;width:100%;height:auto;margin-top:18px;border:1px solid var(--line)}
 .tabs button{flex:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:14px 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
 .tabs button:hover{color:var(--ink)}
@@ -378,7 +378,7 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 .accm .btn{width:100%;margin-top:14px;padding:13px 16px;text-align:center;border:0;color:var(--bg);font-size:12.5px}
 .accm .btn:hover{color:var(--bg)}
 #accF{width:280px;padding-bottom:16px}
-.accerr{margin-top:10px;font-size:14px;line-height:1.4;color:#d98a6a}
+.accerr{margin-top:10px;font-size:14px;line-height:1.4;color:#FF6B7A}
 .accnote{margin-top:10px;font-size:13px;line-height:1.4;color:var(--mut)}
 /* Packs de pièces Balizo */
 .pkintro{max-width:640px;color:var(--mut);margin:-24px 0 40px}
@@ -409,7 +409,7 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 .bqg h4 span{color:var(--gold)}
 .bql{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .bqa{display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg2);border:1px solid var(--line);animation:rise .8s var(--ease) both;animation-delay:calc(var(--i)*40ms);transition:border-color .4s}
-.bqa:hover{border-color:#4a3f24}
+.bqa:hover{border-color:#3A4060}
 .bqa.moi{border-color:var(--gold)}
 .bqv{flex:none;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line)}
 .bqv .pt{width:34px;height:34px;border-radius:50%}
@@ -432,7 +432,7 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 #accKSec{margin-bottom:8px}
 .cpnote{color:var(--mut);font-size:15px}
 .cpval{font-size:16px;line-height:1.5;color:var(--ink)}
-.cpmsg{margin-top:12px;font-size:15px;color:#d98a6a;min-height:1px}
+.cpmsg{margin-top:12px;font-size:15px;color:#FF6B7A;min-height:1px}
 .cpmsg.bon{color:var(--gold2)}
 #cpt .inl input{margin:0}
 .cpconf{margin-top:16px;padding:16px 18px;border:1px solid var(--gold);background:var(--bg2)}
@@ -473,13 +473,121 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
  *,*::before,*::after{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}
 }
+
+/* ===== Balizo aux couleurs de l'appli (mêmes couleurs, mêmes formes que l'appli Android, thème sombre) =====
+   Tout ce qui porte la classe « bz » : la section des packs et de la boutique, les petites fenêtres du compte
+   et la fenêtre « Mon compte ». Les couleurs viennent de Ui.java (FOND, PANNEAU, RELIEF, BORD, TEXTE, DOUX, ACCENT). */
+.bz{--bg:#0B0C10;--bg2:#16181F;--rel:#242833;--line:#2E3240;--ink:#F4F5F8;--mut:#9DA3B2;--gris:#666C7B;
+ --gold:#5566F7;--gold2:#97A2FF;--vert:#2CCB8C;--rouge:#FF6B7A;--ambre:#F2B33D;
+ --serif:Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+ font-family:Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);letter-spacing:0}
+.bz ::selection{background:var(--gold);color:#F4F5F8}
+.bz :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.bz .lab,.bz small,.bz label,.bz h4{letter-spacing:0;text-transform:none}
+/* La section : le fond de l'appli d'un bord à l'autre de l'écran */
+section#balizo.bz{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding:90px 0 100px}
+#balizo.bz .head{border-bottom:0;margin-bottom:34px;padding-bottom:0;align-items:center}
+#balizo.bz .head::after{display:none}
+#balizo.bz .bzt{display:flex;align-items:center;gap:18px}
+#balizo.bz .bzlogo{flex:none;width:64px;height:64px;border-radius:15px;display:block}
+#balizo.bz .head .num{font-family:inherit;font-style:normal;font-size:15px;color:var(--mut);margin-bottom:4px}
+#balizo.bz h2{font-family:inherit;font-weight:700;font-size:clamp(30px,3.6vw,42px);line-height:1.15}
+#balizo.bz .pkintro{margin:0 0 30px;font-size:16px}
+#balizo.bz .grid{gap:14px}
+/* Les cartes : PANNEAU, coins de 22, sans bord */
+.bz .pk,.bz .bqa{background:var(--bg2);border:0;border-radius:22px;animation:none}
+.bz .pk{padding:22px 20px 20px}
+.bz .pk .lab{font-size:13px;font-weight:500;color:var(--gold2)}
+.bz .pk h3{font-family:inherit;font-weight:700;font-size:21px}
+.bz .pk .nb{font-family:inherit;font-weight:700;font-size:44px;color:var(--ink)}
+.bz .pk .nb small{font-family:inherit;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mut);margin-left:8px}
+.bz .pk .add{background:var(--gold);color:#F4F5F8;padding:13px 22px;min-height:48px}
+.bz .pk .add:hover{background:#4757E8;color:#F4F5F8}
+.bz .pk .add:disabled,.bz .pk .add:disabled:hover{background:var(--rel);color:var(--mut)}
+.bz .pk .st.ok,.bz .bqinfo.ok,.bz .cpatt{color:var(--vert)}
+.bz .bqa.moi{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.bz .bqa:hover{border-color:transparent}
+.bz .bqv{background:var(--rel);border:0;border-radius:16px}
+.bz .bq{margin-top:56px}
+.bz .bqtop{border-bottom:0;padding-bottom:0}
+.bz .bqtop .lab{font-size:15px;color:var(--mut)}
+.bz .bqtop h3{font-family:inherit;font-weight:700;font-size:clamp(24px,2.6vw,30px)}
+.bz .bqporte{background:var(--bg2);border-radius:200px;padding:10px 20px;font-size:14px;letter-spacing:0;text-transform:none}
+.bz .bqporte b{font-family:inherit;font-weight:700;font-size:26px;color:var(--ink)}
+.bz .bqg h4{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:0;text-transform:none}
+.bz .bqg h4 span{color:var(--gold2)}
+/* Les boutons : tout ronds comme dans l'appli. Le principal en bleu Balizo, le discret en RELIEF. */
+.bz .btn,.bz .add{border:0;border-radius:200px;font-family:inherit;font-weight:500;font-size:15px;letter-spacing:0;text-transform:none;transition:background-color .2s,opacity .2s}
+.bz .btn::before,.bz .add::before{display:none}
+.bz .btn{background:var(--gold);color:#F4F5F8;padding:15px 24px;min-height:52px}
+.bz .btn:hover{background:#4757E8;color:#F4F5F8}
+.bz .add{background:var(--rel);color:var(--ink);padding:11px 18px;min-height:42px}
+.bz .add:hover{background:#2E3340;color:var(--ink)}
+.bz .add:disabled:hover{color:var(--ink);background:var(--rel)}
+.bz .bqt .add{font-size:13px;padding:8px 14px;min-height:36px;letter-spacing:0}
+.bz .lk{color:var(--mut);text-decoration-color:var(--line)}
+.bz .lk:hover{color:var(--ink)}
+/* Les champs : RELIEF, coins de 16, bord bleu quand on écrit */
+.bz input,.bz select,.bz textarea{background:var(--rel)!important;border:1.5px solid transparent!important;border-radius:16px!important;color:var(--ink);font-family:inherit}
+.bz input:focus,.bz select:focus,.bz textarea:focus{border-color:var(--gold)!important;outline:0}
+.bz input::placeholder{color:var(--gris)}
+.bz label{font-size:14px;color:var(--mut)}
+/* Les petites fenêtres du compte (sous « Connexion ») */
+.bz .accm{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px 18px 12px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.bz .accm small{font-size:13px;color:var(--mut)}
+.bz .accm b{font-family:inherit;font-weight:700;font-size:21px}
+.bz .accm a,.bz .accm button:not(.btn){border-top:1px solid var(--line);color:var(--ink);font-size:15px}
+.bz .accm a:hover,.bz .accm button:not(.btn):hover{color:var(--gold2)}
+.bz .accm .btn{margin-top:14px;font-size:15px;padding:13px 16px;color:#F4F5F8}
+.bz .accm .accerr,.bz .cpmsg{color:var(--rouge)}
+.bz .accb .av{background:var(--gold);color:#F4F5F8;font-family:Roboto,"Segoe UI",sans-serif;font-weight:700}
+/* La fenêtre « Mon compte » */
+.bz .win{background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.bz .win .stop{border-bottom:0}
+.bz .win .stop .lab{font-size:14px;color:var(--mut)}
+.bz .win .stop h3{font-family:inherit;font-weight:700;font-size:24px}
+.bz .win .x{letter-spacing:0;text-transform:none;font-size:14px;background:var(--rel);color:var(--ink);border-radius:200px;padding:9px 16px}
+.bz .win .sbody h4{font-family:inherit;font-weight:700;font-size:17px;margin-top:26px}
+.bz .win .cpconf{background:var(--bg2);border:0;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--gold)}
+
+/* Tout le site comme l'appli : l'écriture de l'appli (Roboto), titres en gras, pas de majuscules espacées */
+.bz *{text-transform:none!important;letter-spacing:normal!important}
+.bz h1,.bz h2,.bz h3,.bz .logo,.bz .big,.bz .ini,.bz .steps .rn{font-weight:700}
+.bz h1 em,.bz h2 em,.bz h1 i{font-style:normal;color:var(--gold2)}
+.bz .head .num{font-style:normal}
+.bz .lab{font-size:13px;font-weight:500}
+.bz .logo{font-size:22px}
+/* Les cartes et les boîtes comme celles de l'appli : PANNEAU, coins de 22, sans bord */
+.bz .card,.bz .empty,.bz .sent,.bz .stats div,.bz .astate,.bz #toast{background:var(--bg2);border:0;border-radius:22px;overflow:hidden}
+.bz .case{border:0;border-radius:22px;background:var(--bg2);overflow:hidden}
+.bz .case .c{display:none}
+.bz .mbox{border-radius:22px}
+.bz .ci .th,.bz #pCv,.bz .thumbs div{border:0;border-radius:16px;background:var(--rel)}
+.bz .ar,.bz .ci .qt button,.bz .thumbs button{border:0;border-radius:200px;background:var(--rel);color:var(--ink)}
+.bz .chips span{border:0;border-radius:200px;background:var(--rel)}
+.bz .limb{border:0;border-radius:200px;background:var(--gold);color:#F4F5F8}
+.bz .cartb .n{border:0;background:var(--gold);color:#F4F5F8}
+.bz .dots i{transform:none;border:0;border-radius:50%;background:var(--rel)}
+.bz .done textarea{border:0;border-radius:16px;background:var(--rel)}
+/* Les grands chiffres et mots en contour deviennent pleins, comme dans l'appli */
+.bz .ini,.bz .steps .rn,.bz .tick span:nth-child(even){-webkit-text-stroke:0;color:var(--gold2)}
+.bz .big{-webkit-text-stroke:0;color:var(--bg2)}
+.bz .tick *{font-style:normal}
+/* Le curseur rond qui suit la souris : bleu Balizo */
+.bz #cur i{border-color:var(--gold)}
+/* Balizo seul (sans la boutique de fichiers) : le logo dans le menu, la vitrine et le bas de page */
+.bz .bzmarque{display:inline-flex;align-items:center;gap:10px}
+.bz .bzpetit{width:32px;height:32px;flex:none}
+.bz .bzcase{display:grid;place-items:center}
+.bz .bzgros{width:52%;height:auto}
+.bz .about a{color:var(--gold2)}
 </style>
 <noscript><style>#intro,#cur{display:none}.ln>span,h2 span{transform:none}.fade{opacity:1;transform:none}</style></noscript>
 </head>
-<body id="top">
+<body id="top" class="bz">
 
 <!-- Rideau d'entrée : le nom apparaît, puis le rideau s'ouvre -->
-<div id="intro" aria-hidden="true"><div class="pan l"></div><div class="pan r"></div><div class="mk"><span class="nm" id="introN"></span><i></i><small>Fichiers numériques</small></div></div>
+<div id="intro" aria-hidden="true"><div class="pan l"></div><div class="pan r"></div><div class="mk"><span class="nm" id="introN"></span><i></i><small>Grône, Valais</small></div></div>
 <script>
 // Ce petit script est à part : si le reste a un souci, le rideau s'ouvre quand même.
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -500,15 +608,15 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <header id="hd"><div class="wrap bar">
  <a class="logo" href="#top">Novixia</a>
  <nav class="nav" id="nav">
-  <a href="#boutique">Boutique</a><a href="#service">Comment ça marche</a><a href="#atelier">L'atelier</a><a href="#faq">Questions</a><a href="#balizo">Balizo</a><a href="#contact">Contact</a>
+  <a href="#service">Comment ça marche</a><a href="#balizo">Packs</a><a href="#bqBalizo">Boutique</a><a href="#secours">Secours</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
  </nav>
  <div class="acts">
   <button class="menub" id="menub" aria-controls="nav">Menu</button>
   <div class="acc" id="acc">
    <button type="button" class="accb" id="accIn" aria-haspopup="true" aria-expanded="false"><span class="tx">Connexion</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span></button>
-   <button type="button" class="accb" id="accOn" hidden aria-haspopup="true" aria-expanded="false"><span class="av" id="accAv"></span><span class="ps" id="accPs"></span></button>
+   <button type="button" class="accb" id="accOn" hidden aria-haspopup="true" aria-expanded="false"><span class="av bz" id="accAv"></span><span class="ps" id="accPs"></span></button>
    <!-- Petite fenêtre de connexion (compte de l'appli Balizo) -->
-   <form class="accm" id="accF" hidden novalidate>
+   <form class="accm bz" id="accF" hidden novalidate>
     <small>Compte Balizo</small><b>Connexion</b>
     <label>E-mail<input id="accE" type="email" autocomplete="username" maxlength="120"></label>
     <label>Mot de passe<input id="accP" type="password" autocomplete="current-password" maxlength="100"></label>
@@ -517,7 +625,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
     <p class="accnote">Le même e-mail et le même mot de passe que dans l'appli.</p>
    </form>
    <!-- Si le compte a une clé de sécurité : elle est demandée juste après le mot de passe -->
-   <div class="accm" id="accK" hidden>
+   <div class="accm bz" id="accK" hidden>
     <small>Compte Balizo</small><b>Clé de sécurité</b>
     <p class="accnote">Ton compte demande aussi ta clé. Branche-la (ou tiens-la contre le téléphone), appuie sur le bouton, puis touche-la quand elle clignote.</p>
     <p class="accerr" id="accKErr" role="status" hidden></p>
@@ -526,14 +634,13 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
     <button type="button" id="accKPerdu">J'ai perdu ma clé</button>
     <button type="button" id="accKNon">Annuler</button>
    </div>
-   <div class="accm" id="accM" hidden>
+   <div class="accm bz" id="accM" hidden>
     <small>Compte Balizo</small><b id="accNom"></b>
     <button type="button" id="accCpt">Mon compte</button>
     <a href="#balizo" id="accPk">Mes packs de pièces</a>
     <button type="button" id="accOut">Se déconnecter</button>
    </div>
   </div>
-  <button class="cartb" id="cartb">Panier <span class="n" id="count">0</span></button>
  </div>
 </div></header>
 
@@ -541,39 +648,34 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
  <div class="wrap">
   <div class="hero">
    <div>
-    <span class="lab fade">Boutique numérique · Grône, Valais</span>
-    <h1><span class="ln"><span>Des fichiers</span></span><span class="ln"><span>bien faits, <em>prêts</em></span></span><span class="ln"><span>à télécharger.</span></span></h1>
-    <p class="fade">Guides, modèles et ressources numériques. Tu choisis, tu paies par TWINT ou par virement, et tu reçois ton fichier par e-mail.</p>
-    <div class="cta fade"><a href="#boutique" class="btn">Voir la boutique</a><a href="#service" class="tlink">Comment ça marche</a></div>
+    <span class="lab fade">Novixia présente Balizo · Grône, Valais</span>
+    <h1><span class="ln"><span>Tes potes</span></span><span class="ln"><span>sur la carte.</span></span><span class="ln"><span>Un bouton <em>d'aide</em>.</span></span></h1>
+    <p class="fade">Balizo te montre où sont tes potes, seulement ceux que tu as acceptés. Si ça ne va pas, un bouton les prévient tout de suite, avec ta position.</p>
+    <div class="cta fade"><a href="#service" class="btn">Comment ça marche</a><a href="#balizo" class="tlink">Packs de pièces</a></div>
    </div>
-   <!-- La vitrine : le diamant, ou la photo du produit mis à la une dans l'admin -->
-   <div class="vit fade" id="vit">
-    <div class="case" id="case" aria-hidden="true">
-     <canvas id="gem"></canvas>
-     <div class="cimg" id="caseIn" hidden></div>
-     <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
-     <span class="cap lab" id="caseCap">Novixia · Valais</span>
-    </div>
-    <div class="feat" id="feat" hidden></div>
+   <div class="vit fade">
+    <div class="case bzcase" aria-hidden="true"><svg class="bzgros" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="heroLF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="heroLC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="heroLM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#heroLF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#heroLC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#heroLM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg><span class="cap lab">Balizo · par Novixia</span></div>
    </div>
   </div>
 
   <dl class="facts">
-   <div><dt class="lab">Paiement</dt><dd>TWINT ou virement bancaire</dd></div>
-   <div><dt class="lab">Livraison</dt><dd>Par e-mail, dès réception du paiement</dd></div>
-   <div><dt class="lab">Remboursement</dt><dd>14 jours pour nous écrire</dd></div>
-   <div><dt class="lab">Contact</dt><dd>Une vraie personne te répond</dd></div>
+   <div><dt class="lab">Prix</dt><dd>Gratuit, sans publicité</dd></div>
+   <div><dt class="lab">Ta position</dt><dd>Vue seulement par les potes que tu acceptes</dd></div>
+   <div><dt class="lab">Les secours</dt><dd>Balizo ne les remplace pas</dd></div>
   </dl>
 
-  <section id="boutique">
-   <div class="head"><div><span class="num">01</span><h2><span>La boutique</span></h2></div><div class="cfilter" id="cfilter"></div></div>
-   <div class="grid" id="grid"></div>
-   <div class="empty" id="empty"><h3>Bientôt en ligne</h3><p>Les premiers fichiers arrivent très vite.</p></div>
+  <section id="service">
+   <div class="head"><div><span class="num">01</span><h2><span>Comment ça marche</span></h2></div></div>
+   <ol class="steps">
+    <li><span class="rn">1</span><h3>Ajoute tes potes</h3><p>Chacun a un code ami. Ton pote te demande avec ton code, tu acceptes, et vous vous voyez sur la carte.</p></li>
+    <li><span class="rn">2</span><h3>Vois-les sur la carte</h3><p>Tu passes en « Caché » quand tu veux, ou tu te caches d'un seul pote. C'est toi qui choisis.</p></li>
+    <li><span class="rn">3</span><h3>Demande de l'aide</h3><p>Le bouton d'aide (ou la touche du côté du téléphone) envoie une alerte à tes potes, avec ta position. Elle sonne même en silencieux.</p></li>
+   </ol>
   </section>
 
   <!-- Packs de pièces pour l'appli Balizo : on se connecte avec son compte de l'appli, on prend un pack, les pièces arrivent dans l'appli -->
-  <section id="balizo">
-   <div class="head"><div><span class="num">Appli Balizo</span><h2><span>Packs et boutique</span></h2></div><p class="pkqui" id="pkQui"></p></div>
+  <section id="balizo" class="bz">
+   <div class="head"><div class="bzt"><svg class="bzlogo" viewBox="0 0 512 512" role="img" aria-label="Logo Balizo"><defs><linearGradient id="bzF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="bzC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="bzM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#bzF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#bzC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#bzM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg><div><span class="num">Appli Balizo</span><h2><span>Packs et boutique</span></h2></div></div><p class="pkqui" id="pkQui"></p></div>
    <p class="pkintro">Connecte-toi avec ton compte Balizo et prends un pack. À la prochaine ouverture de l'appli, les pièces arrivent toutes seules. Les packs sont gratuits pour l'instant.</p>
    <div class="grid" id="pkGrid"></div>
    <p class="pkerr" id="pkErr" role="status" hidden></p>
@@ -588,31 +690,25 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
  <div class="wrap">
-  <section id="service">
-   <div class="head"><div><span class="num">02</span><h2><span>Comment ça marche</span></h2></div></div>
-   <ol class="steps">
-    <li><span class="rn">I</span><h3>Tu choisis</h3><p>Chaque fichier est décrit clairement : ce qu'il contient et à quoi il sert.</p></li>
-    <li><span class="rn">II</span><h3>Tu paies</h3><p>Tu nous envoies ta commande. On te répond avec les infos pour payer par TWINT ou par virement bancaire.</p></li>
-    <li><span class="rn">III</span><h3>Tu reçois</h3><p>Le lien de téléchargement arrive dans ta boîte mail dès qu'on a reçu ton paiement, au plus tard sous 48 heures.</p></li>
-   </ol>
-  </section>
-
-  <section id="atelier" class="split">
-   <div class="head"><span class="num">03</span><h2><span>L'atelier</span></h2></div>
+  <section id="secours" class="split">
+   <div class="head"><span class="num">02</span><h2><span>Pas un service d'urgence</span></h2></div>
    <div class="about">
-    <p>Novixia est née d'une idée simple : proposer des ressources numériques utiles, sans blabla, à un prix juste.</p>
-    <p>Chaque fichier est testé avant d'être mis en vente, et on répond nous-mêmes à tous les messages.</p>
+    <p>Balizo prévient tes potes, pas la police ni l'ambulance. En cas de danger, appelle d'abord le 117 (police), le 144 (ambulance), le 118 (pompiers) ou le 112.</p>
+    <p>Une alerte peut arriver en retard ou pas du tout : téléphone éteint, batterie vide, pas de réseau. Ne compte jamais seulement sur Balizo. Tout est expliqué dans les <a href="sos-potes/legal.html#conditions">conditions d'utilisation</a>.</p>
    </div>
   </section>
 
   <section id="faq" class="split">
-   <div class="head"><span class="num">04</span><h2><span>Questions fréquentes</span></h2></div>
+   <div class="head"><span class="num">03</span><h2><span>Questions fréquentes</span></h2></div>
    <div id="qs">
-    <div class="q"><button aria-expanded="false">Comment je paie ?<i></i></button><div class="a"><div><p>Ajoute tes fichiers au panier puis clique sur « Commander » : un e-mail avec ta commande se prépare. On te répond avec les infos pour payer par TWINT ou par virement bancaire.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Quand est-ce que je reçois mon fichier ?<i></i></button><div class="a"><div><p>Dès qu'on a reçu ton paiement, par e-mail, au plus tard sous 48 heures. Pour un virement bancaire, compte 1 à 3 jours pour que l'argent arrive.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Je dois créer un compte ?<i></i></button><div class="a"><div><p>Non. Tu commandes par e-mail, sans compte et sans mot de passe.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Et si le fichier ne marche pas ?<i></i></button><div class="a"><div><p>Écris-nous dans les 14 jours : on corrige le problème ou on te rembourse. Voir les <a href="legal.html#remboursement">conditions de remboursement</a>.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Je peux partager ou revendre un fichier ?<i></i></button><div class="a"><div><p>Non, chaque achat donne une licence personnelle. Si tu en as besoin pour une équipe, écris-nous et on trouve une solution.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">Est-ce que Balizo appelle les secours ?<i></i></button><div class="a"><div><p>Non. Il prévient seulement tes potes. En cas de danger, appelle toi-même le 117, le 118, le 144 ou le 112. Le menu d'aide de l'appli te donne aussi ces numéros, avec un bouton pour appeler.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">Qui voit ma position ?<i></i></button><div class="a"><div><p>Seulement les potes que tu as acceptés. Une personne qui a juste ton code ami ne voit rien tant que tu n'as pas accepté sa demande.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">Comment cacher ma position ?<i></i></button><div class="a"><div><p>Touche « Visible » en haut de la carte : il passe à « Caché » et l'appli arrête d'envoyer ta position. Pour un seul pote, touche « Cacher » sous son nom dans la page des potes. Tu peux aussi enlever un pote.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">Que se passe-t-il quand j'appuie sur le bouton d'aide ?<i></i></button><div class="a"><div><p>Tes potes reçoivent une alerte qui sonne comme un réveil, avec ta position. Elle sonne même si leur téléphone est en silencieux. Tu peux l'arrêter quand tout va bien.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">Mon pote n'a pas reçu l'alerte. Pourquoi ?<i></i></button><div class="a"><div><p>Souvent parce qu'Android endort l'appli pour la batterie, ou que les notifications sont coupées. Va dans Potes, puis Paramètres et Notifications : chaque ligne te dit si le réglage est bon.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">C'est vraiment gratuit ?<i></i></button><div class="a"><div><p>Oui, l'appli, l'abonnement Pro et les pièces. Il n'y a pas de publicité et tes données ne sont pas vendues.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">À quoi servent les pièces ?<i></i></button><div class="a"><div><p>Tu en gagnes avec les quêtes du jour dans l'appli, et tu peux prendre des packs gratuits sur cette page. Tu les dépenses dans la boutique plus haut : couleurs, fonds, écritures et styles de perso. Ce que tu achètes arrive dans l'appli à sa prochaine ouverture.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">Comment supprimer mon compte ?<i></i></button><div class="a"><div><p>Écris-nous depuis l'adresse e-mail de ton compte, avec le formulaire plus bas ou par e-mail. Tout est effacé du serveur.</p></div></div></div>
    </div>
   </section>
  </div>
@@ -621,7 +717,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
   <div>
    <span class="lab">Contact</span>
    <div class="head plain"><h2><span>Une question ? Écris-nous.</span></h2></div>
-   <p>Pour une commande, une question sur un fichier ou un souci de téléchargement. Une vraie personne te répond.</p>
+   <p>Une question sur l'appli, ton compte, tes pièces ou un souci ? Une vraie personne te répond.</p>
    <p class="or">Ou directement par e-mail :</p>
    <a class="mail" id="mail" href="#"></a>
   </div>
@@ -641,10 +737,10 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 
 <footer><div class="wrap">
  <div class="fgrid">
-  <div><a class="logo" href="#top">Novixia</a><p style="margin-top:12px">Fichiers numériques à télécharger.<br>Grône, Valais, Suisse.</p></div>
-  <div><h4>Boutique</h4><ul><li><a href="#boutique">Tous les fichiers</a></li><li><a href="#service">Comment ça marche</a></li><li><a href="#atelier">L'atelier</a></li><li><a href="#balizo">Pièces pour Balizo</a></li></ul></div>
-  <div><h4>Aide</h4><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="legal.html#remboursement">Remboursement</a></li><li><a href="#contact">Contact</a></li></ul></div>
-  <div><h4>Légal</h4><ul><li><a href="legal.html#cgv">Conditions de vente</a></li><li><a href="legal.html#mentions">Mentions légales</a></li><li><a href="legal.html#confidentialite">Confidentialité</a></li><li><a href="legal.html#cookies">Cookies</a></li></ul></div>
+  <div><a class="logo" href="#top">Novixia</a><p style="margin-top:12px">Novixia fait Balizo, une appli gratuite.<br>Grône, Valais, Suisse.</p></div>
+  <div><h4>Balizo</h4><ul><li><a href="#service">Comment ça marche</a></li><li><a href="#balizo">Packs de pièces</a></li><li><a href="#bqBalizo">Boutique de l'appli</a></li><li><a href="#secours">Pas un service d'urgence</a></li></ul></div>
+  <div><h4>Aide</h4><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="#contact">Contact</a></li><li><a href="sos-potes/legal.html#faq">Toutes les questions</a></li></ul></div>
+  <div><h4>Légal</h4><ul><li><a href="sos-potes/legal.html#conditions">Conditions d'utilisation</a></li><li><a href="sos-potes/legal.html#confidentialite">Confidentialité de l'appli</a></li><li><a href="legal.html#mentions">Mentions légales</a></li><li><a href="legal.html#cookies">Cookies</a></li></ul></div>
  </div>
  <div class="big" aria-hidden="true">Novixia</div>
  <p>© 2026 Novixia. Tous droits réservés.</p>
@@ -653,28 +749,10 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <!-- Fond sombre derrière les panneaux -->
 <div class="shade" id="shade"></div>
 
-<!-- Panier -->
-<aside class="side" id="drawer" aria-label="Panier">
- <div class="stop"><div><span class="lab">Ta sélection</span><h3>Panier</h3></div><button class="x" data-close>Fermer</button></div>
- <div class="sbody" id="cbody"></div>
- <div class="sfoot">
-  <div class="tot"><span class="lab">Total</span><b id="ctot">CHF 0.00</b></div>
-  <button class="btn" id="cgo">Commander</button>
-  <small>Paiement par TWINT ou virement bancaire. Ton fichier est envoyé par e-mail dès réception du paiement.</small>
- </div>
-</aside>
-
-<!-- Fiche d'un produit -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Fiche du produit"><div class="mbox">
- <button class="x" data-close>Fermer</button>
- <div class="mph" id="mPh"></div>
- <div class="minfo" id="mInfo"></div>
-</div></div>
-
-<div id="toast" role="status"><span id="toastT"></span><button type="button" id="toastB">Voir le panier</button></div>
+<div id="toast" role="status"><span id="toastT"></span></div>
 
 <!-- Mon compte (compte de l'appli Balizo) : pseudo, e-mail, mot de passe, clé, déconnexion partout. Version 6.1 : chaque changement se confirme (clé ou mot de passe) -->
-<div class="win panel" id="cpt" role="dialog" aria-modal="true" aria-label="Mon compte">
+<div class="win panel bz" id="cpt" role="dialog" aria-modal="true" aria-label="Mon compte">
  <div class="stop"><div><span class="lab">Compte Balizo</span><h3>Mon compte</h3></div><button class="x" data-close>Fermer</button></div>
  <div class="sbody">
   <h4>Pseudo</h4>
@@ -715,91 +793,6 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
  </div>
 </div>
 
-<!-- Entrée cachée de l'admin : bouton invisible dans le coin en bas à gauche, rester appuyé 5 secondes -->
-<button id="secret" aria-hidden="true" tabindex="-1"></button>
-<div class="win panel" id="panel" role="dialog" aria-modal="true" aria-label="Administration">
- <div class="stop"><div><span class="lab">Espace privé</span><h3>Administration</h3></div><button class="x" data-close>Fermer</button></div>
- <div class="tabs" id="aTabs"><button type="button" class="on" data-t="prod">Produits</button><button type="button" data-t="cat">Catégories</button><button type="button" data-t="pay">Paiement</button><button type="button" data-t="out">Outils</button></div>
- <div class="sbody">
-
-  <!-- Onglet Produits : la liste, ou la fiche à remplir -->
-  <div data-pane="prod">
-   <div id="aList">
-    <h4>Produits en vente</h4>
-    <div id="alist"></div>
-    <div class="inl"><button type="button" class="btn" id="aNew">Ajouter un produit</button></div>
-   </div>
-   <div id="aForm" hidden>
-    <h4 id="fT">Nouveau produit</h4>
-    <form id="fm">
-     <input type="hidden" id="fId">
-     <label>Nom du fichier<input id="fN" required maxlength="80"></label>
-     <div class="two">
-      <label>Catégorie<select id="fC"></select></label>
-      <label>Prix en CHF<input id="fP" type="number" min="0" step="0.05" required></label>
-     </div>
-     <label>Réduction en % (vide = aucune)<input id="fR" type="number" min="0" max="95" step="1"></label>
-     <label>Photos<input type="file" id="fF" accept="image/*" multiple></label>
-     <div class="thumbs" id="thumbs"></div>
-     <label>Description<textarea id="fD" rows="4" required></textarea></label>
-
-     <h4>À la une et limites de vente</h4>
-     <label class="chk"><input type="checkbox" id="fU">Mettre à la une, tout en haut du site</label>
-     <div class="two">
-      <label>Exemplaires à vendre (vide = sans limite)<input id="fM" type="number" min="0" step="1"></label>
-      <label>Déjà vendus<input id="fV" type="number" min="0" step="1"></label>
-     </div>
-     <label>Fin de la vente (vide = sans limite)<input id="fE" type="datetime-local"></label>
-     <div class="inl"><button class="btn" id="fB">Ajouter le produit</button><button type="button" class="lk" id="fX">Annuler</button></div>
-    </form>
-   </div>
-  </div>
-
-  <!-- Onglet Catégories -->
-  <div data-pane="cat" hidden>
-   <h4>Catégories</h4>
-   <div class="chips" id="chips"></div>
-   <div class="inl"><input id="cN" placeholder="Nouvelle catégorie" maxlength="40"><button type="button" class="add" id="cAdd">Ajouter</button></div>
-  </div>
-
-  <!-- Onglet Paiement : fabrique un QR code de paiement (comme sur une QR-facture) à envoyer au client -->
-  <div data-pane="pay" hidden>
-   <h4>QR code de paiement</h4>
-   <p class="astate">Le client scanne ce code avec son appli bancaire : ton IBAN, ton nom et ton adresse se remplissent tout seuls. Tes infos restent sur cet ordinateur, elles ne sont pas mises sur le site.</p>
-   <label>Nom du titulaire du compte<input id="pN" maxlength="70" autocomplete="off"></label>
-   <div class="two">
-    <label>Rue<input id="pR" maxlength="70" autocomplete="off"></label>
-    <label>Numéro<input id="pU" maxlength="16" autocomplete="off"></label>
-   </div>
-   <div class="two">
-    <label>Code postal<input id="pZ" maxlength="16" autocomplete="off"></label>
-    <label>Localité<input id="pV" maxlength="35" autocomplete="off"></label>
-   </div>
-   <label>IBAN (CH ou LI)<input id="pI" maxlength="34" autocomplete="off" spellcheck="false"></label>
-   <div class="two">
-    <label>Montant en CHF (vide = le client choisit)<input id="pM" inputmode="decimal" autocomplete="off"></label>
-    <label>Message (facultatif)<input id="pT" maxlength="140" autocomplete="off"></label>
-   </div>
-   <label class="chk"><input type="checkbox" id="pK">Garder mes infos sur cet ordinateur</label>
-   <p class="perr" id="pErr" role="status"></p>
-   <canvas id="pCv" hidden></canvas>
-   <div class="inl"><button type="button" class="btn" id="pDl" disabled>Télécharger l'image</button></div>
-  </div>
-
-  <!-- Onglet Outils -->
-  <div data-pane="out" hidden>
-   <p class="astate">Mode local : tes produits sont gardés seulement dans ce navigateur, sur cet ordinateur. Les visiteurs ne les voient pas encore.</p>
-   <div class="stats"><div><b id="sN">0</b><span>produits en vente</span></div><div><b id="sV">CHF 0.00</b><span>valeur du catalogue</span></div></div>
-   <h4>Sauvegarde et exemples</h4>
-   <div class="tools">
-    <button type="button" class="lk" id="tEx">Mettre 3 produits d'exemple</button>
-    <button type="button" class="lk" id="tSave">Sauvegarder dans un fichier</button>
-    <label class="lk" style="margin:0;letter-spacing:0;text-transform:none;font-size:14px;cursor:pointer">Reprendre une sauvegarde<input type="file" id="tLoad" accept=".json,application/json" hidden></label>
-   </div>
-  </div>
- </div>
-</div>
-
 <script>
 const $=id=>document.getElementById(id);
 // ===== À CHANGER ICI : l'adresse qui reçoit les commandes =====
@@ -825,362 +818,26 @@ $("cf").addEventListener("submit",async e=>{e.preventDefault();
  st.className="bad";st.textContent=(raison||"L'envoi n'a pas marché.")+" Tu peux aussi nous écrire à ";st.append(a,".")});
 $("cfNew").addEventListener("click",()=>{$("cfOk").hidden=true;$("cf").hidden=false;$("cfS").textContent="";$("cfN").focus()});
 
-// ===== Données (gardées dans le navigateur) =====
-const K={p:"novixia-or-produits",c:"novixia-or-categories",k:"novixia-or-panier"};
-const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-let prods=get(K.p,[]),cats=get(K.c,[]),cart=get(K.k,{}),curCat="Tout";
-if(!Array.isArray(prods))prods=[];if(!Array.isArray(cats))cats=[];
-if(!cart||typeof cart!="object"||Array.isArray(cart))cart={};
-prods.forEach(p=>{if(p.cat&&!cats.includes(p.cat))cats.push(p.cat)});
-
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const chf=n=>"CHF "+Number(n).toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2});
-const fin=p=>Math.round(p.prix*(1-(p.promo||0)/100)*100)/100;       // prix après réduction
-const pics=p=>Array.isArray(p.imgs)?p.imgs:[];
-const ini=p=>esc((String(p.nom||"").trim()[0]||"N").toUpperCase());
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-
-// ===== Limites de vente : un nombre d'exemplaires et/ou une date de fin =====
-const reste=p=>p.max>0?Math.max(0,p.max-(p.vendus||0)):Infinity;          // exemplaires qui restent
-const finie=p=>!!p.fin&&Date.now()>=new Date(p.fin).getTime();               // la date de fin est passée
-const dispo=p=>reste(p)>0&&!finie(p);                                        // on peut encore l'acheter
-const limite=p=>p.max>0||!!p.fin;
-const etat=p=>finie(p)?"Vente terminée":reste(p)<=0?"Épuisé":limite(p)?"Édition limitée":"";
-const quand=p=>new Date(p.fin).toLocaleString("fr-CH",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
-function infoLimite(p){const l=[];
- if(p.max>0)l.push(reste(p)>0?`Édition limitée : il en reste ${reste(p)} sur ${p.max}.`:`Édition limitée : les ${p.max} exemplaires sont vendus.`);
- if(p.fin)l.push(finie(p)?"La vente est terminée.":`Vente jusqu'au ${quand(p)}.`);
- return esc(l.join(" "))}
-
-// ===== Produit à la une : il s'affiche dans la vitrine, tout en haut du site =====
-let featTimer=null;
-function renderFeat(){const p=prods.find(x=>x.une),box=$("feat"),im=p?pics(p)[0]:null;clearInterval(featTimer);
- document.body.classList.toggle("hasfeat",!!p);box.hidden=!p;$("case").dataset.id=p?p.id:"";
- $("caseIn").hidden=!im;$("caseIn").innerHTML=im?`<img src="${esc(im)}" alt="">`:"";$("gem").hidden=!!im;$("caseCap").hidden=!!im;
- if(!p){box.innerHTML="";return}
- const ok=dispo(p),r=reste(p),e=etat(p),compte=p.fin&&!finie(p);
- box.innerHTML=`<div class="ftop"><span class="lab">À la une${e?" · "+e:""}</span><button class="tlink" data-open="${esc(p.id)}">Voir la fiche</button></div>
-  <h3 class="fname">${esc(p.nom)}</h3><p class="fdesc">${esc(p.desc)}</p>
-  ${limite(p)?`<div class="flim">
-   ${p.max>0?`<div class="fstock"><div class="fbar"><i style="width:${Math.round(r/p.max*100)}%"></i></div><span>${r>0?`Il en reste <b>${r}</b> sur ${p.max} exemplaires`:`Les ${p.max} exemplaires sont vendus`}</span></div>`:""}
-   ${p.fin?`<div class="fcrow">${compte?`<div class="fcount" id="fcount">${["jours","heures","min","sec"].map(u=>`<div><b>00</b><small>${u}</small></div>`).join("")}</div>`:""}
-    <span class="fend">${finie(p)?"La vente est terminée.":"Vente jusqu'au "+esc(quand(p))}</span></div>`:""}
-  </div>`:""}
-  <div class="frow"><span class="price">${chf(fin(p))}${p.promo>0?`<s>${chf(p.prix)}</s>`:""}</span>
-   <button class="btn" data-add="${esc(p.id)}"${ok?"":" disabled"}>${ok?"Ajouter au panier":e}</button></div>`;
- // Compte à rebours : il se met à jour chaque seconde, et ferme la vente à zéro
- if(compte){const but=new Date(p.fin).getTime(),cases=[...$("fcount").querySelectorAll("b")];
-  const tic=()=>{const ms=but-Date.now();if(ms<=0){clearInterval(featTimer);renderShop();return}const s=Math.ceil(ms/1000);
-   [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,k)=>{const t=String(v).padStart(2,"0");
-    if(cases[k].textContent!=t){cases[k].textContent=t;cases[k].classList.remove("pop");void cases[k].offsetWidth;cases[k].classList.add("pop")}})};
-  tic();featTimer=setInterval(tic,1000)}}
-$("feat").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),o=e.target.closest("[data-open]");
- if(a)addCart(a.dataset.add);else if(o)openProd(o.dataset.open)});
-$("case").addEventListener("click",()=>{if($("case").dataset.id)openProd($("case").dataset.id)});
-
-// ===== Boutique =====
-function card(p,i){const im=pics(p),ok=dispo(p),et=etat(p);
- return `<article class="card" style="--i:${i}" tabindex="0" data-id="${esc(p.id)}">
-  ${p.promo>0?`<span class="promo">-${p.promo} %</span>`:""}${et?`<span class="limb">${et}</span>`:""}
-  <div class="ph">${im.length?`<img src="${esc(im[0])}" alt="${esc(p.nom)}" loading="lazy">`:`<span class="ini">${ini(p)}</span>`}</div>
-  <div class="in">${p.cat?`<span class="lab">${esc(p.cat)}</span>`:""}<h3>${esc(p.nom)}</h3><p>${esc(p.desc)}</p>
-   <div class="row"><span class="price">${chf(fin(p))}${p.promo>0?`<s>${chf(p.prix)}</s>`:""}</span><button class="add" data-add="${esc(p.id)}"${ok?"":" disabled"}>${ok?"Ajouter":et}</button></div></div>
-  <i class="b t"></i><i class="b r"></i><i class="b bt"></i><i class="b l"></i></article>`}
-function renderShop(){
- const used=cats.filter(c=>prods.some(p=>p.cat==c));
- if(curCat!="Tout"&&!used.includes(curCat))curCat="Tout";
- $("cfilter").innerHTML=used.length?["Tout",...used].map(c=>`<button class="${c==curCat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join(""):"";
- $("grid").innerHTML=prods.filter(p=>curCat=="Tout"||p.cat==curCat).map(card).join("");
- $("empty").hidden=prods.length>0;
- renderFeat();renderAdmin();renderCart()}
-$("cfilter").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){curCat=b.dataset.c;renderShop()}});
-$("grid").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),c=e.target.closest(".card");
- if(a)addCart(a.dataset.add);else if(c)openProd(c.dataset.id)});
-$("grid").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.classList.contains("card"))openProd(e.target.dataset.id)});
 
 // ===== Panneaux (un seul ouvert à la fois) =====
 function openL(id){closeAll();$(id).classList.add("open");$("shade").classList.add("open");document.body.classList.add("lock")}
-function closeAll(){["drawer","panel","modal","cpt"].forEach(l=>$(l).classList.remove("open"));$("shade").classList.remove("open");document.body.classList.remove("lock","menu")}
+function closeAll(){["cpt"].forEach(l=>$(l).classList.remove("open"));$("shade").classList.remove("open");document.body.classList.remove("lock","menu")}
 $("shade").addEventListener("click",closeAll);
-$("modal").addEventListener("click",e=>{if(e.target==$("modal"))closeAll()});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeAll));
 addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
-$("cartb").addEventListener("click",()=>{renderCart();openL("drawer")});
 $("menub").addEventListener("click",()=>document.body.classList.toggle("menu"));
 $("nav").addEventListener("click",e=>{if(e.target.closest("a"))document.body.classList.remove("menu")});
 
-// ===== Fiche produit =====
-let mi=0;
-function openProd(id){const p=prods.find(x=>x.id==id);if(!p)return;const im=pics(p);mi=0;
- $("mPh").innerHTML=im.length?`<div class="tr">${im.map(s=>`<img src="${esc(s)}" alt="${esc(p.nom)}">`).join("")}</div>`+
-  (im.length>1?`<button class="ar pv" data-s="-1" aria-label="Photo précédente">‹</button><button class="ar nx" data-s="1" aria-label="Photo suivante">›</button><div class="dots">${im.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div>`:"")
-  :`<span class="ini">${ini(p)}</span>`;
- $("mInfo").innerHTML=`${p.cat?`<span class="lab">${esc(p.cat)}</span>`:""}<h3>${esc(p.nom)}</h3>
-  <span class="price">${chf(fin(p))}${p.promo>0?`<s>${chf(p.prix)}</s>`:""}</span>
-  <p class="desc">${esc(p.desc)}</p>
-  ${limite(p)?`<p class="mlim">${infoLimite(p)}</p>`:""}
-  <button class="btn" data-add="${esc(p.id)}"${dispo(p)?"":" disabled"}>${dispo(p)?"Ajouter au panier":etat(p)}</button>
-  <ul><li>Envoyé par e-mail dès réception du paiement</li><li>Paiement par TWINT ou virement bancaire</li><li>Licence personnelle</li></ul>`;
- openL("modal")}
-$("mPh").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;
- const tr=$("mPh").querySelector(".tr"),n=tr.children.length;mi=((mi+ +b.dataset.s)%n+n)%n;
- tr.style.transform=`translateX(-${mi*100}%)`;$("mPh").querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k==mi))});
-$("mInfo").addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a)addCart(a.dataset.add)});
-
-// ===== Panier =====
+// ===== Petit message en bas de l'écran =====
 function say(t){$("toastT").textContent=t;const e=$("toast");e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3200)}
-function addCart(id){const p=prods.find(x=>x.id==id);if(!p)return;
- // On respecte les limites de vente
- if(!dispo(p))return say(finie(p)?"Cette vente est terminée.":"Ce produit est épuisé.");
- if((cart[id]||0)>=reste(p))return say(reste(p)>1?`Il n'en reste que ${reste(p)}, ils sont déjà dans ton panier.`:"C'est le dernier, il est déjà dans ton panier.");
- cart[id]=(cart[id]||0)+1;put(K.k,cart);renderCart();
- const n=$("count");n.classList.remove("bump");void n.offsetWidth;n.classList.add("bump");
- say(p.nom+" ajouté au panier")}
-$("toastB").addEventListener("click",()=>{$("toast").classList.remove("show");renderCart();openL("drawer")});
-function cartIds(){return Object.keys(cart).filter(id=>{const p=prods.find(x=>x.id==id);return p&&dispo(p)})}
-function renderCart(){let t=0,n=0;const ids=cartIds();
- $("cbody").innerHTML=ids.map(id=>{const p=prods.find(x=>x.id==id),k=cart[id]=Math.min(cart[id],reste(p)),th=pics(p)[0];t+=fin(p)*k;n+=k;
-  return `<div class="ci"><div class="th">${th?`<img src="${esc(th)}" alt="">`:ini(p)}</div>
-   <div class="nm"><b>${esc(p.nom)}</b><small>${chf(fin(p))}${p.promo>0?` (-${p.promo} %)`:""}</small></div>
-   <div class="qt"><button data-q="-1" data-id="${esc(id)}" aria-label="Enlever un">−</button><span>${k}</span><button data-q="1" data-id="${esc(id)}" aria-label="Ajouter un">+</button></div></div>`}).join("")
-  ||`<p class="cempty">Ton panier est vide.</p>`;
- $("ctot").textContent=chf(t);$("count").textContent=n;$("cgo").disabled=!ids.length}
-$("cbody").addEventListener("click",e=>{const b=e.target.closest("[data-q]");
- if(b){const id=b.dataset.id;cart[id]=(cart[id]||0)+ +b.dataset.q;if(cart[id]<=0)delete cart[id];renderCart();put(K.k,cart)}
- if(e.target.closest("#copy")){const ta=$("order");ta.select();
-  (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).catch(()=>document.execCommand("copy")).finally(()=>{$("copy").textContent="Commande copiée"})}});
-
-// Commander : prépare un e-mail avec la commande. Le client choisit TWINT ou virement.
-function openMail(url){location.href=url}
-function checkout(){renderCart();const ids=cartIds();if(!ids.length)return;let t=0;
- const lines=ids.map(id=>{const p=prods.find(x=>x.id==id),k=cart[id];t+=fin(p)*k;return `- ${p.nom} x${k} : ${chf(fin(p)*k)}`});
- const body=`Bonjour,\n\nJe voudrais commander :\n${lines.join("\n")}\n\nTotal : ${chf(t)}\n\nJe préfère payer par : TWINT / virement bancaire (garder le bon)\n\nMerci !`;
- openMail(`mailto:${SHOP_EMAIL}?subject=${encodeURIComponent("Commande Novixia - "+chf(t))}&body=${encodeURIComponent(body)}`);
- cart={};put(K.k,cart);renderCart();
- $("cbody").innerHTML=`<div class="done"><p>Ton e-mail de commande est prêt, il ne reste qu'à l'envoyer.</p>
-  <p>On te répond avec les infos pour payer par TWINT ou par virement bancaire. Ton fichier est envoyé dès réception du paiement.</p>
-  <p>Ta messagerie ne s'est pas ouverte ? Copie ta commande et envoie-la à <a href="mailto:${SHOP_EMAIL}">${SHOP_EMAIL}</a>.</p>
-  <textarea id="order" readonly>${esc(body)}</textarea><button class="add" id="copy">Copier la commande</button></div>`}
-$("cgo").addEventListener("click",checkout);
-
-// <QR-DEBUT>
-// ===== Fabriquer un QR code (norme ISO 18004), niveau de correction M, mode « octets » =====
-// Tout est calculé ici, sans librairie et sans Internet.
-const QR=(function(){
- const ECC=[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28],   // octets de correction par bloc (versions 1 à 25)
-       BLK=[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21];                  // nombre de blocs (versions 1 à 25)
- // Nombre de cases libres pour les données, puis nombre d'octets de données
- const brut=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
- const capa=v=>Math.floor(brut(v)/8)-ECC[v-1]*BLK[v-1];
- // Correction d'erreurs Reed-Solomon
- const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
- function rsDiv(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;
-  for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){r[j]=mul(r[j],root);if(j+1<deg)r[j]^=r[j+1]}root=mul(root,2)}return r}
- function rsReste(data,div){const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
- // Positions des petits carrés d'alignement
- function alignement(v){const n=v*4+17,na=v==1?0:Math.floor(v/7)+2,pos=[];
-  if(na){const pas=Math.ceil((n-13)/(na*2-2))*2;pos.push(6);for(let p=n-7;pos.length<na;p-=pas)pos.splice(1,0,p)}return pos}
- const MASQUES=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,
-  (x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
-
- function make(texte){
-  // 1. Le texte en octets, et la plus petite taille de QR code qui suffit (25 au plus, règle des QR-factures)
-  const oct=[...new TextEncoder().encode(texte)];let v=1;
-  for(;;v++){if(v>25)throw new Error("texte trop long");if(4+(v<10?8:16)+8*oct.length<=capa(v)*8)break}
-  const bits=[],met=(val,nb)=>{for(let i=nb-1;i>=0;i--)bits.push((val>>>i)&1)},place=capa(v)*8;
-  met(4,4);met(oct.length,v<10?8:16);oct.forEach(b=>met(b,8));
-  met(0,Math.min(4,place-bits.length));met(0,(8-bits.length%8)%8);
-  for(let p=0xEC;bits.length<place;p^=0xEC^0x11)met(p,8);
-  const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bits[i+j];data.push(b)}
-  // 2. On coupe en blocs, on ajoute la correction d'erreurs, puis on mélange les blocs
-  const nb=BLK[v-1],ecl=ECC[v-1],tot=Math.floor(brut(v)/8),courts=nb-tot%nb,lg=Math.floor(tot/nb),div=rsDiv(ecl),blocs=[];
-  for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+lg-ecl+(i<courts?0:1));k+=d.length;const e=rsReste(d,div);if(i<courts)d.push(0);blocs.push(d.concat(e))}
-  const tout=[];for(let i=0;i<blocs[0].length;i++)blocs.forEach((b,j)=>{if(i!=lg-ecl||j>=courts)tout.push(b[i])});
-  // 3. Le dessin : M = cases noires, F = cases réservées (repères, format)
-  const n=v*4+17,M=[],F=[];for(let y=0;y<n;y++){M.push(new Array(n).fill(false));F.push(new Array(n).fill(false))}
-  const pose=(x,y,noir)=>{M[y][x]=noir;F[y][x]=true};
-  for(let i=0;i<n;i++){pose(6,i,i%2==0);pose(i,6,i%2==0)}
-  const coin=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;
-   if(x>=0&&x<n&&y>=0&&y<n)pose(x,y,d!=2&&d!=4)}};
-  coin(3,3);coin(n-4,3);coin(3,n-4);
-  const pos=alignement(v),na=pos.length;
-  for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i==0&&j==0)||(i==0&&j==na-1)||(i==na-1&&j==0))continue;
-   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)pose(pos[i]+dx,pos[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}
-  // Les 15 bits de format (niveau M + numéro du masque), écrits deux fois
-  const format=m=>{let r=m;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(m<<10|r)^0x5412,g=i=>((b>>>i)&1)!=0;
-   for(let i=0;i<=5;i++)pose(8,i,g(i));pose(8,7,g(6));pose(8,8,g(7));pose(7,8,g(8));for(let i=9;i<15;i++)pose(14-i,8,g(i));
-   for(let i=0;i<8;i++)pose(n-1-i,8,g(i));for(let i=8;i<15;i++)pose(8,n-15+i,g(i));pose(8,n-8,true)};
-  format(0);
-  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;
-   for(let i=0;i<18;i++){const noir=((b>>>i)&1)!=0,a=n-11+i%3,c=Math.floor(i/3);pose(a,c,noir);pose(c,a,noir)}}
-  // 4. Les données, posées en zigzag de bas en haut depuis le coin en bas à droite
-  let k=0;for(let dr=n-1;dr>=1;dr-=2){if(dr==6)dr=5;
-   for(let ve=0;ve<n;ve++)for(let j=0;j<2;j++){const x=dr-j,monte=((dr+1)&2)==0,y=monte?n-1-ve:ve;
-    if(!F[y][x]&&k<tout.length*8){M[y][x]=((tout[k>>>3]>>>(7-(k&7)))&1)!=0;k++}}}
-  // 5. On essaie les 8 masques et on garde celui qui se lit le mieux
-  const masque=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MASQUES[m](x,y))M[y][x]=!M[y][x]};
-  const note=()=>{let s=0;const motif=[true,false,true,true,true,false,true,false,false,false,false];
-   for(let sens=0;sens<2;sens++)for(let a=0;a<n;a++){let suite=1;
-    for(let b=1;b<n;b++){if((sens?M[b][a]:M[a][b])==(sens?M[b-1][a]:M[a][b-1])){suite++;if(suite==5)s+=3;else if(suite>5)s++}else suite=1}
-    for(let b=0;b+11<=n;b++){let f=true,r=true;for(let i=0;i<11;i++){const c=sens?M[b+i][a]:M[a][b+i];if(c!=motif[i])f=false;if(c!=motif[10-i])r=false}if(f)s+=40;if(r)s+=40}}
-   for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c==M[y][x+1]&&c==M[y+1][x]&&c==M[y+1][x+1])s+=3}
-   let noirs=0;for(const l of M)for(const c of l)if(c)noirs++;
-   return s+Math.floor(Math.abs(noirs*20-n*n*10)/(n*n))*10};
-  let mieux=0,min=Infinity;for(let m=0;m<8;m++){masque(m);format(m);const p=note();if(p<min){min=p;mieux=m}masque(m)}
-  masque(mieux);format(mieux);
-  return{n,M,v,masque:mieux}}
- return{make,_essais:{capa,rsDiv,rsReste,alignement}}})();
-
-// ===== QR code de paiement : le même code que sur une QR-facture suisse =====
-// Le client le scanne avec son appli bancaire : IBAN, nom et adresse se remplissent tout seuls.
-const ibanNet=s=>String(s||"").replace(/\s+/g,"").toUpperCase();
-function ibanOk(s){s=ibanNet(s);if(!/^(CH|LI)\d{2}[0-9A-Z]{17}$/.test(s))return false;       // IBAN suisse : 21 caractères
- const t=(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);let r=0;for(const ch of t)r=(r*10+ +ch)%97;return r==1}
-const qrIban=s=>{const i=+ibanNet(s).slice(4,9);return i>=30000&&i<=31999};                   // ce type d'IBAN demande une référence
-const champ=(s,max)=>String(s||"").replace(/[\r\n\t]+/g," ").trim().slice(0,max);
-function montantPay(s){s=String(s||"").replace(/['’\s]/g,"").replace(",",".");if(!s)return"";
- const v=Number(s);return !isFinite(v)||v<0.01||v>999999999.99?null:v.toFixed(2)}
-// Le texte caché dans le QR code : 31 lignes, dans l'ordre exact demandé par la norme suisse (version 0200)
-function texteQr(o){return["SPC","0200","1",ibanNet(o.iban),
- "S",champ(o.nom,70),champ(o.rue,70),champ(o.num,16),champ(o.npa,16),champ(o.ville,35),"CH",     // à qui payer
- "","","","","","","",                                                                             // 7 lignes vides (réservées)
- o.montant||"","CHF",                                                                              // montant vide = le client choisit
- "","","","","","","",                                                                             // qui paie : laissé vide
- "NON","",champ(o.message,140),"EPD"].join("\n")}
-// <QR-FIN>
-
-// Le dessin de la carte de paiement : QR code avec la croix suisse à gauche, tes infos à droite
-function dessinePay(cv,o){const q=QR.make(texteQr(o)),L=1240,H=700,g=cv.getContext("2d");cv.width=L;cv.height=H;
- g.fillStyle="#fff";g.fillRect(0,0,L,H);
- const zone=560,px=Math.floor(zone/q.n),t=px*q.n,x0=60+Math.floor((zone-t)/2),y0=70+Math.floor((zone-t)/2);
- g.fillStyle="#000";for(let y=0;y<q.n;y++)for(let x=0;x<q.n;x++)if(q.M[y][x])g.fillRect(x0+x*px,y0+y*px,px,px);
- const s=Math.round(t*7/46),cx=x0+t/2,cy=y0+t/2,b=s*.84,a=b*.2,l=b*.62;           // croix suisse : 7 mm sur 46 mm
- g.fillStyle="#fff";g.fillRect(cx-s/2,cy-s/2,s,s);g.fillStyle="#000";g.fillRect(cx-b/2,cy-b/2,b,b);
- g.fillStyle="#fff";g.fillRect(cx-a/2,cy-l/2,a,l);g.fillRect(cx-l/2,cy-a/2,l,a);
- let y=110;const X=690,LARG=L-X-50;g.fillStyle="#000";g.textBaseline="alphabetic";
- const titre=t=>{g.font="bold 22px Arial,Helvetica,sans-serif";g.fillText(t,X,y);y+=38};
- const ligne=(t,taille)=>{g.font=(taille||28)+"px Arial,Helvetica,sans-serif";let cur="";
-  for(const mot of String(t).split(" ")){const essai=cur?cur+" "+mot:mot;if(cur&&g.measureText(essai).width>LARG){g.fillText(cur,X,y);y+=38;cur=mot}else cur=essai}
-  if(cur){g.fillText(cur,X,y);y+=38}};
- titre("Compte / Payable à");ligne(ibanNet(o.iban).replace(/(.{4})/g,"$1 ").trim());ligne(champ(o.nom,70));
- if(champ(o.rue,70))ligne((champ(o.rue,70)+" "+champ(o.num,16)).trim());ligne(champ(o.npa,16)+" "+champ(o.ville,35));
- y+=26;titre("Monnaie et montant");ligne("CHF "+(o.montant?Number(o.montant).toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2}):"(montant au choix)"));
- if(champ(o.message,140)){y+=26;titre("Informations");ligne(champ(o.message,140),26)}
- g.fillStyle="#555";g.font="22px Arial,Helvetica,sans-serif";g.fillText("À scanner avec une appli bancaire suisse.",60,H-36)}
-
-const PAY_CLE="novixia-or-paiement";
-function majPay(){
- const o={nom:$("pN").value,rue:$("pR").value,num:$("pU").value,npa:$("pZ").value,ville:$("pV").value,iban:$("pI").value,message:$("pT").value},m=montantPay($("pM").value);
- let err=!champ(o.nom,70)?"Écris le nom du titulaire du compte.":!champ(o.npa,16)||!champ(o.ville,35)?"Écris le code postal et la localité."
-  :!ibanNet(o.iban)?"Écris ton IBAN.":!ibanOk(o.iban)?"Cet IBAN n'est pas correct. Vérifie les chiffres."
-  :qrIban(o.iban)?"C'est un QR-IBAN : il demande un numéro de référence. Utilise plutôt ton IBAN normal.":m===null?"Le montant n'est pas correct.":"";
- if(!err){o.montant=m;try{dessinePay($("pCv"),o)}catch(e){err="Le texte est trop long pour le QR code."}}
- $("pErr").textContent=err;$("pCv").hidden=!!err;$("pDl").disabled=!!err;
- // Tes infos ne sont gardées que si tu coches la case, et seulement dans ce navigateur
- try{if($("pK").checked)localStorage.setItem(PAY_CLE,JSON.stringify({nom:o.nom,rue:o.rue,num:o.num,npa:o.npa,ville:o.ville,iban:o.iban}));else localStorage.removeItem(PAY_CLE)}catch(e){}}
-(function(){const d=get(PAY_CLE,null);
- if(d&&typeof d=="object"){$("pN").value=d.nom||"";$("pR").value=d.rue||"";$("pU").value=d.num||"";$("pZ").value=d.npa||"";$("pV").value=d.ville||"";$("pI").value=d.iban||"";$("pK").checked=true}
- document.querySelector('[data-pane="pay"]').addEventListener("input",majPay);
- $("pDl").addEventListener("click",()=>$("pCv").toBlob(b=>{if(!b)return;const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="qr-paiement-novixia.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},"image/png"));
- majPay()})();
-
-// ===== Admin (caché) : bouton invisible en bas à gauche, rester appuyé 5 secondes =====
-(function(){const s=$("secret");let t;
- const stop=()=>clearTimeout(t);
- s.addEventListener("pointerdown",e=>{e.preventDefault();stop();t=setTimeout(()=>{renderAdmin();resetForm();tab("prod");openL("panel")},5000)});
- ["pointerup","pointerleave","pointercancel"].forEach(n=>s.addEventListener(n,stop));
- s.addEventListener("contextmenu",e=>e.preventDefault())})();
-// Les onglets de la petite fenêtre admin
-function tab(t){document.querySelectorAll("#aTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));
- document.querySelectorAll("#panel [data-pane]").forEach(p=>p.hidden=p.dataset.pane!=t)}
-$("aTabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)tab(b.dataset.t)});
-// Onglet Produits : on montre soit la liste, soit la fiche à remplir
-function showForm(on){$("aForm").hidden=!on;$("aList").hidden=on;document.querySelector("#panel .sbody").scrollTop=0}
-$("aNew").addEventListener("click",()=>{resetForm();showForm(true);$("fN").focus()});
-
-function saveAll(){const ok=put(K.p,prods)&&put(K.c,cats);
- if(!ok)alert("Plus de place dans le navigateur. Mets moins de photos, ou des photos plus petites.");return ok}
-function renderAdmin(){const v=$("fC").value;
- $("chips").innerHTML=cats.map((c,i)=>`<span>${esc(c)}<button type="button" title="Supprimer" data-dc="${i}">×</button></span>`).join("")||"<small>Aucune catégorie pour l'instant.</small>";
- $("fC").innerHTML=`<option value="">Sans catégorie</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join("");$("fC").value=cats.includes(v)?v:"";
- $("sN").textContent=prods.length;$("sV").textContent=chf(prods.reduce((a,p)=>a+fin(p),0));
- $("alist").innerHTML=prods.map(p=>{
-  const infos=[p.une?"À la une":"",p.max>0?`reste ${reste(p)} sur ${p.max}`:"",p.fin?(finie(p)?"vente terminée":"jusqu'au "+quand(p)):""].filter(Boolean).join(" · ");
-  return `<div class="arow"><div class="n"><b>${esc(p.nom)}</b><br><small>${esc(p.cat||"Sans catégorie")} · ${p.promo>0?`${chf(fin(p))} (-${p.promo} %, avant ${chf(p.prix)})`:chf(p.prix)}</small>${infos?`<br><small class="g">${esc(infos)}</small>`:""}</div>
-  <div class="acts">${p.max>0&&reste(p)>0?`<button class="lk" data-sold="${esc(p.id)}">+1 vendu</button>`:""}<button class="lk" data-ed="${esc(p.id)}">Modifier</button><button class="lk" data-del="${esc(p.id)}">Supprimer</button></div></div>`}).join("")||`<p class="none" style="padding:14px 0">Aucun produit pour l'instant.</p>`}
-
-// Catégories
-function addCat(){const n=$("cN").value.trim();if(!n)return;$("cN").value="";
- if(!cats.some(c=>c.toLowerCase()==n.toLowerCase())){cats.push(n);saveAll();renderShop()}$("fC").value=cats.find(c=>c.toLowerCase()==n.toLowerCase())}
-$("cAdd").addEventListener("click",addCat);
-$("cN").addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();addCat()}});
-$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-dc]");if(!b)return;const c=cats[+b.dataset.dc],n=prods.filter(p=>p.cat==c).length;
- if(n&&!confirm(`${n} produit(s) utilisent « ${c} ». Ils n'auront plus de catégorie. Continuer ?`))return;
- prods.forEach(p=>{if(p.cat==c)p.cat=""});cats.splice(+b.dataset.dc,1);saveAll();renderShop()});
-
-// Photos : réduites pour tenir dans la mémoire du navigateur
-let photos=[];
-function shrink(file){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();
- im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*s;cv.height=im.height*s;
-  cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL("image/jpeg",.82))};
- im.onerror=()=>ok(null);im.src=r.result};r.onerror=()=>ok(null);r.readAsDataURL(file)})}
-function drawThumbs(){$("thumbs").innerHTML=photos.map((s,k)=>`<div><img src="${esc(s)}" alt=""><button type="button" data-rm="${k}" title="Enlever">×</button></div>`).join("")}
-$("fF").addEventListener("change",async e=>{for(const f of e.target.files){const d=await shrink(f);if(d)photos.push(d)}e.target.value="";drawThumbs()});
-$("thumbs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){photos.splice(+b.dataset.rm,1);drawThumbs()}});
-
-// Produits
-function resetForm(){$("fm").reset();photos=[];drawThumbs();$("fId").value="";$("fT").textContent="Nouveau produit";$("fB").textContent="Ajouter le produit";showForm(false)}
-$("fX").addEventListener("click",resetForm);
-$("fm").addEventListener("submit",e=>{e.preventDefault();
- const p={id:$("fId").value||uid(),nom:$("fN").value.trim(),cat:$("fC").value,prix:Math.max(0,+$("fP").value||0),
-  promo:Math.min(95,Math.max(0,Math.round(+$("fR").value||0))),imgs:[...photos],desc:$("fD").value.trim(),
-  // À la une et limites de vente
-  une:$("fU").checked,max:Math.max(0,Math.round(+$("fM").value||0)),vendus:Math.max(0,Math.round(+$("fV").value||0)),fin:$("fE").value||""};
- if(p.max>0)p.vendus=Math.min(p.vendus,p.max);
- if(!p.nom)return;const old=prods.map(x=>({...x})),i=prods.findIndex(x=>x.id==p.id);i<0?prods.push(p):prods[i]=p;
- if(p.une)prods.forEach(x=>{if(x.id!=p.id)x.une=false});       // un seul produit à la une à la fois
- if(!saveAll()){prods=old;return}resetForm();renderShop()});
-$("alist").addEventListener("click",e=>{const ed=e.target.closest("[data-ed]"),del=e.target.closest("[data-del]"),so=e.target.closest("[data-sold]");
- // « +1 vendu » : à cliquer quand tu as reçu un paiement, pour faire baisser ce qui reste
- if(so){const p=prods.find(x=>x.id==so.dataset.sold);if(p&&reste(p)>0){p.vendus=(p.vendus||0)+1;saveAll();renderShop()}return}
- if(ed){const p=prods.find(x=>x.id==ed.dataset.ed);if(!p)return;
-  $("fId").value=p.id;$("fN").value=p.nom;$("fC").value=cats.includes(p.cat)?p.cat:"";$("fP").value=p.prix;$("fR").value=p.promo||"";$("fD").value=p.desc;
-  $("fU").checked=!!p.une;$("fM").value=p.max||"";$("fV").value=p.vendus||"";$("fE").value=p.fin||"";
-  photos=[...pics(p)];drawThumbs();$("fT").textContent="Modifier le produit";$("fB").textContent="Enregistrer";
-  showForm(true);$("fN").focus({preventScroll:true})}
- if(del&&confirm("Supprimer ce produit ?")){prods=prods.filter(x=>x.id!=del.dataset.del);delete cart[del.dataset.del];put(K.k,cart);saveAll();if($("fId").value==del.dataset.del)resetForm();renderShop()}});
-
-// Outils : exemples, sauvegarde, reprise
-$("tEx").addEventListener("click",()=>{if(!cats.includes("Exemple"))cats.push("Exemple");
- prods.push({id:uid(),nom:"Modèle de facture",cat:"Exemple",prix:9,promo:0,imgs:[],desc:"Fichier Excel et PDF. Tu écris tes infos, le total se calcule tout seul."},
-  // Cet exemple montre un produit à la une avec ses limites : 50 exemplaires, vente pendant 10 jours
-  {id:uid(),nom:"Guide PDF : créer son site web",cat:"Exemple",prix:19,promo:20,imgs:[],desc:"42 pages en français. Les étapes pour mettre un site en ligne, expliquées simplement.",
-   une:!prods.some(x=>x.une),max:50,vendus:12,fin:new Date(Date.now()+864e6-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16)},
-  {id:uid(),nom:"Pack de 30 fonds d'écran",cat:"Exemple",prix:5,promo:0,imgs:[],desc:"Images en 4K pour PC et téléphone, livrées dans un fichier ZIP."});
- saveAll();renderShop()});
-$("tSave").addEventListener("click",()=>{const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([JSON.stringify({produits:prods,categories:cats},null,1)],{type:"application/json"}));
- a.download="novixia-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
-$("tLoad").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
- try{const d=JSON.parse(await f.text());if(!Array.isArray(d.produits))throw 0;
-  if(prods.length&&!confirm("Remplacer les produits actuels par ceux de la sauvegarde ?"))return;
-  const oldP=prods,oldC=cats;
-  prods=d.produits.filter(p=>p&&typeof p.nom=="string").map(p=>({id:String(p.id||uid()).replace(/[^a-z0-9]/gi,"")||uid(),nom:p.nom,cat:String(p.cat||""),prix:Math.max(0,+p.prix||0),
-   promo:Math.min(95,Math.max(0,Math.round(+p.promo||0))),imgs:(Array.isArray(p.imgs)?p.imgs:[]).filter(s=>typeof s=="string"&&/^(data:image\/|https:\/\/)/.test(s)),desc:String(p.desc||""),
-   une:!!p.une,max:Math.max(0,Math.round(+p.max||0)),vendus:Math.max(0,Math.round(+p.vendus||0)),fin:typeof p.fin=="string"&&!isNaN(new Date(p.fin).getTime())?p.fin:""}));
-  let vu=false;prods.forEach(p=>{if(p.une){if(vu)p.une=false;vu=true}});
-  cats=(Array.isArray(d.categories)?d.categories:[]).filter(c=>typeof c=="string"&&c);
-  prods.forEach(p=>{if(p.cat&&!cats.includes(p.cat))cats.push(p.cat)});
-  if(!saveAll()){prods=oldP;cats=oldC}resetForm();renderShop()
- }catch(err){alert("Ce fichier n'est pas une sauvegarde Novixia.")}});
 
 // ===== Questions : ouvrir / fermer en douceur =====
 $("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=b.parentNode,o=!q.classList.contains("open");
  q.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});
 
 // ===== Bande qui défile =====
-(function(){const w=["Novixia","Fichiers à télécharger","Grône, Valais","Paiement TWINT ou virement","Livraison par e-mail","Licence personnelle"];
+(function(){const w=["Novixia","Balizo","Tes potes sur la carte","Un bouton d'aide","Gratuit","Sans publicité","Grône, Valais"];
  const h=w.map(t=>`<span>${t}</span>`).join("");$("tick").innerHTML=h+h})();
 
 // ===== Animations =====
@@ -1202,33 +859,6 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   c.classList.toggle("h",!!e.target.closest("a,button:not(#secret),.card,input,select,textarea,label"))});
  document.documentElement.addEventListener("pointerleave",()=>{on=false;c.classList.remove("v")});
  (function loop(){x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)})()})();
-
-// Diamant en fil d'or : il se dessine, puis tourne lentement et suit un peu la souris
-(function(){const cv=$("gem"),cx=cv.getContext("2d"),V=[],E=[];let i,a;
- for(i=0;i<8;i++){a=i*Math.PI/4;V.push([Math.cos(a)*.52,.46,Math.sin(a)*.52])}      // table (le dessus)
- for(i=0;i<16;i++){a=i*Math.PI/8;V.push([Math.cos(a),.1,Math.sin(a)])}                // ceinture
- V.push([0,-1.1,0]);                                                                   // pointe
- for(i=0;i<8;i++)E.push([i,(i+1)%8,1],[i,8+2*i,1],[i,8+(2*i+1)%16,.55],[i,8+(2*i+15)%16,.55],[8+2*i,24,1],[8+2*i+1,24,.4]);
- for(i=0;i<16;i++)E.push([8+i,8+(i+1)%16,1]);
- let W=0,H=0,vis=true,run=false,ready=false,t0=null,last=0,rot=.4,mx=0,my=0,sx=0,sy=0;
- function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;
-  cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0)}
- function draw(now){if(t0==null){t0=now;last=now}
-  const p=RM?1:Math.min(1,(now-t0)/2800),dt=Math.min(.05,(now-last)/1000);last=now;rot+=dt*.3;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
-  const ry=rot+sx*.7,rx=.36+sy*.2,cy=Math.cos(ry),sn=Math.sin(ry),cq=Math.cos(rx),sq=Math.sin(rx),u=Math.min(W,H)*.36;
-  const P=V.map(v=>{const x=v[0]*cy-v[2]*sn,z0=v[0]*sn+v[2]*cy,y=v[1]*cq+z0*sq,z=-v[1]*sq+z0*cq,f=3.6/(3.6+z);return[W/2+x*u*f,H*.46-y*u*f,z]});
-  cx.clearRect(0,0,W,H);cx.lineWidth=1;cx.lineCap="round";
-  E.forEach((e,k)=>{const q=Math.max(0,Math.min(1,p*2.4-1.4*k/E.length));if(!q)return;
-   const A=P[e[0]],B=P[e[1]],al=Math.max(.08,Math.min(1,(.2+.8*(1-((A[2]+B[2])/2+1.1)/2.2))*e[2]));
-   cx.strokeStyle=`rgba(${al>.72?"227,197,124":"200,162,74"},${al.toFixed(3)})`;
-   cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(A[0]+(B[0]-A[0])*q,A[1]+(B[1]-A[1])*q);cx.stroke()});
-  if(vis&&!RM)requestAnimationFrame(draw);else run=false}
- function kick(){if(ready&&!run){run=true;last=performance.now();requestAnimationFrame(draw)}}
- function begin(){ready=true;size();kick()}
- document.body.classList.contains("go")?begin():addEventListener("nvx-go",begin,{once:true});
- if("ResizeObserver"in window)new ResizeObserver(()=>{size();kick()}).observe(cv);else addEventListener("resize",()=>{size();kick()});
- if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(cv);
- addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1})})();
 
 // ===== Compte Balizo, clé de sécurité, « Mon compte » et packs de pièces =====
 // On se connecte avec le compte de l'appli Balizo (petite fenêtre en haut). La connexion est gardée dans ce navigateur.
@@ -1548,7 +1178,6 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   if(ses&&ses.uid){try{if(await frais()){const et=await etatCle();ses.cle=et.cle&&!et.ok?"attente":"ok";garder(ses);haut()}}catch(e){}}
   await charger();
   if(location.hash=="#balizo")scrollTo({top:scrollY+$("balizo").getBoundingClientRect().top-70,behavior:"instant"})})()})();
-renderShop();
 </script>
 </body>
 </html>
