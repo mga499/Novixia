@@ -801,7 +801,7 @@ $("mail").textContent=SHOP_EMAIL;$("mail").href="mailto:"+SHOP_EMAIL;
 
 // ===== Formulaire de contact =====
 // Adresse de ta fonction Supabase « contact » (voir GUIDE-CONTACT.txt). À changer si tu changes de projet Supabase.
-const CONTACT_URL="https://mwotqjeocwaxfhdtiyfc.supabase.co/functions/v1/contact";
+const CONTACT_URL="https://hpebvqylxynjovzzaxke.supabase.co/functions/v1/contact";
 $("cf").addEventListener("submit",async e=>{e.preventDefault();
  const f=e.target.elements,st=$("cfS"),b=$("cfB"),nom=f.nom.value.trim(),email=f.email.value.trim(),message=f.message.value.trim();
  const err=!nom?"Écris ton nom.":!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)?"Ton adresse e-mail n'a pas l'air juste.":message.length<10?"Ton message est trop court.":"";
