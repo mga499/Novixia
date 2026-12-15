@@ -1,141 +1,189 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balizo, conditions, confidentialité et FAQ</title>
+<title>Novixia · Informations légales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  /* Les couleurs et les formes de l'appli Balizo (thème sombre de Ui.java) */
-  body { margin: 0; background: #0B0C10; color: #F4F5F8; font: 16px/1.6 Roboto, "Segoe UI", system-ui, -apple-system, sans-serif; }
-  header { padding: 32px 20px 8px; }
-  header .in, main { max-width: 760px; margin: 0 auto; }
-  .marque { display: flex; align-items: center; gap: 14px; }
-  .marque svg { width: 56px; height: 56px; flex: none; }
-  header h1 { margin: 0; font-size: 30px; font-weight: 700; }
-  header p { margin: 2px 0 0; color: #9DA3B2; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-  nav a { color: #F4F5F8; background: #242833; padding: 10px 18px; border-radius: 200px; text-decoration: none; font-size: 15px; font-weight: 500; }
-  nav a:hover { background: #2E3340; }
-  main { padding: 10px 20px 60px; }
-  section { background: #16181F; border-radius: 22px; padding: 8px 24px 20px; margin-top: 18px; }
-  h2 { font-size: 22px; margin: 18px 0 4px; }
-  h3 { font-size: 17px; margin: 22px 0 4px; }
-  p { margin: 6px 0; color: #9DA3B2; }
-  .date { color: #666C7B; font-size: 14px; }
-  a { color: #97A2FF; }
+/* Les couleurs et les formes de l'appli Balizo (thème sombre), comme tout le site */
+:root{--bg:#0B0C10;--bg2:#16181F;--rel:#242833;--ink:#F4F5F8;--mut:#9DA3B2;--line:#2E3240;--gold:#5566F7;--gold2:#97A2FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--line) var(--bg)}
+body{font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:840px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:700;font-size:22px;text-decoration:none}
+.back{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);background:var(--rel);border-radius:200px;padding:10px 18px;transition:background-color .2s}
+.back:hover{background:#2E3340}
+.lab{font-size:14px;font-weight:500;color:var(--gold2)}
+h1{font-weight:700;font-size:clamp(32px,5vw,46px);line-height:1.12;margin:52px 0 10px}
+.sub{color:var(--mut)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px}
+.toc a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);background:var(--rel);border-radius:200px;padding:9px 16px;transition:background-color .2s}
+.toc a:hover{background:#2E3340}
+section{background:var(--bg2);border-radius:22px;padding:26px 26px 28px;margin-top:16px;scroll-margin-top:90px}
+h2{font-weight:700;font-size:26px;line-height:1.2;margin-bottom:14px}
+h3{font-weight:700;font-size:18px;color:var(--ink);margin:24px 0 6px}
+p,li{color:var(--mut);font-size:16.5px}
+p+p{margin-top:10px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+section a{color:var(--gold2);text-underline-offset:4px}
+.todo{background:rgba(242,179,61,.14);color:#F2B33D;border-radius:8px;padding:0 6px}
+.note{background:var(--rel);border-radius:16px;padding:16px 18px;margin-top:24px;color:var(--mut);font-size:15px}
+footer{padding:40px 0;color:var(--mut);font-size:15px}
 </style>
 </head>
 <body>
-<header>
-  <div class="in">
-    <div class="marque"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bzF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="bzC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="bzM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#bzF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#bzC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#bzM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg><div><h1>Balizo</h1>
-    <p>Appli gratuite éditée par Novixia, en Suisse.</p></div></div>
-    <nav>
-      <a href="#conditions">Conditions d'utilisation</a>
-      <a href="#confidentialite">Politique de confidentialité</a>
-      <a href="#faq">Questions fréquentes</a>
-    </nav>
-  </div>
-</header>
-<main>
+<header><div class="wrap"><nav><a class="logo" href="index.html">Novixia</a><a class="back" href="index.html">Retour au site</a></nav></div></header>
 
-  <section id="conditions">
-    <h2>Conditions d'utilisation</h2>
-    <p class="date">Mis à jour le 15 décembre 2026.</p>
-    <h3>Qui fait Balizo</h3>
-    <p>Balizo est une appli gratuite éditée par Novixia, en Suisse. Pour toute question, écris à <a href="mailto:contact@novixia.ch">contact@novixia.ch</a>.</p>
-    <p>Ces conditions s'appliquent à toute personne qui crée un compte ou utilise l'appli, et au site novixia.ch quand tu t'y connectes avec ton compte Balizo. En les acceptant dans l'appli, tu dis que tu les as lues en entier et que tu es d'accord.</p>
-    <h3>Balizo n'est pas un service d'urgence</h3>
-    <p>Balizo aide à prévenir tes potes. Il ne remplace jamais la police (117), les pompiers (118), l'ambulance (144), le numéro d'urgence européen (112) ni aucun autre service de secours. Balizo n'appelle pas les secours à ta place et ne leur envoie rien. En cas de danger, c'est à toi d'appeler d'abord ces numéros.</p>
-    <p>Une alerte peut arriver en retard ou ne pas arriver du tout : téléphone éteint, batterie vide, pas de réseau, position fausse, appli endormie par Android, notifications coupées, serveur en panne. Personne ne peut promettre qu'un pote verra ton alerte, qu'il répondra ou qu'il pourra venir. Tes potes ne sont pas des secouristes et n'ont aucune obligation de t'aider.</p>
-    <p>Ne compte jamais seulement sur Balizo pour ta sécurité ou celle de quelqu'un d'autre.</p>
-    <h3>Ton compte</h3>
-    <p>Il faut avoir au moins 13 ans. Entre 13 et 16 ans, demande l'accord d'un parent avant de créer un compte.</p>
-    <p>Tu choisis un pseudo et un mot de passe. Garde ton mot de passe pour toi : tout ce qui est fait avec ton compte est sous ta responsabilité. Un seul compte par personne, à ton vrai usage.</p>
-    <p>Ton adresse e-mail doit être la tienne. Elle se confirme avec un lien reçu par e-mail, à l'inscription et quand tu la changes. Une adresse ne peut servir qu'à un seul compte. Pour changer ton e-mail, ton mot de passe, ton pseudo ou ta photo, l'appli demande ta clé de sécurité si tu en as une, sinon ton mot de passe actuel.</p>
-    <h3>Ce qui est interdit</h3>
-    <p>Suivre quelqu'un sans son accord, harceler, menacer ou faire peur à quelqu'un.</p>
-    <p>Envoyer de fausses alertes exprès, ou des photos, vocaux et messages illégaux, violents ou qui ne t'appartiennent pas.</p>
-    <p>Essayer d'entrer dans le compte d'un autre, de casser l'appli ou le serveur, ou de lire ce qui ne t'est pas destiné.</p>
-    <p>Si ces règles ne sont pas respectées, Novixia peut bloquer ou supprimer le compte, sans prévenir si c'est grave.</p>
-    <h3>Le partage de position</h3>
-    <p>Ta position n'est montrée qu'aux potes que tu as acceptés. Tu peux passer en « Caché » en haut de la carte, cacher ta position à un seul pote dans la page des potes, enlever un pote ou couper la position de ton téléphone quand tu veux. Ne demande jamais à quelqu'un d'accepter Balizo sous la pression.</p>
-    <h3>L'abonnement Pro</h3>
-    <p>L'abonnement Pro est gratuit. Il ajoute des couleurs, des réglages de boutons, des badges, des quêtes et des niveaux. Quand les 4 quêtes du jour sont faites, un coffre donne des pièces. Tu peux aussi prendre des packs de pièces gratuits sur novixia.ch. Les pièces se dépensent dans la boutique en ligne, sur novixia.ch (couleurs, fonds, écritures, styles de perso), puis tu mets ce que tu as acheté dans l'appli. Les pièces ne s'achètent pas avec de l'argent et ne se revendent pas. Les badges, l'XP, les pièces et les achats faits avec les pièces n'ont aucune valeur en argent et peuvent être remis à zéro ou retirés.</p>
-    <p>Les badges « Fondateur » et « Co-fondateur » sont donnés seulement par Novixia. Ils ne donnent aucun droit en plus.</p>
-    <h3>Les mises à jour</h3>
-    <p>L'appli se met à jour sans le Play Store. Quand une nouvelle version sort, il faut l'installer pour continuer à utiliser l'appli. Le menu d'aide et les alertes de tes potes marchent toujours, même avant la mise à jour.</p>
-    <h3>Responsabilité</h3>
-    <p>L'appli et le site sont gratuits et donnés tels quels, sans aucune garantie qu'ils marchent à chaque instant, partout, ou sans erreur.</p>
-    <p>Tu utilises Balizo sous ta propre responsabilité. Dans toute la mesure permise par la loi suisse, Novixia et les personnes qui font Balizo ne sont pas responsables des dommages, blessures, pertes ou frais qui viendraient de l'utilisation de l'appli ou du site, ou du fait de ne pas avoir pu les utiliser. Cela vaut en particulier pour : une alerte, un message ou une position qui n'arrive pas, arrive en retard ou est faux ; un pote qui ne répond pas ou ne vient pas ; une panne du téléphone, du réseau ou du serveur ; une perte de données ; ce que font ou écrivent les autres personnes qui utilisent Balizo.</p>
-    <p>Ce qui ne peut pas être exclu selon la loi suisse (par exemple une faute faite exprès ou une faute grave) reste réservé.</p>
-    <p>Tu es responsable de ce que tu envoies et de la façon dont tu utilises Balizo. Si quelqu'un réclame quelque chose à Novixia à cause d'un mauvais usage de ton compte, c'est à toi d'en répondre.</p>
-    <h3>La preuve de ton accord</h3>
-    <p>Quand tu acceptes ces conditions, le serveur garde une preuve écrite : ton compte, ton adresse e-mail à ce moment-là, la date et l'heure, la version des textes, une empreinte qui permet de retrouver le texte exact que tu as accepté, et chaque case que tu as cochée. Cette preuve peut être montrée en cas de désaccord ou de litige.</p>
-    <h3>Changements et loi</h3>
-    <p>Ces conditions peuvent changer. Si c'est le cas, l'appli te demandera de les relire et de les accepter à nouveau avant de continuer. Si tu ne les acceptes pas, tu ne peux plus utiliser ton compte, mais le menu d'aide reste ouvert.</p>
-    <p>Le droit suisse s'applique.</p>
-  </section>
+<main class="wrap">
+<h1>Informations légales</h1>
+<p class="sub">Dernière mise à jour : 15 décembre 2026</p>
+<div class="toc">
+ <a href="#mentions">Mentions légales</a><a href="#conditions-site">Conditions du site</a><a href="#conditions">Conditions de Balizo</a><a href="#confidentialite">Confidentialité</a>
+ <a href="#securite">Sécurité</a><a href="#cookies">Cookies</a><a href="sos-potes/legal.html#faq">Questions sur l'appli</a>
+</div>
 
-  <section id="confidentialite">
-    <h2>Politique de confidentialité</h2>
-    <p class="date">Mis à jour le 15 décembre 2026.</p>
-    <h3>En bref</h3>
-    <p>Balizo garde le moins possible sur toi. Ce qui est sur le serveur sert seulement à faire marcher l'appli entre toi et tes potes. Rien n'est vendu, et il n'y a pas de publicité. Le responsable est Novixia, joignable à <a href="mailto:contact@novixia.ch">contact@novixia.ch</a>. Cette page suit la loi suisse sur la protection des données (LPD).</p>
-    <h3>Ce qui est gardé sur le serveur</h3>
-    <p>Ton compte : ton adresse e-mail, ton mot de passe (gardé chiffré, personne ne peut le lire), ton pseudo, ton code ami, ta photo de profil si tu en mets une, et ton badge si tu en as un.</p>
-    <p>Ton accord aux conditions : la date, la version des textes, les cases cochées, la version de l'appli et ton adresse e-mail à ce moment-là. C'est la preuve que tu as accepté.</p>
-    <p>Ce que tu fais sur novixia.ch avec ton compte : les packs de pièces pris, les achats de la boutique en ligne, tes pièces et tes réglages Pro.</p>
-    <p>Tes potes : qui tu as demandé ou accepté, et tes groupes.</p>
-    <p>Ta position : seulement la dernière, avec sa précision, ta vitesse et le niveau de batterie du téléphone. Chaque nouvelle position remplace l'ancienne. Seuls tes potes acceptés la voient.</p>
-    <p>Tes alertes et tes trajets « Je rentre » : l'heure, ta position et le chemin pendant l'alerte, pour que tes potes puissent te trouver.</p>
-    <p>Tes messages : les textes, photos, vocaux et réactions envoyés à un pote ou à un groupe. Les messages qui s'effacent sont supprimés après lecture.</p>
-    <p>Pour les notifications : un numéro qui permet de réveiller ton téléphone. Pour la clé de sécurité, si tu en ajoutes une : sa partie publique, qui ne permet pas d'entrer dans ton compte.</p>
-    <h3>Ce qui reste dans ton téléphone</h3>
-    <p>Une copie de tes badges, de ton XP, de tes quêtes, de tes couleurs et de tes réglages (ils sont aussi gardés avec ton compte sur le serveur, pour les retrouver sur un autre téléphone). Ton mot de passe, chiffré, si tu veux pouvoir le revoir. Le verrou par empreinte ou visage passe par Android : Balizo ne voit jamais ton empreinte ni ton visage.</p>
-    <h3>Qui d'autre reçoit des données</h3>
-    <p>Supabase héberge le serveur, en Irlande (Union européenne).</p>
-    <p>Google (Firebase) transmet les réveils pour les notifications. Ces réveils ne contiennent ni texte, ni nom, ni position.</p>
-    <p>Les cartes viennent d'OpenStreetMap et, pour la vue satellite, d'Esri. Ils voient l'adresse internet de ton téléphone et la zone de la carte que tu regardes, comme pour n'importe quel site de carte.</p>
-    <p>Personne d'autre. Les données peuvent être données à la justice seulement si la loi l'oblige.</p>
-    <h3>Combien de temps</h3>
-    <p>Tant que ton compte existe. Si tu supprimes ton compte, ton profil, tes positions, tes alertes, tes potes et tes messages sont effacés du serveur.</p>
-    <p>Seule la preuve de ton accord aux conditions est gardée après, au plus 10 ans, pour pouvoir montrer ce que tu avais accepté en cas de litige.</p>
-    <h3>Tes droits</h3>
-    <p>Tu peux demander quelles données Balizo a sur toi, les faire corriger, ou faire supprimer ton compte. Écris à <a href="mailto:contact@novixia.ch">contact@novixia.ch</a> depuis l'adresse e-mail de ton compte. La réponse arrive dans les 30 jours.</p>
-    <p>Si tu penses que tes données sont mal utilisées, tu peux aussi t'adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT).</p>
-    <h3>Changements</h3>
-    <p>Si cette politique change, l'appli te demandera de l'accepter à nouveau.</p>
-  </section>
+<section id="mentions">
+ <h2>Mentions légales</h2>
+ <h3>Éditeur du site</h3>
+ <p>Novixia, entreprise de création informatique (applis, logiciels, sites)<br>Responsable : Maxance Agué<br>Adresse : 3979 Grône, Valais, Suisse<br>
+ E-mail : <a href="mailto:contact@novixia.ch">contact@novixia.ch</a></p>
+ <h3>Hébergement</h3>
+ <p>Site hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+ <h3>Propriété intellectuelle</h3>
+ <p>Les textes, images, logos et l'appli Balizo sont protégés par le droit d'auteur. Toute copie ou diffusion sans autorisation écrite est interdite.</p>
+ <h3>L'appli Balizo</h3>
+ <p>L'utilisation de l'appli suit les <a href="#conditions">conditions d'utilisation</a> plus bas et sa <a href="sos-potes/legal.html#confidentialite">politique de confidentialité</a>. Balizo n'est pas un service d'urgence.</p>
+</section>
 
-  <section id="faq">
-    <h2>Questions fréquentes</h2>
-    
-    <h3>Est-ce que Balizo appelle les secours ?</h3>
-    <p>Non. Il prévient seulement tes potes. En cas de danger, appelle toi-même le 117, le 118, le 144 ou le 112. Le menu d'aide te donne aussi ces numéros, avec un bouton pour appeler.</p>
-    <h3>Pourquoi je dois confirmer mon adresse e-mail ?</h3>
-    <p>Pour être sûr que l'adresse est bien la tienne. Après l'inscription ou un changement d'adresse, clique sur le lien reçu par e-mail. Pas reçu ? Regarde dans les spams, ou touche « Renvoyer le lien ».</p>
-    <h3>Pourquoi l'appli me redemande d'accepter les conditions ?</h3>
-    <p>Parce que les textes ont changé. Il faut les relire et cocher les cases une fois. Le serveur garde la preuve de ton accord.</p>
-    <h3>Qui voit ma position ?</h3>
-    <p>Seulement les potes que tu as acceptés. Une personne qui a juste ton code ami ne voit rien tant que tu n'as pas accepté sa demande.</p>
-    <h3>Comment cacher ma position ?</h3>
-    <p>Touche « Visible » en haut de la carte : il passe à « Caché » et l'appli arrête d'envoyer ta position. Pour un seul pote, touche « Cacher » sous son nom dans la page des potes : lui ne te voit plus, les autres si. Tu peux aussi enlever un pote.</p>
-    <h3>Pourquoi l'appli veut la position « toujours » ?</h3>
-    <p>Pour que tes potes te trouvent même quand l'appli est fermée, par exemple si tu lances une alerte depuis la touche du côté. Tu peux choisir « seulement pendant l'utilisation », mais l'aide marchera moins bien.</p>
-    <h3>Que se passe-t-il quand j'appuie sur le bouton d'aide ?</h3>
-    <p>Tes potes reçoivent une alerte qui sonne comme un réveil, avec ta position. Elle sonne même si leur téléphone est en silencieux. Tu peux l'arrêter quand tout va bien.</p>
-    <h3>Mon pote n'a pas reçu l'alerte. Pourquoi ?</h3>
-    <p>Souvent parce qu'Android endort l'appli pour la batterie, ou que les notifications sont coupées. Va dans Potes, puis Paramètres et Notifications : chaque ligne te dit si le réglage est bon.</p>
-    <h3>C'est vraiment gratuit ?</h3>
-    <p>Oui, l'appli et l'abonnement Pro. Il n'y a pas de publicité et tes données ne sont pas vendues.</p>
-    <h3>J'ai changé de téléphone. Je perds tout ?</h3>
-    <p>Ton compte, tes potes, tes messages, tes pièces, tes achats et tes réglages Pro sont sur le serveur : connecte-toi avec ton e-mail et ton mot de passe, et tout revient.</p>
-    <h3>Pourquoi je dois installer chaque mise à jour ?</h3>
-    <p>Pour que tout le monde ait les mêmes alertes et les mêmes réglages de sécurité. Le menu d'aide marche toujours, même avant la mise à jour.</p>
-    <h3>Comment supprimer mon compte ?</h3>
-    <p>Écris à <a href="mailto:contact@novixia.ch">contact@novixia.ch</a> depuis l'adresse e-mail de ton compte. Tout est effacé du serveur.</p>
-  </section>
+<section id="conditions-site">
+ <h2>Conditions d'utilisation du site Novixia</h2>
+ <p class="sub">Mises à jour le 15 décembre 2026.</p>
+ <h3>Qui est Novixia</h3>
+ <p>Novixia est une entreprise de création informatique à Grône, en Valais. Elle fait des applis, des logiciels et des sites. Balizo est une création de Novixia.</p>
+ <p>Ces conditions valent pour toute personne qui visite novixia.ch. En utilisant le site, tu les acceptes.</p>
+ <h3>À quoi sert le site</h3>
+ <p>Le site présente les créations de Novixia, en ce moment l'appli Balizo. Tu peux y prendre des packs de pièces gratuits, dépenser tes pièces dans la boutique de l'appli, gérer ton compte Balizo et nous écrire. Rien n'est payant sur le site.</p>
+ <h3>Ton compte Balizo sur le site</h3>
+ <p>Le site ne crée pas de compte. Tu t'y connectes avec ton compte Balizo, créé dans l'appli. Tout ce que tu fais avec ce compte sur le site suit aussi les <a href="#conditions">conditions d'utilisation de Balizo</a>.</p>
+ <h3>Ce qui est interdit</h3>
+ <p>Essayer d'entrer dans le compte de quelqu'un d'autre, d'attaquer ou de surcharger le site, de contourner ses protections, ou d'envoyer des messages en masse, faux ou menaçants avec le formulaire de contact.</p>
+ <p>Copier, revendre ou republier les textes, images, logos ou créations de Novixia sans son accord écrit.</p>
+ <p>Si ces règles ne sont pas respectées, Novixia peut bloquer l'accès au site ou au compte.</p>
+ <h3>Responsabilité</h3>
+ <p>Le site est gratuit et donné tel quel, sans garantie qu'il marche à chaque instant ou sans erreur. Dans toute la mesure permise par la loi suisse, Novixia n'est pas responsable des dommages qui viendraient de l'utilisation du site ou du fait de ne pas avoir pu l'utiliser. Une faute faite exprès ou une faute grave reste réservée.</p>
+ <p>Le site peut avoir des liens vers d'autres sites. Novixia ne répond pas de leur contenu.</p>
+ <h3>Changements et loi</h3>
+ <p>Ces conditions peuvent changer. La date en haut de cette partie montre la dernière version. Le droit suisse s'applique.</p>
+</section>
+
+<!-- conditions début -->
+<section id="conditions">
+ <h2>Conditions d'utilisation de Balizo</h2>
+ <p class="sub">Version 2 du 15 décembre 2026. C'est le même texte que celui que tu acceptes dans l'appli.</p>
+ <h3>Qui fait Balizo</h3>
+ <p>Balizo est une appli gratuite éditée par Novixia, en Suisse. Pour toute question, écris à <a href="mailto:contact@novixia.ch">contact@novixia.ch</a>.</p>
+ <p>Ces conditions s'appliquent à toute personne qui crée un compte ou utilise l'appli, et au site novixia.ch quand tu t'y connectes avec ton compte Balizo. En les acceptant dans l'appli, tu dis que tu les as lues en entier et que tu es d'accord.</p>
+ <h3>Balizo n'est pas un service d'urgence</h3>
+ <p>Balizo aide à prévenir tes potes. Il ne remplace jamais la police (117), les pompiers (118), l'ambulance (144), le numéro d'urgence européen (112) ni aucun autre service de secours. Balizo n'appelle pas les secours à ta place et ne leur envoie rien. En cas de danger, c'est à toi d'appeler d'abord ces numéros.</p>
+ <p>Une alerte peut arriver en retard ou ne pas arriver du tout : téléphone éteint, batterie vide, pas de réseau, position fausse, appli endormie par Android, notifications coupées, serveur en panne. Personne ne peut promettre qu'un pote verra ton alerte, qu'il répondra ou qu'il pourra venir. Tes potes ne sont pas des secouristes et n'ont aucune obligation de t'aider.</p>
+ <p>Ne compte jamais seulement sur Balizo pour ta sécurité ou celle de quelqu'un d'autre.</p>
+ <h3>Ton compte</h3>
+ <p>Il faut avoir au moins 13 ans. Entre 13 et 16 ans, demande l'accord d'un parent avant de créer un compte.</p>
+ <p>Tu choisis un pseudo et un mot de passe. Garde ton mot de passe pour toi : tout ce qui est fait avec ton compte est sous ta responsabilité. Un seul compte par personne, à ton vrai usage.</p>
+ <p>Ton adresse e-mail doit être la tienne. Elle se confirme avec un lien reçu par e-mail, à l'inscription et quand tu la changes. Une adresse ne peut servir qu'à un seul compte. Pour changer ton e-mail, ton mot de passe, ton pseudo ou ta photo, l'appli demande ta clé de sécurité si tu en as une, sinon ton mot de passe actuel.</p>
+ <h3>Ce qui est interdit</h3>
+ <p>Suivre quelqu'un sans son accord, harceler, menacer ou faire peur à quelqu'un.</p>
+ <p>Envoyer de fausses alertes exprès, ou des photos, vocaux et messages illégaux, violents ou qui ne t'appartiennent pas.</p>
+ <p>Essayer d'entrer dans le compte d'un autre, de casser l'appli ou le serveur, ou de lire ce qui ne t'est pas destiné.</p>
+ <p>Si ces règles ne sont pas respectées, Novixia peut bloquer ou supprimer le compte, sans prévenir si c'est grave.</p>
+ <h3>Le partage de position</h3>
+ <p>Ta position n'est montrée qu'aux potes que tu as acceptés. Tu peux passer en « Caché » en haut de la carte, cacher ta position à un seul pote dans la page des potes, enlever un pote ou couper la position de ton téléphone quand tu veux. Ne demande jamais à quelqu'un d'accepter Balizo sous la pression.</p>
+ <h3>L'abonnement Pro</h3>
+ <p>L'abonnement Pro est gratuit. Il ajoute des couleurs, des réglages de boutons, des badges, des quêtes et des niveaux. Quand les 4 quêtes du jour sont faites, un coffre donne des pièces. Tu peux aussi prendre des packs de pièces gratuits sur novixia.ch. Les pièces se dépensent dans la boutique en ligne, sur novixia.ch (couleurs, fonds, écritures, styles de perso), puis tu mets ce que tu as acheté dans l'appli. Les pièces ne s'achètent pas avec de l'argent et ne se revendent pas. Les badges, l'XP, les pièces et les achats faits avec les pièces n'ont aucune valeur en argent et peuvent être remis à zéro ou retirés.</p>
+ <p>Les badges « Fondateur » et « Co-fondateur » sont donnés seulement par Novixia. Ils ne donnent aucun droit en plus.</p>
+ <h3>Les mises à jour</h3>
+ <p>L'appli se met à jour sans le Play Store. Quand une nouvelle version sort, il faut l'installer pour continuer à utiliser l'appli. Le menu d'aide et les alertes de tes potes marchent toujours, même avant la mise à jour.</p>
+ <h3>Responsabilité</h3>
+ <p>L'appli et le site sont gratuits et donnés tels quels, sans aucune garantie qu'ils marchent à chaque instant, partout, ou sans erreur.</p>
+ <p>Tu utilises Balizo sous ta propre responsabilité. Dans toute la mesure permise par la loi suisse, Novixia et les personnes qui font Balizo ne sont pas responsables des dommages, blessures, pertes ou frais qui viendraient de l'utilisation de l'appli ou du site, ou du fait de ne pas avoir pu les utiliser. Cela vaut en particulier pour : une alerte, un message ou une position qui n'arrive pas, arrive en retard ou est faux ; un pote qui ne répond pas ou ne vient pas ; une panne du téléphone, du réseau ou du serveur ; une perte de données ; ce que font ou écrivent les autres personnes qui utilisent Balizo.</p>
+ <p>Ce qui ne peut pas être exclu selon la loi suisse (par exemple une faute faite exprès ou une faute grave) reste réservé.</p>
+ <p>Tu es responsable de ce que tu envoies et de la façon dont tu utilises Balizo. Si quelqu'un réclame quelque chose à Novixia à cause d'un mauvais usage de ton compte, c'est à toi d'en répondre.</p>
+ <h3>La preuve de ton accord</h3>
+ <p>Quand tu acceptes ces conditions, le serveur garde une preuve écrite : ton compte, ton adresse e-mail à ce moment-là, la date et l'heure, la version des textes, une empreinte qui permet de retrouver le texte exact que tu as accepté, et chaque case que tu as cochée. Cette preuve peut être montrée en cas de désaccord ou de litige.</p>
+ <h3>Changements et loi</h3>
+ <p>Ces conditions peuvent changer. Si c'est le cas, l'appli te demandera de les relire et de les accepter à nouveau avant de continuer. Si tu ne les acceptes pas, tu ne peux plus utiliser ton compte, mais le menu d'aide reste ouvert.</p>
+ <p>Le droit suisse s'applique.</p>
+</section>
+<!-- conditions fin -->
+
+<section id="confidentialite">
+ <h2>Politique de confidentialité</h2>
+ <p>Nous respectons la loi fédérale suisse sur la protection des données (nLPD) et, pour les personnes qui habitent dans l'Union européenne, le Règlement général sur la protection des données (RGPD).</p>
+ <h3>Quelles données nous collectons</h3>
+ <ul>
+  <li><b>Messages</b> : ce que tu nous écris par e-mail ou avec le formulaire de contact (ton nom, ton adresse e-mail et ton message).</li>
+  <li><b>Données techniques</b> : adresse IP et type de navigateur, enregistrés par nos prestataires pour la sécurité.</li>
+  <li><b>Compte Balizo</b>, seulement si tu t'y connectes : ton adresse e-mail, ton pseudo, tes pièces, les packs pris, les achats faits avec les pièces et tes réglages Pro. Si tu as une clé de sécurité, sa partie publique (elle ne permet pas d'entrer dans ton compte).</li>
+ </ul>
+ <p>Le compte Balizo se crée dans l'appli, pas sur ce site. Sur le site, tu t'en sers pour prendre des packs de pièces, dépenser tes pièces dans la boutique de l'appli et gérer ton compte (pseudo, e-mail, mot de passe, déconnexion partout).
+ Ce que l'appli garde sur toi (position, potes, messages, alertes) est expliqué dans la <a href="sos-potes/legal.html#confidentialite">politique de confidentialité de Balizo</a>. Le site n'y a pas accès.</p>
+ <h3>Pourquoi</h3>
+ <ul>
+  <li>Répondre à tes messages.</li>
+  <li>Te connecter à ton compte Balizo et envoyer à l'appli les pièces et les articles que tu prends sur le site.</li>
+  <li>Protéger le site contre les abus.</li>
+ </ul>
+ <p>Nous ne vendons jamais tes données et nous ne faisons pas de publicité ciblée.</p>
+ <h3>Avec qui nous les partageons</h3>
+ <ul>
+  <li><b>GitHub, l'hébergeur du site</b> : affichage des pages. Ses serveurs sont aux États-Unis et il enregistre ton adresse IP pour la sécurité.</li>
+  <li><b>Google Fonts</b> : affichage des polices (ton adresse IP est transmise à Google).</li>
+  <li><b>Supabase</b> : fait passer le message du formulaire de contact jusqu'à notre boîte e-mail. Le message n'y est pas enregistré. Supabase garde aussi les comptes Balizo, sur des serveurs en Irlande (Union européenne).</li>
+  <li><b>Infomaniak</b> (Suisse) : notre boîte e-mail, qui reçoit les messages du formulaire de contact.</li>
+ </ul>
+ <p>Certains prestataires peuvent traiter des données hors de Suisse, avec des garanties adaptées (clauses contractuelles types).</p>
+ <h3>Combien de temps</h3>
+ <ul>
+  <li>Messages : supprimés sur demande.</li>
+  <li>Compte Balizo : tant qu'il existe. Tu peux le faire supprimer en nous écrivant depuis l'adresse e-mail du compte.</li>
+ </ul>
+ <h3>Tes droits</h3>
+ <p>Tu peux à tout moment demander à <b>voir</b>, <b>corriger</b>, <b>supprimer</b> ou <b>recevoir une copie</b> de tes données, ou t'opposer à leur utilisation. Écris-nous à <a href="mailto:contact@novixia.ch">contact@novixia.ch</a>, nous répondons sous 30 jours.
+ Tu peux aussi contacter le Préposé fédéral à la protection des données (PFPDT), ou l'autorité de ton pays si tu habites dans l'UE.</p>
+</section>
+
+<section id="securite">
+ <h2>Sécurité</h2>
+ <ul>
+  <li>Toutes les connexions au site sont chiffrées (HTTPS).</li>
+  <li>Le site ne te demande jamais de numéro de carte ni de paiement : tout est gratuit. Il demande un mot de passe seulement si tu te connectes à ton compte Balizo. Ton mot de passe part chiffré vers Supabase et n'est jamais enregistré sur le site.</li>
+  <li>Si ton compte Balizo a une clé de sécurité, le site la demande aussi à la connexion. Chaque changement dans « Mon compte » se confirme avec ta clé, ou avec ton mot de passe actuel si tu n'as pas de clé.</li>
+  <li>Novixia ne te demandera <b>jamais</b> un mot de passe ou un code par e-mail ou par téléphone.</li>
+ </ul>
+ <h3>Signaler un problème</h3>
+ <p>Tu as remarqué une faille ou un comportement suspect ? Écris-nous à <a href="mailto:contact@novixia.ch">contact@novixia.ch</a>. Nous traitons chaque signalement rapidement et en toute discrétion.
+ En cas de fuite de données qui te concerne, nous te prévenons ainsi que les autorités, comme la loi le demande.</p>
+</section>
+
+
+
+<section id="cookies">
+ <h2>Cookies et stockage</h2>
+ <p>Novixia n'utilise <b>aucun cookie publicitaire ni outil de pistage</b>. Nous enregistrons seulement dans ton navigateur ta connexion au compte Balizo, si tu te connectes (pour ne pas devoir remettre ton mot de passe à chaque visite).</p>
+ <p>Tu peux l'effacer à tout moment : « Se déconnecter » enlève ta connexion Balizo, et les réglages de ton navigateur effacent tout.</p>
+</section>
+
+<div class="note">Ce document est un modèle. Pour une activité commerciale, fais-le relire par un juriste.</div>
 </main>
+<footer><div class="wrap">© 2026 Novixia. Tous droits réservés.</div></footer>
 </body>
 </html>
