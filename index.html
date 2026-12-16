@@ -624,6 +624,16 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
     <button class="btn" id="accGo">Se connecter</button>
     <p class="accnote">Le même e-mail et le même mot de passe que dans l'appli.</p>
    </form>
+   <!-- Si le compte a l'appli d'authentification : le code à 6 chiffres est demandé juste après le mot de passe -->
+   <form class="accm bz" id="accT" hidden novalidate>
+    <small>Compte Balizo</small><b>Code de l'appli</b>
+    <p class="accnote">Ton compte est protégé par une appli d'authentification. Ouvre-la et écris le code à 6 chiffres de Balizo.</p>
+    <label>Code à 6 chiffres<input id="accTCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false"></label>
+    <p class="accerr" id="accTErr" role="status" hidden></p>
+    <button class="btn" id="accTGo">Valider</button>
+    <button type="button" id="accTPerdu">J'ai perdu mon téléphone</button>
+    <button type="button" id="accTNon">Annuler</button>
+   </form>
    <!-- Si le compte a une clé de sécurité : elle est demandée juste après le mot de passe -->
    <div class="accm bz" id="accK" hidden>
     <small>Compte Balizo</small><b>Clé de sécurité</b>
@@ -890,25 +900,29 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   try{await appel("POST","/auth/v1/logout?scope="+(partout?"global":"local"),null,false,s.jeton)}catch(e){}}
 
  // ----- Haut de page : les petites fenêtres -----
- const FEN=["accF","accK","accM"];
+ const FEN=["accF","accT","accK","accM"];
  const fermer=()=>{FEN.forEach(f=>$(f).hidden=true);$("accIn").setAttribute("aria-expanded",false);$("accOn").setAttribute("aria-expanded",false)};
  const montrerFen=f=>{fermer();$(f).hidden=false;(f=="accM"?$("accOn"):$("accIn")).setAttribute("aria-expanded",true)};
  function haut(){const on=connecte();$("accIn").hidden=on;$("accOn").hidden=!on;if(!on)$("accM").hidden=true;
   const nom=on?ses.pseudo||"Mon compte":"";$("accPs").textContent=$("accNom").textContent=nom;$("accAv").textContent=nom.trim()[0]||"B";
   $("pkQui").innerHTML=on?"Connecté : <b>"+esc(nom)+"</b>":"";if(!on&&$("cpt").classList.contains("open"))closeAll()}
  const dire=(id,t)=>{$(id).textContent=t||"";$(id).hidden=!t};
- function ouvrirConnexion(msg){if(ses&&ses.cle=="attente")return ouvrirCle(msg);
+ function ouvrirConnexion(msg){if(ses&&ses.cle=="code")return ouvrirCode(msg);if(ses&&ses.cle=="attente")return ouvrirCle(msg);
   montrerFen("accF");dire("accErr",msg);setTimeout(()=>$("accE").focus({preventScroll:true}),30)}
  function ouvrirCle(msg){montrerFen("accK");$("accKSec").hidden=true;dire("accKErr",msg);$("accKGo").disabled=false;$("accKGo").textContent="Toucher ma clé"}
- $("accIn").addEventListener("click",e=>{e.stopPropagation();($("accF").hidden&&$("accK").hidden)?ouvrirConnexion():fermer()});
+ function ouvrirCode(msg){montrerFen("accT");dire("accTErr",msg);secoursT=false;$("accTCode").value="";$("accTCode").maxLength=6;$("accTCode").setAttribute("inputmode","numeric");
+  $("accTCode").previousSibling.textContent="Code à 6 chiffres";$("accTGo").disabled=false;$("accTGo").textContent="Valider";setTimeout(()=>$("accTCode").focus({preventScroll:true}),30)}
+ $("accIn").addEventListener("click",e=>{e.stopPropagation();($("accF").hidden&&$("accK").hidden&&$("accT").hidden)?ouvrirConnexion():fermer()});
  $("accOn").addEventListener("click",e=>{e.stopPropagation();$("accM").hidden?montrerFen("accM"):fermer()});
  $("accPk").addEventListener("click",fermer);
  document.addEventListener("click",e=>{if(!e.target.closest("#acc"))fermer()});
  addEventListener("keydown",e=>{if(e.key=="Escape")fermer()});
 
- // Après le mot de passe (ou en rouvrant la page) : la clé est-elle demandée ?
- async function suiteConnexion(){const et=await etatCle();
-  if(et.cle&&!et.ok){ses.cle="attente";garder(ses);haut();ouvrirCle();return false}
+ // Après le mot de passe (ou en rouvrant la page) : d'abord le code de l'appli d'authentification, puis la clé.
+ // « cle_ok » et « totp_ok » viennent du serveur depuis Balizo 6.6 ; un serveur d'avant n'a que « ok ».
+ const manque=et=>et.totp&&et.totp_ok===false?"code":et.cle&&!("cle_ok" in et?et.cle_ok:et.ok)?"attente":"";
+ async function suiteConnexion(){const et=await etatCle(),m=manque(et);
+  if(m){ses.cle=m;garder(ses);haut();m=="code"?ouvrirCode():ouvrirCle();return false}
   ses.cle="ok";garder(ses);haut();fermer();await charger();return true}
  $("accF").addEventListener("submit",async e=>{e.preventDefault();const email=$("accE").value.trim(),mdp=$("accP").value,b=$("accGo");
   if(!email||!mdp)return dire("accErr","Écris ton e-mail et ton mot de passe.");
@@ -959,6 +973,34 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   catch(x){dire("accKErr","Pas de réponse du serveur. Réessaie.")}});
  $("accKNon").addEventListener("click",()=>{fermer();sortir(false)});
 
+ // ----- Le code de l'appli d'authentification (Balizo 6.6) -----
+ // Le serveur rend une nouvelle session (même connexion, niveau aal2) : la clé déjà touchée reste valable.
+ let secoursT=false;
+ $("accTPerdu").addEventListener("click",()=>{secoursT=true;const c=$("accTCode");c.value="";c.maxLength=24;c.setAttribute("inputmode","text");
+  c.previousSibling.textContent="Un code de secours";dire("accTErr","Écris un des codes de secours notés quand tu as activé l'appli. Il enlève l'appli du compte.");c.focus()});
+ $("accTNon").addEventListener("click",()=>{fermer();sortir(false)});
+ $("accTCode").addEventListener("input",()=>{if(!secoursT){const c=$("accTCode");c.value=c.value.replace(/\D/g,"").slice(0,6);if(c.value.length==6)$("accT").requestSubmit()}});
+ $("accT").addEventListener("submit",async e=>{e.preventDefault();const b=$("accTGo"),code=$("accTCode").value.trim();
+  if(!secoursT&&!/^\d{6}$/.test(code))return dire("accTErr","Écris les 6 chiffres.");
+  if(secoursT&&!code)return dire("accTErr","Écris un de tes codes de secours.");
+  if(b.disabled)return;b.disabled=true;b.textContent="Un instant…";dire("accTErr","");
+  try{if(!await frais()){garder(null);haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
+   if(secoursT){const r=await appel("POST","/rest/v1/rpc/sos_totp_secours",{code_secours:code},true);
+    if(r.ok&&r.json=="ok"){await suiteConnexion();say("L'appli d'authentification est enlevée du compte. Tu peux la remettre dans l'appli Balizo.");return}
+    dire("accTErr",r.json=="attente"?"Trop d'erreurs. Attends une heure avant de réessayer.":"Ce code n'est pas bon. Vérifie-le, ou essaie un autre code.")}
+   else{const u=await appel("GET","/auth/v1/user",null,true);
+    const f=u.ok&&u.json&&(u.json.factors||[]).find(x=>x.factor_type=="totp"&&x.status=="verified");
+    if(!f){await suiteConnexion();return}
+    const ch=await appel("POST","/auth/v1/factors/"+f.id+"/challenge",{},true);
+    if(!ch.ok||!ch.json||!ch.json.id)throw 0;
+    const v=await appel("POST","/auth/v1/factors/"+f.id+"/verify",{challenge_id:ch.json.id,code},true);
+    const s=v.ok&&nouvelle(v.json,ses.email);
+    if(s){s.pseudo=ses.pseudo;garder(s);$("accTCode").value="";await suiteConnexion();return}
+    const m=v.json&&(v.json.error_code||"");
+    dire("accTErr",v.code==429||m=="over_request_rate_limit"?"Trop d'essais. Attends une minute.":"Ce code n'est pas bon. Regarde le code qui s'affiche maintenant dans ton appli.");$("accTCode").value=""}}
+  catch(x){dire("accTErr","Pas de réponse du serveur. Réessaie.")}
+  b.disabled=false;b.textContent="Valider"});
+
  // ----- Le menu du compte -----
  $("accOut").addEventListener("click",()=>{fermer();sortir(false)});
  $("accCpt").addEventListener("click",()=>{fermer();ouvrirCompte()});
@@ -975,7 +1017,8 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
    if(u.ok&&u.json&&u.json.email){ses.email=u.json.email;garder(ses);$("cpMail").textContent=u.json.email}
    attente(u.ok&&u.json&&u.json.new_email);
    aCle=!!et.cle;
-   if(et.cle&&!et.ok){ses.cle="attente";garder(ses);closeAll();haut();return ouvrirCle("Ton compte demande ta clé.")}
+   const mq=manque(et);
+   if(mq){ses.cle=mq;garder(ses);closeAll();haut();return mq=="code"?ouvrirCode("Ton compte demande le code de ton appli d'authentification."):ouvrirCle("Ton compte demande ta clé.")}
    const cl=et.cles||[];
    $("cpCle").textContent=!et.cle?"Pas de clé sur ce compte. Tu peux en ajouter une dans l'appli Balizo (Potes, Réglages, Mon compte).":
     (cl.length>1?cl.length+" clés : ":"Active : ")+cl.map(c=>c.nom).join(", ")+". Codes de secours qui restent : "+(et.secours||0)+". Pour ajouter ou enlever une clé, passe par l'appli."}
