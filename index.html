@@ -203,6 +203,15 @@ h2 span{display:block;transform:translateY(112%);transition:transform 1.1s var(-
 .split .head::after{position:static;display:block;margin-top:26px}
 .about p{font-family:var(--serif);font-size:clamp(21px,2.2vw,29px);line-height:1.45}
 .about p+p{margin-top:22px;color:var(--mut)}
+/* Télécharger : une ligne par appareil, le fichier vient du serveur (toujours la dernière version) */
+.dl{border-top:1px solid var(--line)}
+.dlx{display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.dlx h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2}
+.dlx .dlv{color:var(--mut);font-size:15px;margin-top:4px}
+.dlx .btn{white-space:nowrap}
+.dlx ol{grid-column:1/-1;margin:6px 0 0 20px;color:var(--mut);font-size:15px}
+.dlnon{padding-top:24px;color:var(--mut);font-size:15px}
+@media(max-width:620px){.dlx{grid-template-columns:1fr}.dlx .btn{justify-self:start}}
 .q{border-bottom:1px solid var(--line)}
 .q:first-child{border-top:1px solid var(--line)}
 .q button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;text-align:left;padding:24px 0;font-family:var(--serif);font-size:22px;transition:color .3s}
@@ -608,7 +617,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <header id="hd"><div class="wrap bar">
  <a class="logo" href="#top">Novixia</a>
  <nav class="nav" id="nav">
-  <a href="#service">Comment ça marche</a><a href="#balizo">Packs</a><a href="#bqBalizo">Boutique</a><a href="#secours">Secours</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+  <a href="#service">Comment ça marche</a><a href="#telecharger">Télécharger</a><a href="#balizo">Packs</a><a href="#bqBalizo">Boutique</a><a href="#secours">Secours</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
  </nav>
  <div class="acts">
   <button class="menub" id="menub" aria-controls="nav">Menu</button>
@@ -661,7 +670,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
     <span class="lab fade">Novixia présente Balizo · Grône, Valais</span>
     <h1><span class="ln"><span>Tes potes</span></span><span class="ln"><span>sur la carte.</span></span><span class="ln"><span>Un bouton <em>d'aide</em>.</span></span></h1>
     <p class="fade">Balizo te montre où sont tes potes, seulement ceux que tu as acceptés. Si ça ne va pas, un bouton les prévient tout de suite, avec ta position.</p>
-    <div class="cta fade"><a href="#service" class="btn">Comment ça marche</a><a href="#balizo" class="tlink">Packs de pièces</a></div>
+    <div class="cta fade"><a href="#telecharger" class="btn">Télécharger l'appli</a><a href="#service" class="tlink">Comment ça marche</a></div>
    </div>
    <div class="vit fade">
     <div class="case bzcase" aria-hidden="true"><svg class="bzgros" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="heroLF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="heroLC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="heroLM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#heroLF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#heroLC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#heroLM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg><span class="cap lab">Balizo · par Novixia</span></div>
@@ -683,6 +692,27 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
    </ol>
   </section>
 
+  <!-- Télécharger : lit version.json et version-pc.json du casier « appli » du serveur. Une nouvelle version
+       envoyée avec « Envoyer la mise a jour.bat » apparaît ici toute seule, rien à changer dans cette page. -->
+  <section id="telecharger" class="split">
+   <div class="head"><span class="num">02</span><h2><span>Télécharger Balizo</span></h2></div>
+   <div>
+    <div class="dl">
+     <div class="dlx">
+      <div><span class="lab">Android</span><h3>Balizo pour téléphone</h3><p class="dlv" id="dlAv">Je regarde la dernière version…</p></div>
+      <a class="btn" id="dlAb" href="#telecharger" hidden>Télécharger</a>
+      <ol><li>Ouvre le fichier téléchargé.</li><li>Si le téléphone demande, autorise ton navigateur à installer des applis.</li><li>Ensuite, Balizo se met à jour tout seul.</li></ol>
+     </div>
+     <div class="dlx" id="dlP" hidden>
+      <div><span class="lab">Windows</span><h3>Balizo pour PC</h3><p class="dlv" id="dlPv"></p></div>
+      <a class="btn" id="dlPb" href="#telecharger">Télécharger</a>
+      <ol><li>Décompresse le zip (clic droit, puis « Extraire tout »).</li><li>Ouvre « SOS Potes.exe » dans le dossier. Si Windows affiche un avertissement, clique sur « Informations complémentaires », puis « Exécuter quand même ».</li><li>Le PC voit tes potes et les alertes, il n'envoie jamais ta position.</li></ol>
+     </div>
+    </div>
+    <p class="dlnon">Pas encore sur iPhone.</p>
+   </div>
+  </section>
+
   <!-- Packs de pièces pour l'appli Balizo : on se connecte avec son compte de l'appli, on prend un pack, les pièces arrivent dans l'appli -->
   <section id="balizo" class="bz">
    <div class="head"><div class="bzt"><svg class="bzlogo" viewBox="0 0 512 512" role="img" aria-label="Logo Balizo"><defs><linearGradient id="bzF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="bzC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="bzM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#bzF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#bzC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#bzM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg><div><span class="num">Appli Balizo</span><h2><span>Packs et boutique</span></h2></div></div><p class="pkqui" id="pkQui"></p></div>
@@ -701,7 +731,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 
  <div class="wrap">
   <section id="secours" class="split">
-   <div class="head"><span class="num">02</span><h2><span>Pas un service d'urgence</span></h2></div>
+   <div class="head"><span class="num">03</span><h2><span>Pas un service d'urgence</span></h2></div>
    <div class="about">
     <p>Balizo prévient tes potes, pas la police ni l'ambulance. En cas de danger, appelle d'abord le 117 (police), le 144 (ambulance), le 118 (pompiers) ou le 112.</p>
     <p>Une alerte peut arriver en retard ou pas du tout : téléphone éteint, batterie vide, pas de réseau. Ne compte jamais seulement sur Balizo. Tout est expliqué dans les <a href="sos-potes/legal.html#conditions">conditions d'utilisation</a>.</p>
@@ -709,7 +739,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
   </section>
 
   <section id="faq" class="split">
-   <div class="head"><span class="num">03</span><h2><span>Questions fréquentes</span></h2></div>
+   <div class="head"><span class="num">04</span><h2><span>Questions fréquentes</span></h2></div>
    <div id="qs">
     <div class="q"><button aria-expanded="false">Est-ce que Balizo appelle les secours ?<i></i></button><div class="a"><div><p>Non. Il prévient seulement tes potes. En cas de danger, appelle toi-même le 117, le 118, le 144 ou le 112. Le menu d'aide de l'appli te donne aussi ces numéros, avec un bouton pour appeler.</p></div></div></div>
     <div class="q"><button aria-expanded="false">Qui voit ma position ?<i></i></button><div class="a"><div><p>Seulement les potes que tu as acceptés. Une personne qui a juste ton code ami ne voit rien tant que tu n'as pas accepté sa demande.</p></div></div></div>
@@ -748,7 +778,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 <footer><div class="wrap">
  <div class="fgrid">
   <div><a class="logo" href="#top">Novixia</a><p style="margin-top:12px">Studio de création informatique.<br>Créateur de l'appli Balizo.<br>Grône, Valais, Suisse.</p></div>
-  <div><h4>Balizo</h4><ul><li><a href="#service">Comment ça marche</a></li><li><a href="#balizo">Packs de pièces</a></li><li><a href="#bqBalizo">Boutique de l'appli</a></li><li><a href="#secours">Pas un service d'urgence</a></li></ul></div>
+  <div><h4>Balizo</h4><ul><li><a href="#service">Comment ça marche</a></li><li><a href="#telecharger">Télécharger</a></li><li><a href="#balizo">Packs de pièces</a></li><li><a href="#bqBalizo">Boutique de l'appli</a></li><li><a href="#secours">Pas un service d'urgence</a></li></ul></div>
   <div><h4>Aide</h4><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="#contact">Contact</a></li><li><a href="sos-potes/legal.html#faq">Toutes les questions</a></li></ul></div>
   <div><h4>Légal</h4><ul><li><a href="legal.html#conditions-site">Conditions du site</a></li><li><a href="legal.html#conditions">Conditions de Balizo</a></li><li><a href="sos-potes/legal.html#confidentialite">Confidentialité de l'appli</a></li><li><a href="legal.html#mentions">Mentions légales</a></li><li><a href="legal.html#cookies">Cookies</a></li></ul></div>
  </div>
@@ -1225,6 +1255,18 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   catch(x){info("Pas de réponse du serveur. Vérifie ta connexion internet.");b.disabled=false;b.textContent=b.dataset.t||a.prix+" pièces"}});
  // À l'ouverture : la connexion gardée est relue (jeton, clé), puis les packs.
  // Arrivée par le lien de l'appli (novixia.ch/#balizo) : on va droit aux packs une fois qu'ils sont là.
+ // Télécharger : toujours le fichier de la dernière version envoyée sur le serveur.
+ (async()=>{const casier=SERVEUR+"/storage/v1/object/public/appli/",t="?t="+Date.now();
+  const mo=n=>n?" · "+(n/1048576).toFixed(1).replace(".",",")+" Mo":"";
+  try{const r=await fetch(casier+"version.json"+t);if(!r.ok)throw 0;const v=await r.json();if(!v.fichier)throw 0;
+   $("dlAv").textContent="Version "+v.nom+mo(v.taille);const b=$("dlAb");
+   b.href=casier+encodeURIComponent(v.fichier)+"?download="+encodeURIComponent("Balizo-"+v.nom+".apk");b.hidden=false}
+  catch(e){$("dlAv").textContent="Le téléchargement ne marche pas pour l'instant. Réessaie plus tard."}
+  try{const[r,z]=await Promise.all([fetch(casier+"version-pc.json"+t),fetch(casier+"Balizo-PC.zip",{method:"HEAD"})]);
+   if(!r.ok||!z.ok)return;const v=await r.json();
+   $("dlPv").textContent="Version "+v.nom+mo(+z.headers.get("content-length"))+" · Windows 10 ou 11";
+   $("dlPb").href=casier+"Balizo-PC.zip?download="+encodeURIComponent("Balizo-PC-"+v.nom+".zip");$("dlP").hidden=false}catch(e){}})();
+
  (async()=>{haut();
   if(ses&&ses.uid){try{if(await frais()){const et=await etatCle();ses.cle=et.cle&&!et.ok?"attente":"ok";garder(ses);haut()}}catch(e){}}
   await charger();
