@@ -886,10 +886,18 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   return{jeton:j.access_token,relance:j.refresh_token,fin:Date.now()+(j.expires_in||3600)*1000,uid,email:email||(j.user.email||""),pseudo:ses&&ses.uid==uid?ses.pseudo:undefined,cle:"?"}};
  const connecte=()=>!!(ses&&ses.uid&&ses.cle=="ok");
  // Le jeton dure une heure : renouvelé un peu avant. Refusé = déconnecté.
- async function frais(){if(!ses)return false;if(Date.now()<ses.fin-60000)return true;
-  const r=await appel("POST","/auth/v1/token?grant_type=refresh_token",{refresh_token:ses.relance});
+ // Le jeton long ne sert qu'une fois. Si un autre onglet l'a déjà renouvelé, on prend le sien au lieu de
+ // se faire refuser (avant : refusé = déconnecté, par exemple après une mise à jour du site avec deux onglets ouverts).
+ const relu=()=>{try{const x=JSON.parse(localStorage.getItem(K)||"null");return x&&ses&&x.uid==ses.uid?x:null}catch(e){return null}};
+ const prendre=x=>{ses=Object.assign({},ses,{jeton:x.jeton,relance:x.relance,fin:x.fin,cle:x.cle||ses.cle})};
+ async function frais1(){if(!ses)return false;const x=relu();if(x&&x.fin>ses.fin)prendre(x);if(Date.now()<ses.fin-60000)return true;
+  const avant=ses.relance;
+  const r=await appel("POST","/auth/v1/token?grant_type=refresh_token",{refresh_token:avant});
   if(r.ok&&r.json&&r.json.access_token){garder(Object.assign({},ses,{jeton:r.json.access_token,relance:r.json.refresh_token,fin:Date.now()+(r.json.expires_in||3600)*1000}));return true}
-  if(r.code>=400&&r.code<500){garder(null);haut()}return false}
+  if(r.code>=400&&r.code<500){const y=relu();if(y&&y.relance!=avant&&Date.now()<y.fin-5000){prendre(y);return true}
+   garder(null);haut()}return false}
+ // Un seul onglet renouvelle à la fois (les autres attendent puis prennent le nouveau jeton).
+ function frais(){return navigator.locks&&navigator.locks.request?navigator.locks.request("balizo-jeton",frais1):frais1()}
  // La clé de sécurité : { cle: le compte en a une, ok: elle est passée pour cette connexion }.
  // Un serveur sans la clé (fonction absente) = compte normal : le site marche quand même.
  async function etatCle(){const r=await appel("POST","/rest/v1/rpc/sos_cle_etat",{},true);
@@ -966,7 +974,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  $("accKPerdu").addEventListener("click",()=>{$("accKSec").hidden=false;dire("accKErr","");$("accKCode").focus()});
  // Clé perdue : un des 8 codes de secours enlève les clés du compte (comme dans l'appli).
  $("accKSec").addEventListener("submit",async e=>{e.preventDefault();const c=$("accKCode").value.trim();if(!c)return dire("accKErr","Écris un de tes codes de secours.");
-  try{if(!await frais()){garder(null);haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
+  try{if(!await frais()){if(ses)throw 0;return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
    const r=await appel("POST","/rest/v1/rpc/sos_cle_secours",{code_secours:c},true);
    if(r.ok&&r.json=="ok"){$("accKCode").value="";await suiteConnexion();say("Ta clé est enlevée du compte. Tu peux en mettre une nouvelle dans l'appli Balizo.");return}
    dire("accKErr",r.json=="attente"?"Trop d'erreurs. Attends une heure avant de réessayer.":"Ce code n'est pas bon. Vérifie-le, ou essaie un autre code.")}
@@ -984,7 +992,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   if(!secoursT&&!/^\d{6}$/.test(code))return dire("accTErr","Écris les 6 chiffres.");
   if(secoursT&&!code)return dire("accTErr","Écris un de tes codes de secours.");
   if(b.disabled)return;b.disabled=true;b.textContent="Un instant…";dire("accTErr","");
-  try{if(!await frais()){garder(null);haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
+  try{if(!await frais()){if(ses)throw 0;return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
    if(secoursT){const r=await appel("POST","/rest/v1/rpc/sos_totp_secours",{code_secours:code},true);
     if(r.ok&&r.json=="ok"){await suiteConnexion();say("L'appli d'authentification est enlevée du compte. Tu peux la remettre dans l'appli Balizo.");return}
     dire("accTErr",r.json=="attente"?"Trop d'erreurs. Attends une heure avant de réessayer.":"Ce code n'est pas bon. Vérifie-le, ou essaie un autre code.")}
