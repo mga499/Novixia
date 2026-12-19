@@ -1246,22 +1246,28 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   if(a.groupe=="ecriture")return`<span class="aa" style="font-family:${POLICE[v.famille]||"inherit"}">Aa</span>`;
   return tete(v.teinte||"#888",v.chapeau)}
  let articles=[],bq=null,bqCharge=false,confirme=null;
+ // « Plus que 3 jours », « Dernier jour » : jusqu'à la date de fin de l'article de saison.
+ function reste(fin){const h=(Date.parse(fin)-Date.now())/36e5;if(!(h>0))return"Plus en vente";
+  return h<=24?"Dernier jour":"Plus que "+Math.ceil(h/24)+" jours"}
  const info=(t,ok)=>{$("bqInfo").textContent=t||"";$("bqInfo").className="bqinfo"+(ok?" ok":"")};
  function porte(n,anime){const e=$("bqN");$("bqPorte").hidden=n==null;if(n==null)return;
   const de=Number(e.textContent.replace(/\D/g,""))||0;if(!anime||RM||de==n){e.textContent=n.toLocaleString("fr-CH");return}
   const t0=performance.now();(function pas(t){const x=Math.min(1,(t-t0)/700);e.textContent=Math.round(de+(n-de)*(1-Math.pow(1-x,3))).toLocaleString("fr-CH");if(x<1)requestAnimationFrame(pas)})(t0)}
  function dessinerBoutique(){const on=connecte(),pret=on&&bq&&bq.compte&&bq.pro,mes=new Set(bq&&bq.achats||[]);
-  $("bqListe").innerHTML=GROUPES.map(([g,titre])=>{const l=articles.filter(a=>a.groupe==g);if(!l.length)return"";
+  // 7.4 : les articles de saison (avec une date de fin) passent en premier, dans leur propre groupe.
+  $("bqListe").innerHTML=[["saison","En vente quelques jours"],...GROUPES].map(([g,titre])=>{const l=articles.filter(a=>g=="saison"?!!a.fin:a.groupe==g&&!a.fin);if(!l.length)return"";
    const prix=[...new Set(l.map(a=>a.prix))],pp=prix.length==1?" · <span>"+prix[0]+" pièces</span>":"";
    return`<div class="bqg"><h4>${esc(titre)}${pp}</h4><div class="bql">`+l.map((a,i)=>{const moi=mes.has(a.id),manque=pret&&!moi?a.prix-bq.pieces:0;
-    let bt=a.prix+" pièces",dis=false,sous=a.apercu&&a.apercu.jeu?a.apercu.jeu:"";
+    let bt=a.prix+" pièces",dis=false,sous=a.fin?reste(a.fin):a.apercu&&a.apercu.jeu?a.apercu.jeu:"";
     if(moi){bt="À toi";dis=true;sous="Dans l'appli : Boutique, Mettre"}
     else if(on&&!pret)dis=true;
     else if(manque>0){dis=true;sous="Il t'en manque "+manque}
     return`<article class="bqa${moi?" moi":""}" style="--i:${i}" data-art="${esc(a.id)}"><div class="bqv">${apercu(a)}</div><div class="bqt"><b>${esc(a.nom)}</b><small>${esc(sous)}</small>
      <button type="button" class="add" data-achat="${esc(a.id)}"${dis?" disabled":""}>${esc(bt)}</button></div></article>`}).join("")+`</div></div>`}).join("")}
  async function boutique(){
-  try{if(!articles.length){const r=await appel("GET","/rest/v1/boutique_articles?select=id,groupe,nom,prix,apercu&order=ordre",null,false);
+  try{if(!articles.length){let r=await appel("GET","/rest/v1/boutique_articles?select=id,groupe,nom,prix,apercu,fin&order=ordre",null,false);
+    // Serveur d'avant la 7.4 (pas de colonne « fin ») : on lit comme avant.
+    if(!r.ok&&r.code==400)r=await appel("GET","/rest/v1/boutique_articles?select=id,groupe,nom,prix,apercu&order=ordre",null,false);
     if(!r.ok){$("bqListe").innerHTML="";porte(null);return info("La boutique n'est pas encore ouverte sur le site. Reviens un peu plus tard.")}
     articles=r.json||[]}
    bq=null;
