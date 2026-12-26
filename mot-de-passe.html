@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Mot de passe oublié · Balizo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0C10;--bg2:#16181F;--ink:#F4F5F8;--mut:#9DA3B2;--line:#2E3240;--bleu:#5566F7;--bleu2:#97A2FF;--vert:#2CCB8C;--rouge:#FF6B7A}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;min-height:100vh}
+a{color:var(--bleu2)}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:8px;display:block}
+.back{color:var(--mut);font-size:14px;text-decoration:none}
+.back:hover{color:var(--ink)}
+main{padding:56px 0 80px}
+.bloc{max-width:460px;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .45s ease,transform .45s ease}
+.pret .bloc{opacity:1;transform:none}
+.lab{display:block;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu2);margin-bottom:10px}
+h1{font-size:32px;line-height:1.2;margin:0 0 12px;font-weight:700}
+.intro{color:var(--mut);margin:0 0 26px}
+.intro b{color:var(--ink);font-weight:500}
+form{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--bleu);border-radius:8px;padding:24px 22px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:16px}
+input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:inherit;padding:12px 13px}
+input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bleu)}
+.btn{display:inline-block;background:var(--bleu);color:#fff;border:0;border-radius:6px;font:inherit;font-weight:700;padding:13px 24px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#4353E0}
+.btn:disabled{opacity:.6;cursor:default}
+.msg{margin:0 0 16px;font-size:14px;color:var(--rouge)}
+.note{font-size:13px;color:var(--mut);margin:16px 0 0}
+.fait{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--vert);border-radius:8px;padding:24px 22px}
+.fait h2{font-size:20px;margin:0 0 8px}
+.fait p{color:var(--mut);margin:0 0 18px}
+.voir{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:-4px 0 18px;cursor:pointer}
+.voir input{width:auto;margin:0;display:inline}
+[hidden]{display:none!important}
+@media (max-width:560px){main{padding:36px 0 60px}h1{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.bloc{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a class="logo" href="balizo.html"><img src="balizo-logo.png" alt="" width="34" height="34">Balizo</a>
+ <a class="back" href="balizo.html">Retour au site</a>
+</nav></div></header>
+
+<main><div class="wrap"><div class="bloc">
+
+ <!-- 1. Demander le lien -->
+ <section id="pDemande" hidden>
+  <span class="lab">Compte Balizo</span>
+  <h1>Mot de passe oublié</h1>
+  <p class="intro" id="dIntro">Écris l'adresse e-mail de ton compte. Tu reçois un lien pour choisir un nouveau mot de passe.</p>
+  <form id="dForm" novalidate>
+   <label>E-mail<input id="dEmail" type="email" autocomplete="username" maxlength="120"></label>
+   <p class="msg" id="dMsg" role="status" hidden></p>
+   <button class="btn" id="dOk">Envoyer le lien</button>
+   <p class="note">Le lien arrive par e-mail. Regarde aussi dans les spams.</p>
+  </form>
+ </section>
+
+ <!-- 2. Le lien est parti -->
+ <section id="pParti" hidden>
+  <span class="lab">Compte Balizo</span>
+  <h1>Regarde tes e-mails</h1>
+  <div class="fait">
+   <h2>Le lien est en route</h2>
+   <p>Si un compte Balizo existe avec <b id="pAdr" style="color:var(--ink)"></b>, un e-mail vient de partir. Ouvre-le et clique sur le bouton. Regarde aussi dans les spams.</p>
+   <button type="button" class="btn" id="pAutre">Essayer une autre adresse</button>
+  </div>
+ </section>
+
+ <!-- 3. Choisir le nouveau mot de passe (on arrive ici par le lien de l'e-mail) -->
+ <section id="pNouveau" hidden>
+  <span class="lab">Compte Balizo</span>
+  <h1>Nouveau mot de passe</h1>
+  <p class="intro">Pour le compte <b id="nAdr"></b>. Choisis un mot de passe de 6 caractères au moins.</p>
+  <form id="nForm" novalidate>
+   <label>Nouveau mot de passe<input id="nM1" type="password" autocomplete="new-password" maxlength="100"></label>
+   <label>Encore une fois<input id="nM2" type="password" autocomplete="new-password" maxlength="100"></label>
+   <label class="voir"><input type="checkbox" id="nVoir">Montrer le mot de passe</label>
+   <label id="nCodeL" hidden>Code de ton appli d'authentification (6 chiffres)<input id="nCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+   <p class="msg" id="nMsg" role="status" hidden></p>
+   <button class="btn" id="nOk">Changer le mot de passe</button>
+  </form>
+ </section>
+
+ <!-- 4. C'est fait -->
+ <section id="pFait" hidden>
+  <span class="lab">Compte Balizo</span>
+  <h1>C'est changé</h1>
+  <div class="fait">
+   <h2>Ton nouveau mot de passe est en place</h2>
+   <p>Par sécurité, ton compte est déconnecté partout. Ouvre Balizo et connecte-toi avec le nouveau mot de passe.</p>
+   <a class="btn" href="compte.html">Me connecter sur le site</a>
+  </div>
+ </section>
+
+</div></div></main>
+
+<script>
+(function(){
+ const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),
+  SERVEUR=LOCAL?location.origin:"https://hpebvqylxynjovzzaxke.supabase.co",
+  CLE="sb_publishable_Z9xyjcWjeKRhjAyJg6dGCA_4bT9hfhS",
+  RETOUR=(LOCAL?location.origin:"https://novixia.ch")+"/mot-de-passe.html";
+ const $=i=>document.getElementById(i);
+ const dire=(i,t)=>{const e=$(i);e.textContent=t||"";e.hidden=!t};
+ const voir=p=>{for(const s of ["pDemande","pParti","pNouveau","pFait"])$(s).hidden=s!=p};
+ const appel=async(m,c,corps,jeton)=>{const h={apikey:CLE,"Content-Type":"application/json"};if(jeton)h.Authorization="Bearer "+jeton;
+  const r=await fetch(SERVEUR+c,{method:m,headers:h,body:corps?JSON.stringify(corps):undefined});
+  const t=await r.text();let x=null;try{x=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,code:r.status,json:x}};
+ const code=r=>(r.json&&(r.json.error_code||r.json.error||""))||"";
+
+ // Ce que le lien de l'e-mail a mis dans l'adresse. On l'enlève tout de suite de la barre d'adresse.
+ const h=new URLSearchParams(location.hash.replace(/^#/,""));
+ let jeton=h.get("type")=="recovery"?h.get("access_token"):null,facteur=null;
+ const erreurLien=h.get("error")||h.get("error_code");
+ if(location.hash)try{history.replaceState(null,"",location.pathname)}catch(e){}
+
+ function demander(texte){voir("pDemande");if(texte)$("dIntro").textContent=texte;
+  try{const s=JSON.parse(localStorage.getItem("balizo-session")||"null");if(s&&s.email&&!$("dEmail").value)$("dEmail").value=s.email}catch(e){}}
+ const PERIME="Ce lien ne marche plus : il a déjà servi ou il est trop vieux. Écris ton adresse pour en recevoir un nouveau.";
+
+ $("dForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("dEmail").value.trim(),b=$("dOk");
+  if(!/^\S+@\S+\.\S+$/.test(email))return dire("dMsg","Écris ton adresse e-mail.");
+  dire("dMsg","");b.disabled=true;b.textContent="Un instant…";
+  try{const r=await appel("POST","/auth/v1/recover?redirect_to="+encodeURIComponent(RETOUR),{email});
+   if(r.ok){$("pAdr").textContent=email;voir("pParti")}
+   else dire("dMsg",r.code==429||/rate_limit/.test(code(r))?"Trop d'e-mails envoyés. Attends quelques minutes avant de réessayer.":code(r)=="email_address_invalid"||code(r)=="validation_failed"?"Cette adresse e-mail n'est pas acceptée.":"Envoi impossible pour l'instant. Réessaie plus tard.")}
+  catch(x){dire("dMsg","Pas de réponse du serveur. Vérifie ta connexion internet.")}
+  b.disabled=false;b.textContent="Envoyer le lien"});
+ $("pAutre").addEventListener("click",()=>{$("dEmail").value="";demander();$("dEmail").focus()});
+
+ $("nVoir").addEventListener("change",e=>{$("nM1").type=$("nM2").type=e.target.checked?"text":"password"});
+ $("nForm").addEventListener("submit",async e=>{e.preventDefault();const n1=$("nM1").value,n2=$("nM2").value,c=$("nCode").value.replace(/\D/g,""),b=$("nOk");
+  if(!n1)return dire("nMsg","Écris ton nouveau mot de passe deux fois.");
+  if(n1.length<6)return dire("nMsg","Le mot de passe doit faire 6 caractères au moins.");
+  if(n1!=n2)return dire("nMsg","Les deux mots de passe ne sont pas pareils.");
+  if(facteur&&c.length!=6)return dire("nMsg","Écris le code à 6 chiffres de ton appli d'authentification.");
+  dire("nMsg","");b.disabled=true;b.textContent="Un instant…";
+  const fin=()=>{b.disabled=false;b.textContent="Changer le mot de passe"};
+  try{
+   // Compte protégé par une appli d'authentification : le serveur veut le code avant de changer le mot de passe.
+   if(facteur){const ch=await appel("POST","/auth/v1/factors/"+facteur+"/challenge",{},jeton);
+    if(ch.code==401||ch.code==403){jeton=null;demander(PERIME);return fin()}
+    if(!ch.ok||!ch.json||!ch.json.id)throw 0;
+    const v=await appel("POST","/auth/v1/factors/"+facteur+"/verify",{challenge_id:ch.json.id,code:c},jeton);
+    if(!v.ok||!v.json||!v.json.access_token){$("nCode").value="";
+     dire("nMsg",v.code==429||/rate_limit/.test(code(v))?"Trop d'essais. Attends une minute.":"Ce code n'est pas bon. Regarde le code qui s'affiche maintenant dans ton appli.");return fin()}
+    jeton=v.json.access_token;facteur=null;$("nCodeL").hidden=true}
+   const r=await appel("PUT","/auth/v1/user",{password:n1},jeton);
+   if(r.ok){$("nM1").value=$("nM2").value="";
+    try{await appel("POST","/auth/v1/logout?scope=global",null,jeton)}catch(x){}
+    try{localStorage.removeItem("balizo-session")}catch(x){}
+    jeton=null;voir("pFait");return}
+   const m=code(r);
+   if(m=="insufficient_aal"){dire("nMsg","Ce compte est protégé par une appli d'authentification. Recharge la page depuis le lien de l'e-mail et écris le code.")}
+   else if(m=="same_password")dire("nMsg","C'est déjà ton mot de passe actuel. Tu peux te connecter avec, ou en choisir un autre.");
+   else if(m=="weak_password")dire("nMsg","Ce mot de passe est trop simple. Choisis-en un plus long.");
+   else if(r.code==401||r.code==403){jeton=null;demander(PERIME)}
+   else if(r.code==429)dire("nMsg","Trop d'essais. Attends quelques minutes.");
+   else dire("nMsg","Changement impossible pour l'instant. Réessaie plus tard.")}
+  catch(x){dire("nMsg","Pas de réponse du serveur. Vérifie ta connexion internet.")}
+  fin()});
+
+ (async()=>{
+  if(jeton){try{const u=await appel("GET","/auth/v1/user",null,jeton);
+    if(u.ok&&u.json){$("nAdr").textContent=u.json.email||"";
+     const f=(u.json.factors||[]).find(x=>x.factor_type=="totp"&&x.status=="verified");
+     if(f){facteur=f.id;$("nCodeL").hidden=false}
+     voir("pNouveau");$("nM1").focus()}
+    else{jeton=null;demander(PERIME)}}
+   catch(x){jeton=null;demander("Pas de réponse du serveur. Vérifie ta connexion internet, puis clique encore sur le lien de l'e-mail.")}}
+  else demander(erreurLien?PERIME:"");
+  document.body.classList.add("pret")})();
+})();
+</script>
+</body>
+</html>
