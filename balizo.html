@@ -609,6 +609,27 @@ section#balizo.bz{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-p
 .bz .bzcase{display:grid;place-items:center}
 .bz .bzgros{width:52%;height:auto}
 .bz .about a{color:var(--gold2)}
+
+/* ===== Page « Mon compte » (compte.html, fabriquée à partir de cette page par faire-compte.py) ===== */
+#cptHors{display:none}
+.pagecompte main,.pagecompte .shade{display:none}
+.pagecompte.lock{overflow:auto}
+.pagecompte #cpt{position:static;display:block;transform:none;clip-path:none;visibility:visible;transition:none;width:auto;height:auto;max-width:720px;margin:48px max(20px,calc(50% - 360px)) 90px}
+.pagecompte #cpt .sbody{overflow:visible;padding-bottom:40px}
+.pagecompte #cpt .stop h3{font-size:clamp(30px,5vw,40px)}
+.pagecompte #cpt [data-close]{display:none}
+.pagecompte #cpt .retour{display:inline-block;margin-top:34px;color:var(--gold2);font-weight:500}
+#cpt .retour{display:none}
+.pagecompte.hors #cpt{display:none}
+.pagecompte.hors #cptHors{display:block;max-width:720px;margin:70px max(20px,calc(50% - 360px)) 120px;border:1px solid var(--line);border-radius:22px;padding:38px 34px 40px}
+/* Petit passage en profondeur entre la page Balizo et la page du compte : on avance dans la page, la suivante arrive du fond */
+@keyframes arrive{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+.pagecompte #cpt,.pagecompte #cptHors,.vient main{animation:arrive .5s var(--ease) both}
+.vient main{transform-origin:50% 40vh}
+.part main,.part #cpt,.part #cptHors{transform:scale(1.09);opacity:0;transition:transform .32s cubic-bezier(.6,0,.9,.5),opacity .3s ease-in}
+@media(prefers-reduced-motion:reduce){.pagecompte #cpt,.pagecompte #cptHors,.vient main{animation:none}}
+#cptHors h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:8px 0 12px}
+#cptHors p{color:var(--mut);margin-bottom:24px}
 </style>
 <noscript><style>#intro,#cur,#monde{display:none}.ln>span,h2 span{transform:none}.fade{opacity:1;transform:none}</style></noscript>
 </head>
@@ -631,7 +652,7 @@ function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Even
 var nvxOuvrir=function(){};
 (function(){
  var B=document.body,$=function(id){return document.getElementById(id)},monde=null;
- try{monde=decor()}catch(e){console.error(e)}
+ try{if(!B.classList.contains("pagecompte"))monde=decor()}catch(e){console.error(e)}
  if(!monde){$("monde").remove();$("intro").remove();$("passage").remove();nvxGo();return}
  B.classList.add("d3");
  var minuteur;
@@ -642,7 +663,7 @@ var nvxOuvrir=function(){};
  $("intro").onclick=entrer;nvxOuvrir=ouvrir;
  addEventListener("DOMContentLoaded",function(){var r=$("revoir");if(!r||RM)return;r.hidden=false;r.onclick=function(e){e.preventDefault();ouvrir()}});
  addEventListener("keydown",function(e){if(e.key=="Escape"||e.key=="Enter")entrer()});
- var vu=false;try{vu=sessionStorage.getItem("nvx-intro")}catch(e){}
+ var vu=false;try{vu=sessionStorage.getItem("nvx-intro")||sessionStorage.getItem("nvx-passage")}catch(e){} // pas de grande ouverture quand on revient de la page du compte
  // Pas d'ouverture : mode calme, déjà vue pendant cette visite, ou lien direct vers une partie de la page (#balizo...)
  if(RM||vu||location.hash.length>1){nvxGo();return}
  try{sessionStorage.setItem("nvx-intro","1")}catch(e){}
@@ -949,6 +970,9 @@ o=vec4(c,1.);}`);
 
 <div id="toast" role="status"><span id="toastT"></span></div>
 
+<!-- Page du compte, quand personne n'est connecté -->
+<div id="cptHors" class="bz"><span class="lab">Compte Balizo</span><h1>Mon compte</h1><p>Connecte-toi avec le même e-mail et le même mot de passe que dans l'appli pour changer ton pseudo, ton e-mail ou ton mot de passe.</p><button type="button" class="btn" id="cptHorsGo">Se connecter</button></div>
+
 <!-- Mon compte (compte de l'appli Balizo) : pseudo, e-mail, mot de passe, clé, déconnexion partout. Version 6.1 : chaque changement se confirme (clé ou mot de passe) -->
 <div class="win panel bz" id="cpt" role="dialog" aria-modal="true" aria-label="Mon compte">
  <div class="stop"><div><span class="lab">Compte Balizo</span><h3>Mon compte</h3></div><button class="x" data-close>Fermer</button></div>
@@ -992,6 +1016,7 @@ o=vec4(c,1.);}`);
   <p class="cpnote">Si tu as perdu un téléphone ou oublié de te déconnecter quelque part.</p>
   <div class="inl"><button type="button" class="lk" id="cpTout">Se déconnecter partout</button></div>
   <p class="cpmsg" id="cpToutMsg" role="status"></p>
+  <a class="retour" href="#top">Retour à la page Balizo</a>
  </div>
 </div>
 
@@ -1023,6 +1048,18 @@ $("cfNew").addEventListener("click",()=>{$("cfOk").hidden=true;$("cf").hidden=fa
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // ===== Panneaux (un seul ouvert à la fois) =====
+// compte.html : la même page, où « Mon compte » est posé dans la page au lieu d'être une fenêtre
+const PC=document.body.classList.contains("pagecompte");
+if(PC){document.querySelector("footer").before($("cptHors"),$("cpt"));$("cpt").removeAttribute("aria-modal");$("cpt").setAttribute("role","region")}
+// Changer de page en douceur : la page avance vers nous et s'efface, puis l'autre s'ouvre
+function passer(url){if(RM){location.href=url;return}
+ const m=document.querySelector("main");m.style.transformOrigin="50% "+(scrollY+innerHeight/2-m.offsetTop)+"px";
+ try{sessionStorage.setItem("nvx-passage","1")}catch(e){}
+ document.body.classList.add("part");setTimeout(()=>{location.href=url},300)}
+addEventListener("pageshow",()=>document.body.classList.remove("part"));
+try{if(sessionStorage.getItem("nvx-passage")){sessionStorage.removeItem("nvx-passage");if(!PC&&!RM)document.body.classList.add("vient")}}catch(e){}
+if(PC)document.querySelectorAll('a[href^="balizo.html"],a[href="index.html"]').forEach(a=>a.addEventListener("click",e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();passer(a.getAttribute("href"))}));
 function openL(id){closeAll();$(id).classList.add("open");$("shade").classList.add("open");document.body.classList.add("lock")}
 function closeAll(){["cpt"].forEach(l=>$(l).classList.remove("open"));$("shade").classList.remove("open");document.body.classList.remove("lock","menu")}
 $("shade").addEventListener("click",closeAll);
@@ -1105,7 +1142,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  const montrerFen=f=>{fermer();$(f).hidden=false;(f=="accM"?$("accOn"):$("accIn")).setAttribute("aria-expanded",true)};
  function haut(){const on=connecte();$("accIn").hidden=on;$("accOn").hidden=!on;if(!on)$("accM").hidden=true;
   const nom=on?ses.pseudo||"Mon compte":"";$("accPs").textContent=$("accNom").textContent=nom;$("accAv").textContent=nom.trim()[0]||"B";
-  $("pkQui").innerHTML=on?"Connecté : <b>"+esc(nom)+"</b>":"";if(!on&&$("cpt").classList.contains("open"))closeAll()}
+  $("pkQui").innerHTML=on?"Connecté : <b>"+esc(nom)+"</b>":"";if(!on&&$("cpt").classList.contains("open"))closeAll();pageCompte(on)}
  const dire=(id,t)=>{$(id).textContent=t||"";$(id).hidden=!t};
  function ouvrirConnexion(msg){if(ses&&ses.cle=="code")return ouvrirCode(msg);if(ses&&ses.cle=="attente")return ouvrirCle(msg);
   montrerFen("accF");dire("accErr",msg);setTimeout(()=>$("accE").focus({preventScroll:true}),30)}
@@ -1208,7 +1245,15 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
 
  // ----- Le menu du compte -----
  $("accOut").addEventListener("click",()=>{fermer();sortir(false)});
- $("accCpt").addEventListener("click",()=>{fermer();ouvrirCompte()});
+ $("accCpt").addEventListener("click",()=>{fermer();if(PC){ouvrirCompte();scrollTo({top:0})}else passer("compte.html")});
+ $("cptHorsGo").addEventListener("click",e=>{e.stopPropagation();scrollTo({top:0});ouvrirConnexion()});
+ // Sur compte.html : le compte s'affiche dès qu'on est connecté, et le bloc « Se connecter » sinon
+ let pagePour=null;
+ function pageCompte(on){if(!PC)return;document.body.classList.toggle("hors",!on);
+  if(!on){pagePour=null;return}
+  if(pagePour!==ses.uid){pagePour=ses.uid;ouvrirCompte()}
+  // Le pseudo arrive parfois juste après la connexion : on le met dans la case si elle est encore vide
+  else if(!$("cpPs").value&&ses.pseudo&&document.activeElement!=$("cpPs"))$("cpPs").value=ses.pseudo}
 
  // ----- La fenêtre « Mon compte » -----
  const msg=(id,t,bon)=>{$(id).textContent=t||"";$(id).className="cpmsg"+(bon?" bon":"")};
