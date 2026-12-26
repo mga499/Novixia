@@ -3,1470 +3,351 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Novixia · Balizo, tes potes sur la carte</title>
-<meta name="description" content="Novixia, studio de création informatique à Grône, fait Balizo, une appli gratuite : tes potes sur la carte et un bouton pour leur demander de l'aide. Packs de pièces et boutique de l'appli.">
+<title>Novixia · Applis, logiciels et sites, faits à Grône en Valais</title>
+<meta name="description" content="Novixia est une entreprise de création informatique à Grône, en Valais. Elle fait des applis, des logiciels et des sites. Son premier projet : Balizo, une appli gratuite pour voir ses potes sur la carte.">
+<!-- Les anciens liens (novixia.ch/#balizo, #telecharger, #contact...) vont maintenant sur la page Balizo -->
+<script>if(location.hash.length>1)location.replace("balizo.html"+location.hash)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ===== Couleurs : noir chaud, ivoire, or plein ===== */
-:root{--bg:#0B0C10;--bg2:#16181F;--ink:#F4F5F8;--mut:#9DA3B2;--line:#2E3240;--gold:#5566F7;--gold2:#97A2FF;
- --serif:"Bodoni Moda",Didot,"Bodoni MT","Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--bg:#0B0C10;--bg2:#16181F;--ink:#F4F5F8;--mut:#9DA3B2;--line:#2E3240;--bleu:#5566F7;--bleu2:#97A2FF}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scrollbar-gutter:stable;scrollbar-color:var(--line) var(--bg)}
-body{font-family:Jost,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.lock{overflow:hidden}
+body{font-family:Roboto,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img{display:block;max-width:100%}
 [hidden]{display:none!important}
-::selection{background:var(--gold);color:var(--bg)}
-:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1240px;margin:auto;padding:0 32px}
-.lab{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+::selection{background:var(--bleu);color:var(--ink)}
+:focus-visible{outline:2px solid var(--bleu2);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding:0 32px}
+.lab{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--bleu2);font-weight:500}
 
-/* ===== Ouverture et décor 3D : une vallée du Valais, les potes en balises de couleur ===== */
-#monde{position:absolute;top:0;left:0;width:100%;height:100vh;z-index:-1;display:block}
-#intro{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;padding-top:13vh;cursor:pointer;color:#0B0C10;text-align:center}
-body.intro #intro{display:flex;padding-top:9vh}
+/* ===== Le couloir : un décor en profondeur, dessiné dans un canvas ===== */
+#couloir{position:absolute;top:0;left:0;width:100%;height:100vh;z-index:-1;display:block}
+body.intro #couloir{position:fixed}
+#intro{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:0 20px}
+body.intro #intro{display:flex}
 body.intro{overflow:hidden}
-body.intro header,body.intro main,body.intro footer,body.intro #prog,body.intro #cur{visibility:hidden}
-#intro .nomjeu{display:flex}
-#intro .logo3d{width:clamp(150px,28vh,270px);height:auto;display:block;opacity:0;transform:translateY(40px) scale(.8);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
-#intro .nom{font-family:Roboto,"Segoe UI",Arial,sans-serif;font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1;margin-top:20px;opacity:0;transition:opacity .9s .4s}
-#intro .sous{font-size:clamp(16px,2vw,21px);font-weight:500;margin-top:10px;opacity:0;transition:opacity .9s .7s}
-#entrer{margin-top:auto;margin-bottom:9vh;background:#5566F7;color:#F4F5F8;border:0;border-radius:200px;padding:16px 52px;min-height:54px;font-family:Roboto,"Segoe UI",Arial,sans-serif;font-weight:500;font-size:18px;cursor:pointer;opacity:0;transition:opacity .8s .9s,background-color .2s}
+body.intro header,body.intro main,body.intro footer{visibility:hidden}
+#intro .nom{display:flex;font-weight:700;font-size:clamp(44px,11vw,150px);letter-spacing:.12em;line-height:1;margin-right:-.12em;text-transform:uppercase}
+#intro .nom span{opacity:0;transform:translateY(.35em) scale(.6);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+#intro .sous{margin-top:22px;background:var(--bg);padding:6px 16px;border-radius:8px;font-size:clamp(15px,2vw,20px);color:var(--mut);opacity:0;transition:opacity .8s 1s}
+#entrer{margin-top:46px;background:var(--bleu);color:var(--ink);border-radius:200px;padding:16px 54px;min-height:54px;font-weight:500;font-size:18px;opacity:0;transition:opacity .8s 1.3s,background-color .2s}
 #entrer:hover{background:#4757E8}
-#intro small{position:absolute;right:20px;bottom:18px;font-size:14px;background:#0B0C10;color:#F4F5F8;padding:6px 14px;border-radius:200px;transition:opacity .4s}
-.pret #intro .logo3d{opacity:1;transform:none}.pret #intro .nom,.pret #intro .sous,.pret #entrer{opacity:1}.pret #intro small{opacity:0}
-.sort #intro .nomjeu{transform:scale(5);opacity:0;transition:transform 1.5s cubic-bezier(.6,0,.9,.5),opacity .5s .85s}
-.sort #intro .nom,.sort #intro .sous,.sort #entrer,.sort #intro small{opacity:0!important;transition:opacity .3s}
-#passage{position:fixed;inset:0;z-index:110;background:#0B0C10;opacity:0;pointer-events:none;transition:opacity .7s}
-.sort #passage{opacity:1;transition:opacity .3s 2s ease-in}
-/* Avec le décor : le texte du haut sur un panneau uni, le village reste visible à côté */
-.d3 .hero{grid-template-columns:minmax(0,560px) 1fr;align-items:end;padding:40px 0 56px}
-.d3 .hero>div:first-child{background:var(--bg);border-radius:22px;padding:34px 36px 36px}
-.d3 .hero h1{font-size:clamp(38px,4.3vw,58px);margin:16px 0 20px}
-.d3 .hero p{font-size:17.5px}
-.d3 .hero .vit{display:none}
-.revoir{color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:14px}
-.revoir:hover{color:var(--ink)}
-@media (max-width:980px){.d3 .hero{grid-template-columns:1fr;min-height:calc(100vh - 78px);min-height:calc(100svh - 78px);padding:30px 0 36px}.d3 .hero>div:first-child{padding:24px 22px 26px}}
-
-/* ===== Petits détails qui bougent ===== */
-#prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:30}
-#cur{position:fixed;left:-19px;top:-19px;width:38px;height:38px;pointer-events:none;z-index:90;opacity:0;transition:opacity .3s}
-#cur.v{opacity:1}
-#cur i{position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;transition:transform .35s var(--ease),background-color .35s}
-#cur.h i{transform:scale(1.7);background-color:rgba(85,102,247,.14)}
+#intro small{position:absolute;right:20px;bottom:18px;font-size:14px;color:var(--mut)}
+.pret #intro .nom span{opacity:1;transform:none}
+.pret #intro .sous,.pret #entrer{opacity:1}
+/* On entre : le nom grossit et passe à côté de nous */
+.sort #intro .nom{transform:scale(7);opacity:0;transition:transform 1.5s cubic-bezier(.6,0,.9,.5),opacity .5s .9s}
+.sort #intro .sous,.sort #entrer,.sort #intro small{opacity:0!important;transition:opacity .3s}
+#passage{position:fixed;inset:0;z-index:110;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .7s}
+.sort #passage{opacity:1;transition:opacity .3s 1.5s ease-in}
+/* On part vers un projet : sa carte grandit jusqu'à remplir l'écran */
+#plonge{position:fixed;z-index:120;background:var(--bg2);display:flex;align-items:center;justify-content:center;transition:left .6s cubic-bezier(.6,0,.3,1),top .6s cubic-bezier(.6,0,.3,1),width .6s cubic-bezier(.6,0,.3,1),height .6s cubic-bezier(.6,0,.3,1),background-color .6s}
+#plonge svg{width:110px;height:110px;transition:transform .7s cubic-bezier(.6,0,.9,.5)}
+#plonge.va{background:var(--bg)}
+#plonge.va svg{transform:scale(3.2)}
 
 /* ===== Haut de page ===== */
-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .4s}
-header.sc{border-color:var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:78px}
-.logo{font-family:var(--serif);font-size:21px;letter-spacing:.36em;text-transform:uppercase;color:var(--ink)}
-.nav{display:flex;gap:36px}
-.nav a,.tlink{position:relative;padding:6px 0}
-.nav a{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transition:color .3s;white-space:nowrap}
-@media (min-width:981px) and (max-width:1180px){.nav{gap:22px}.nav a{letter-spacing:.14em}}
-.nav a::after,.tlink::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s}
+header.bas{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{font-weight:700;font-size:21px;letter-spacing:.3em;text-transform:uppercase}
+.nav{display:flex;gap:34px}
+.nav a{font-size:15px;color:var(--mut);transition:color .2s;padding:6px 0}
 .nav a:hover{color:var(--ink)}
-.nav a:hover::after,.tlink:hover::after{transform:scaleX(1);transform-origin:left}
-.acts{display:flex;align-items:center;gap:26px}
-.cartb,.menub{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
-.menub{display:none}
-.cartb .n{display:inline-grid;place-items:center;min-width:28px;height:28px;border:1px solid var(--gold);color:var(--gold);border-radius:50%;font-size:12.5px;letter-spacing:0}
-.cartb .n.bump{animation:bump .5s var(--ease)}
-@keyframes bump{40%{transform:scale(1.35);background:var(--gold);color:var(--bg)}}
+.btn{display:inline-block;background:var(--bleu);color:var(--ink);font-weight:500;font-size:16px;padding:15px 28px;border-radius:8px;transition:background-color .2s}
+.btn:hover{background:#4757E8}
+.lien{font-weight:500;border-bottom:1px solid var(--line);padding-bottom:3px;transition:border-color .2s}
+.lien:hover{border-color:var(--bleu2)}
 
-/* ===== Boutons ===== */
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-block;background:var(--gold);color:var(--bg);font-weight:500;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;padding:17px 32px;transition:color .4s}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);transition:transform .5s var(--ease)}
-.btn:hover::before{transform:none}
-.btn:disabled{opacity:.35;cursor:default}.btn:disabled::before{display:none}
-.add{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--gold);color:var(--gold);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;padding:10px 18px;transition:color .4s}
-.add::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-.add:hover{color:var(--bg)}.add:hover::before{transform:none}
-.add:disabled{opacity:.45;cursor:default}.add:disabled:hover{color:var(--gold)}.add:disabled::before{display:none}
-.tlink{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-.lk{font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);transition:color .3s}
-.lk:hover{color:var(--gold)}
+/* ===== Premier écran : le texte sur un panneau uni, le couloir reste visible à côté ===== */
+.hero{min-height:calc(100vh - 74px);display:flex;align-items:flex-end;padding:40px 0 64px}
+.hero>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:38px 40px 40px;max-width:640px}
+h1{font-weight:700;font-size:clamp(38px,5.4vw,68px);line-height:1.05;margin:16px 0 20px}
+h1 em{font-style:normal;color:var(--bleu2)}
+.hero p{color:var(--mut);max-width:520px}
+.cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:30px}
 
-/* ===== Accueil ===== */
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:center;padding:50px 0 80px;min-height:calc(100vh - 78px)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.3vw,94px);line-height:1.04;margin:24px 0 30px}
-.hero h1 em{color:var(--gold)}
-.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
-.ln>span{display:block;transform:translateY(112%);transition:transform 1.15s var(--ease)}
-.ln:nth-child(2)>span{transition-delay:.12s}.ln:nth-child(3)>span{transition-delay:.24s}
-body.go .ln>span{transform:none}
-.fade{opacity:0;transform:translateY(14px);transition:opacity 1s .55s,transform 1s .55s var(--ease)}
-body.go .fade{opacity:1;transform:none}
-.hero p{max-width:480px;color:var(--mut);font-size:18.5px}
-.cta{display:flex;align-items:center;gap:36px;margin-top:42px;flex-wrap:wrap}
-.case{position:relative;aspect-ratio:4/5;border:1px solid var(--line)}
-.case canvas{position:absolute;inset:0;width:100%;height:100%}
-.case .c{position:absolute;width:20px;height:20px;border:0 solid var(--gold)}
-.case .c1{top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
-.case .c2{top:-1px;right:-1px;border-top-width:1px;border-right-width:1px}
-.case .c3{bottom:-1px;left:-1px;border-bottom-width:1px;border-left-width:1px}
-.case .c4{bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
-.case .cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:var(--mut)}
-/* Produit à la une : il prend la vitrine tout en haut, avec ses limites de vente */
-.vit{min-width:0}
-.cimg{position:absolute;inset:0;overflow:hidden}
-.cimg img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
-.hasfeat .hero{padding:30px 0 50px}
-.hasfeat .case{aspect-ratio:16/9;max-width:none;cursor:pointer}
-.hasfeat .case:hover .cimg img{transform:scale(1.05)}
-.feat{padding-top:20px}
-.ftop{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.ftop .tlink{font-size:11.5px;padding:2px 0;white-space:nowrap}
-.feat .lab{display:flex;align-items:center;gap:12px}
-.feat .lab::before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none}
-.feat .btn{padding:15px 18px;white-space:nowrap}
-.fname{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin:10px 0 6px}
-.hero .fdesc{max-width:none;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.flim{display:grid;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.fcrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.fbar{position:relative;height:2px;background:var(--line)}
-.fbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transform-origin:left;animation:trace 1.6s .5s var(--ease) both}
-.fstock span{display:block;margin-top:9px;font-size:15px;color:var(--mut)}
-.fstock b{color:var(--ink);font-weight:500}
-.fcount{display:flex;gap:20px}
-.fcount div{min-width:46px}
-.fcount b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;color:var(--gold2)}
-.fcount b.pop{animation:tickn .45s var(--ease)}
-.fcount small{display:block;margin-top:4px;font-size:10.5px;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
-@keyframes tickn{from{opacity:0;transform:translateY(-9px)}}
-.fend{font-size:13.5px;line-height:1.4;color:var(--mut);text-align:right;max-width:170px}
-.fend:only-child{text-align:left;max-width:none;font-size:15px}
-.frow{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:18px}
-.frow .price{font-size:26px}
-.limb{position:absolute;top:14px;right:14px;z-index:2;background:var(--bg);border:1px solid var(--gold);color:var(--gold);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:4px 9px}
-.mlim{color:var(--gold2);font-size:15.5px}
+/* ===== Parties ===== */
+section{padding:110px 0 0}
+.tete{display:grid;grid-template-columns:90px 1fr;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:48px}
+.tete .num{color:var(--bleu2);font-weight:500;font-size:17px}
+h2{font-weight:700;font-size:clamp(30px,4vw,52px);line-height:1.1}
+/* L'entreprise : un texte à gauche, les faits à droite */
+.ent{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:start}
+.ent p{margin-bottom:18px;font-size:19px}
+.ent p+p{color:var(--mut);font-size:17px}
+.faits{border-top:1px solid var(--line)}
+.faits div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.faits dt{color:var(--mut);font-size:15px}
+.faits dd{font-weight:500}
+/* Ce que fait Novixia : trois lignes simples */
+.fait3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;margin-top:64px}
+.fait3 div{padding:28px 30px}
+.fait3 div+div{border-left:1px solid var(--line)}
+.fait3 h3{font-size:20px;margin-bottom:6px}
+.fait3 p{color:var(--mut);font-size:16px}
 
-.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.facts div{padding:28px 26px 28px 0}
-.facts div+div{padding-left:26px;border-left:1px solid var(--line)}
-.facts dd{font-family:var(--serif);font-size:20px;line-height:1.3;margin-top:8px}
+/* ===== Les projets ===== */
+.projet{display:grid;grid-template-columns:minmax(260px,400px) 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg2);transition:border-color .25s}
+.projet:hover{border-color:var(--bleu)}
+.pimg{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:54px;border-right:1px solid var(--line);perspective:700px}
+.plogo{width:min(210px,100%);height:auto;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.projet:hover .plogo{transform:translateZ(60px) rotateY(-10deg)}
+.ptxt{padding:44px 46px 46px}
+.ptxt h3{font-size:clamp(34px,4vw,50px);line-height:1;margin:12px 0 16px}
+.ptxt p{color:var(--mut);max-width:520px}
+.ptxt ul{list-style:none;margin:24px 0 30px;border-top:1px solid var(--line)}
+.ptxt li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.suite{margin-top:22px;border:1px dashed var(--line);border-radius:8px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.suite h3{font-size:20px}
+.suite p{color:var(--mut);font-size:16px}
 
-/* ===== Sections ===== */
-section{padding:110px 0;scroll-margin-top:70px}
-.head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:28px;margin-bottom:52px;border-bottom:1px solid var(--line)}
-.head::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:160px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.4s .2s var(--ease)}
-.head.in::after{transform:none}
-.head .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:19px;display:block;margin-bottom:10px}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,60px);line-height:1.08;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
-h2 span{display:block;transform:translateY(112%);transition:transform 1.1s var(--ease)}
-.in h2 span{transform:none}
+/* ===== Contact ===== */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.contact p{color:var(--mut);margin-bottom:22px}
+.mail{font-size:clamp(22px,3vw,34px);font-weight:700;border-bottom:2px solid var(--bleu);padding-bottom:4px;word-break:break-all}
 
-/* ===== Produits ===== */
-.cfilter{display:flex;gap:26px;flex-wrap:wrap}
-.cfilter button{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:6px 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
-.cfilter button:hover{color:var(--ink)}
-.cfilter button.on{color:var(--gold);border-color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.card{position:relative;min-width:0;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);cursor:pointer;animation:rise .9s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}}
-.ph{position:relative;flex:none;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid var(--line);background:var(--bg)}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.5s var(--ease)}
-.card:hover .ph img{transform:scale(1.06)}
-.ini{font-family:var(--serif);font-size:120px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold);transition:transform 1.2s var(--ease)}
-.card:hover .ini{transform:scale(1.1)}
-.promo{position:absolute;top:14px;left:14px;z-index:2;background:var(--gold);color:var(--bg);font-size:12px;font-weight:500;letter-spacing:.08em;padding:4px 10px}
-.card .in{display:flex;flex-direction:column;gap:9px;flex:1;padding:24px 24px 22px}
-.card h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.18}
-.card p{color:var(--mut);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:18px}
-.price{font-family:var(--serif);font-size:21px;color:var(--gold2);white-space:nowrap}
-.price s{font-size:15px;color:var(--mut);margin-left:10px}
-/* Le contour doré se trace tout seul au survol */
-.b{position:absolute;background:var(--gold);pointer-events:none;transition:transform .42s cubic-bezier(.4,0,.2,1)}
-.b.t{top:-1px;left:-1px;right:-1px;height:1px;transform:scaleX(0);transform-origin:left}
-.b.r{top:-1px;right:-1px;bottom:-1px;width:1px;transform:scaleY(0);transform-origin:top;transition-delay:.14s}
-.b.bt{bottom:-1px;left:-1px;right:-1px;height:1px;transform:scaleX(0);transform-origin:right;transition-delay:.28s}
-.b.l{top:-1px;left:-1px;bottom:-1px;width:1px;transform:scaleY(0);transform-origin:bottom;transition-delay:.42s}
-.card:hover .b,.card:focus-visible .b{transform:none}
-.empty{border:1px solid var(--line);padding:70px 30px;text-align:center}
-.empty h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:8px}
-.empty p{color:var(--mut)}
+footer{margin-top:120px;border-top:1px solid var(--line);padding:50px 0 40px;color:var(--mut);font-size:15px}
+.pied{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.pied h4{color:var(--ink);font-size:15px;margin-bottom:10px}
+.pied ul{list-style:none}
+.pied li{padding:3px 0}
+.pied a:hover,footer p a:hover{color:var(--ink)}
+footer p a{margin-left:14px;text-decoration:underline}
 
-/* ===== Bande qui défile ===== */
-.tick{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
-.tick div{display:inline-flex;animation:tick 46s linear infinite}
-.tick span{display:inline-flex;align-items:center;gap:54px;padding-right:54px;font-family:var(--serif);font-style:italic;font-size:clamp(28px,4vw,52px);line-height:1.2}
-.tick span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--gold)}
-.tick span::after{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:none}
-@keyframes tick{to{transform:translateX(-50%)}}
+/* Les blocs montent un peu quand ils arrivent à l'écran (une seule fois) */
+.monte{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.monte.vu{opacity:1;transform:none}
 
-/* ===== Comment ça marche ===== */
-.steps{list-style:none}
-.steps li{display:grid;grid-template-columns:150px 1fr 1.3fr;gap:30px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line);transition:padding-left .6s var(--ease)}
-.steps li:hover{padding-left:18px}
-.steps .rn{font-family:var(--serif);font-size:54px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold);transition:color .5s}
-.steps li:hover .rn{color:var(--gold)}
-.steps h3{font-family:var(--serif);font-weight:400;font-size:30px}
-.steps p{color:var(--mut)}
-
-/* ===== Atelier, questions, contact ===== */
-.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
-.split .head{display:block;border:0;margin:0;padding:0;position:sticky;top:110px}
-.split .head::after{position:static;display:block;margin-top:26px}
-.about p{font-family:var(--serif);font-size:clamp(21px,2.2vw,29px);line-height:1.45}
-.about p+p{margin-top:22px;color:var(--mut)}
-/* Télécharger : une ligne par appareil, le fichier vient du serveur (toujours la dernière version) */
-.dl{border-top:1px solid var(--line)}
-.dlx{display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
-.dlx h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2}
-.dlx .dlv{color:var(--mut);font-size:15px;margin-top:4px}
-.dlx .btn{white-space:nowrap}
-.dlx ol{grid-column:1/-1;margin:6px 0 0 20px;color:var(--mut);font-size:15px}
-.dlnon{padding-top:24px;color:var(--mut);font-size:15px}
-@media(max-width:620px){.dlx{grid-template-columns:1fr}.dlx .btn{justify-self:start}}
-.q{border-bottom:1px solid var(--line)}
-.q:first-child{border-top:1px solid var(--line)}
-.q button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;text-align:left;padding:24px 0;font-family:var(--serif);font-size:22px;transition:color .3s}
-.q button:hover,.q.open button{color:var(--gold2)}
-.q button i{position:relative;width:15px;height:15px;flex:none;transition:transform .5s var(--ease)}
-.q button i::before,.q button i::after{content:"";position:absolute;left:0;top:7px;width:15px;height:1px;background:var(--gold)}
-.q button i::after{transform:rotate(90deg)}
-.q.open button i{transform:rotate(45deg)}
-.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
-.q.open .a{grid-template-rows:1fr}
-.q .a>div{overflow:hidden}
-.q .a p{color:var(--mut);padding:0 40px 26px 0}
-.q .a a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
-.contact{border-top:1px solid var(--line)}
-.head.plain{display:block;border:0;margin:14px 0 26px;padding:0}
-.head.plain::after{display:none}
-.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
-.mail{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.3vw,30px);color:var(--gold);position:relative;display:inline-block;padding-bottom:6px;margin-top:6px;word-break:break-word}
-.mail::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(.25);transform-origin:left;transition:transform .8s var(--ease)}
-.mail:hover::after{transform:none}
-.contact p{color:var(--mut);margin-top:22px;max-width:520px}
-/* Formulaire de contact : champs soulignés, le trait doré se trace quand on écrit dedans */
-.fld{position:relative;margin-bottom:28px}
-.fld label{display:block;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);transition:color .3s}
-.fld:focus-within label{color:var(--gold)}
-.fld input,.fld textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:18px;padding:10px 0 12px;outline:0;resize:vertical}
-.fld input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 100px var(--bg) inset;caret-color:var(--ink)}
-.fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.fld:focus-within::after{transform:none}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.cfrow{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;margin-top:6px}
-.contact #cfS{flex:1;min-width:220px;margin:0;font-size:15px}
-#cfS.bad{color:#FF6B7A}
-#cfS a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
-.sent{border:1px solid var(--line);padding:44px 36px}
-.sent i{display:block;height:1px;width:120px;background:var(--gold);transform-origin:left;animation:trace 1.2s var(--ease) both}
-.sent h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.15;margin:22px 0 8px;animation:rise .9s .15s var(--ease) both}
-.contact .sent p{margin:0;animation:rise .9s .3s var(--ease) both}
-.sent .lk{display:inline-block;margin-top:24px}
-@keyframes trace{from{transform:scaleX(0)}}
-
-/* ===== Bas de page ===== */
-footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--mut);font-size:15px}
-.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
-footer h4{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:14px}
-footer ul{list-style:none}footer li{margin:6px 0}
-footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
-.big{font-family:var(--serif);font-size:clamp(60px,17.5vw,270px);line-height:1;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:transparent;-webkit-text-stroke:1px var(--gold);margin:50px 0 26px;white-space:nowrap;overflow:hidden;user-select:none}
-
-/* ===== Panneaux : panier, fiche produit, admin ===== */
-.shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.72);opacity:0;pointer-events:none;transition:opacity .5s}
-.shade.open{opacity:1;pointer-events:auto}
-.side{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .7s var(--ease);visibility:hidden}
-.side.open{transform:none;visibility:visible}
-/* Petite fenêtre admin, au milieu de l'écran, avec des onglets */
-.win{position:fixed;left:50%;top:50%;z-index:50;width:min(520px,calc(100% - 28px));height:min(620px,calc(100% - 40px));display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--gold);transform:translate(-50%,-50%);clip-path:inset(50% 0 50% 0);visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
-.win.open{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--ease)}
-.win .stop{padding:22px 26px 18px}
-.win .stop h3{font-size:26px}
-.win .sbody{padding:6px 26px 26px}
-.tabs{display:flex;gap:22px;padding:0 26px;border-bottom:1px solid var(--line);overflow-x:auto}
-.perr{margin-top:16px;font-size:15px;color:#FF6B7A}
-#pCv{display:block;width:100%;height:auto;margin-top:18px;border:1px solid var(--line)}
-.tabs button{flex:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:14px 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
-.tabs button:hover{color:var(--ink)}
-.tabs button.on{color:var(--gold);border-color:var(--gold)}
-.stop{display:flex;justify-content:space-between;align-items:flex-end;padding:28px 30px 22px;border-bottom:1px solid var(--line)}
-.stop h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin-top:6px}
-.x{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:6px 0;transition:color .3s}
-.x:hover{color:var(--gold)}
-.sbody{flex:1;overflow:auto;padding:10px 30px 30px}
-.ci{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.ci .th{width:60px;height:60px;flex:none;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--serif);font-size:24px;color:var(--gold);overflow:hidden}
-.ci .th img{width:100%;height:100%;object-fit:cover}
-.ci .nm{flex:1;min-width:0}
-.ci .nm b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2}
-.ci .nm small{color:var(--mut);font-size:14.5px}
-.ci .qt{display:flex;align-items:center;gap:10px}
-.ci .qt button{width:28px;height:28px;border:1px solid var(--line);transition:border-color .3s,color .3s}
-.ci .qt button:hover{border-color:var(--gold);color:var(--gold)}
-.cempty{color:var(--mut);padding:30px 0}
-.sfoot{padding:22px 30px 28px;border-top:1px solid var(--line)}
-.sfoot .tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
-.sfoot .tot b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--gold2)}
-.sfoot .btn{width:100%;text-align:center}
-.sfoot small{display:block;color:var(--mut);font-size:14px;margin-top:14px}
-.done p{margin-top:14px;color:var(--mut)}.done p:first-child{color:var(--ink);font-family:var(--serif);font-size:22px;margin-top:20px}
-.done a{color:var(--gold)}
-.done textarea{width:100%;height:150px;margin:16px 0 12px;background:var(--bg);border:1px solid var(--line);color:var(--mut);font:inherit;font-size:14px;padding:12px;resize:none}
-
-.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;pointer-events:none;visibility:hidden}
-.modal.open{visibility:visible}
-.mbox{position:relative;width:min(1000px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1.1fr .9fr;background:var(--bg2);border:1px solid var(--gold);pointer-events:auto;clip-path:inset(50% 0 50% 0);transition:clip-path .8s var(--ease)}
-.modal.open .mbox{clip-path:inset(0)}
-.mbox>.x{position:absolute;top:18px;right:24px;z-index:3}
-.mph{position:relative;min-height:440px;overflow:hidden;display:grid;place-items:center;background:var(--bg);border-right:1px solid var(--line)}
-.mph .tr{position:absolute;inset:0;display:flex;transition:transform .7s var(--ease)}
-.mph .tr img{flex:none;width:100%;height:100%;object-fit:cover}
-.mph .ini{font-size:200px}
-.ar{position:absolute;top:50%;z-index:2;width:42px;height:42px;margin-top:-21px;background:var(--bg);border:1px solid var(--line);font-size:22px;line-height:1;transition:border-color .3s,color .3s}
-.ar:hover{border-color:var(--gold);color:var(--gold)}
-.ar.pv{left:14px}.ar.nx{right:14px}
-.dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px}
-.dots i{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);transition:background-color .3s}
-.dots i.on{background:var(--gold)}
-.minfo{padding:64px 40px 40px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.minfo h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.1}
-.minfo .price{font-size:26px}
-.minfo .desc{color:var(--mut);white-space:pre-line}
-.minfo .btn{margin-top:10px}
-.minfo ul{list-style:none;margin-top:16px;padding-top:18px;border-top:1px solid var(--line);width:100%;color:var(--mut);font-size:15px}
-.minfo li{display:flex;align-items:center;gap:12px;margin:6px 0}
-.minfo li::before{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex:none}
-
-#toast{position:fixed;left:50%;bottom:28px;z-index:60;display:flex;align-items:center;gap:22px;background:var(--bg2);border:1px solid var(--gold);padding:14px 22px;font-size:15px;transform:translate(-50%,calc(100% + 40px));transition:transform .6s var(--ease);max-width:calc(100% - 32px)}
-#toast.show{transform:translate(-50%,0)}
-#toast button{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-
-/* ===== Admin ===== */
-/* Bouton secret : invisible, dans le coin en bas à gauche. Rester appuyé 5 secondes ouvre la fenêtre admin. */
-#secret{position:fixed;left:0;bottom:0;z-index:15;width:44px;height:44px;opacity:0;cursor:default;outline:0;touch-action:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.panel h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:22px 0 4px}
-.astate{border:1px solid var(--line);border-left:2px solid var(--gold);padding:14px 16px;margin-top:20px;font-size:15px;color:var(--mut)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.stats div{border:1px solid var(--line);padding:14px 16px}
-.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;color:var(--gold2)}
-.stats span{font-size:14px;color:var(--mut)}
-.panel label{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:18px}
-.panel input,.panel select,.panel textarea{display:block;width:100%;margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:16px;letter-spacing:0;text-transform:none;padding:12px 14px;outline:0;transition:border-color .3s}
-.panel input:focus,.panel select:focus,.panel textarea:focus{border-color:var(--gold)}
-.panel textarea{resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
-.inl{display:flex;align-items:center;gap:18px;margin-top:18px;flex-wrap:wrap}
-.inl input{flex:1;margin:0;min-width:160px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chips span{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:5px 8px 5px 12px;font-size:14.5px}
-.chips button{color:var(--mut);font-size:18px;line-height:1}.chips button:hover{color:var(--gold)}
-.chips small,.none{color:var(--mut);font-size:15px}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.thumbs div{position:relative;width:70px;height:70px;border:1px solid var(--line)}
-.thumbs img{width:100%;height:100%;object-fit:cover}
-.thumbs button{position:absolute;top:-8px;right:-8px;width:22px;height:22px;background:var(--bg);border:1px solid var(--gold);color:var(--gold);line-height:1}
-.arow{padding:14px 0;border-bottom:1px solid var(--line)}
-.arow .acts{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px}
-.arow small.g{color:var(--gold)}
-.panel label.chk{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--ink)}
-.panel label.chk input{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--gold)}
-.panel input{color-scheme:dark}
-.arow b{font-family:var(--serif);font-weight:400;font-size:19px}
-.arow small{color:var(--mut);font-size:14px}
-.tools{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}
-
-/* ===== Compte Balizo : « Connexion », ou le rond avec le pseudo ===== */
-.acc{position:relative}
-.accb{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:6px 0;transition:color .3s}
-.accb:hover{color:var(--ink)}
-.accb .av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--bg);font-family:var(--serif);font-size:14px;letter-spacing:0;text-transform:uppercase}
-.accb .ps{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.06em;text-transform:none;font-size:14px;color:var(--ink)}
-.accm{position:absolute;right:0;top:calc(100% + 14px);z-index:25;width:230px;background:var(--bg2);border:1px solid var(--gold);padding:16px 18px 12px}
-.accm small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.accm b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;margin:4px 0 12px;overflow-wrap:anywhere}
-.accm a,.accm button{display:block;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut);transition:color .3s}
-.accm a:hover,.accm button:hover{color:var(--gold2)}
-.accb .ic{display:none;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%}
-.accb .ic svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:1.4}
-.acts{margin-left:28px}
-@media (max-width:1240px){.accb .ps,.accb .tx{display:none}.accb .ic{display:inline-grid}}
-
-/* Petite fenêtre de connexion */
-.accm label{display:block;margin-top:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.accm input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:15px;letter-spacing:0;text-transform:none;padding:9px 11px;outline:0;transition:border-color .3s}
-.accm input:focus{border-color:var(--gold)}
-.accm .btn{width:100%;margin-top:14px;padding:13px 16px;text-align:center;border:0;color:var(--bg);font-size:12.5px}
-.accm .btn:hover{color:var(--bg)}
-#accF{width:280px;padding-bottom:16px}
-.accerr{margin-top:10px;font-size:14px;line-height:1.4;color:#FF6B7A}
-.accnote{margin-top:10px;font-size:13px;line-height:1.4;color:var(--mut)}
-/* Packs de pièces Balizo */
-.pkintro{max-width:640px;color:var(--mut);margin:-24px 0 40px}
-.pkqui{color:var(--mut);font-size:15px}.pkqui b{color:var(--ink);font-weight:500}
-.pk{position:relative;display:flex;flex-direction:column;gap:8px;padding:28px 26px 24px;background:var(--bg2);border:1px solid var(--line);animation:rise .9s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
-.pk .lab{color:var(--gold)}
-.pk h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.18}
-.pk .nb{font-family:var(--serif);font-size:54px;line-height:1;color:var(--gold2);margin:8px 0 2px}
-.pk .nb small{font-family:Jost,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-left:10px}
-.pk p{color:var(--mut);font-size:15.5px}
-.pk .add{align-self:flex-start;margin-top:auto}
-.pk .st{min-height:22px;font-size:14.5px;line-height:1.45;color:var(--mut)}
-.pk .st.ok{color:var(--gold2)}
-.pk.ferme{opacity:.6}
-.pk:hover .b{transform:none}
-.pkerr{margin-top:22px;color:var(--mut)}
-/* Boutique Balizo (version 5.9 de l'appli) : on dépense ici les pièces de l'appli */
-.bq{margin-top:84px}
-.bqtop{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:22px}
-.bqtop .lab{color:var(--gold)}
-.bqtop h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.1;margin-top:6px}
-.bqporte{display:flex;align-items:baseline;gap:10px;color:var(--mut);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
-.bqporte b{font-family:var(--serif);font-weight:400;font-size:46px;letter-spacing:0;color:var(--gold2);line-height:1}
-.bqinfo{margin-top:18px;max-width:680px;color:var(--mut)}.bqinfo:empty{display:none}
-.bqinfo.ok{color:var(--gold2)}
-.bqg{margin-top:44px}
-.bqg h4{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);font-weight:400;margin-bottom:16px}
-.bqg h4 span{color:var(--gold)}
-.bql{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.bqa{display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg2);border:1px solid var(--line);animation:rise .8s var(--ease) both;animation-delay:calc(var(--i)*40ms);transition:border-color .4s}
-.bqa:hover{border-color:#3A4060}
-.bqa.moi{border-color:var(--gold)}
-.bqv{flex:none;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line)}
-.bqv .pt{width:34px;height:34px;border-radius:50%}
-.bqv .ec{position:relative;width:44px;height:44px;border:1px solid}
-.bqv .ec i{position:absolute;left:5px;right:5px;top:6px;height:11px}
-.bqv .ec u{position:absolute;left:14px;right:14px;bottom:6px;height:5px;background:var(--gold)}
-.bqv .aa{font-size:25px;color:var(--ink)}
-.bqv svg{width:54px;height:54px}
-.bqt{flex:1;min-width:0}
-.bqt b{display:block;font-weight:400;font-size:16px;color:var(--ink)}
-.bqt small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
-.bqt .add{margin-top:10px;padding:8px 12px;font-size:10.5px}
-.bqt .add.sur{color:var(--bg)}.bqt .add.sur::before{transform:none}
-.bqa.moi .bqt small{color:var(--gold2)}
-@keyframes bqpris{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
-.bqa.vient{animation:bqpris .6s var(--ease)}
-@media (max-width:620px){.bql{grid-template-columns:1fr 1fr;gap:10px}.bqa{flex-direction:column;align-items:flex-start;gap:10px;padding:12px}.bqt .add{padding:8px 10px;letter-spacing:.14em}}
-#accK{width:290px;padding-bottom:10px}
-#accK .btn{margin-bottom:6px}
-#accKSec{margin-bottom:8px}
-.cpnote{color:var(--mut);font-size:15px}
-.cpval{font-size:16px;line-height:1.5;color:var(--ink)}
-.cpmsg{margin-top:12px;font-size:15px;color:#FF6B7A;min-height:1px}
-.cpmsg.bon{color:var(--gold2)}
-#cpt .inl input{margin:0}
-.cpconf{margin-top:16px;padding:16px 18px;border:1px solid var(--gold);background:var(--bg2)}
-.cpconf p.cpval{margin-bottom:4px}
-.cpconf .inl{margin-top:12px}
-.cpatt{margin-top:6px;color:var(--gold2);font-size:15px}
-.cplx{list-style:none;margin:8px 0 0;padding:0}
-.cplx li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line,rgba(127,127,127,.25))}
-.cplx li:last-child{border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
-.cplx .lxt{flex:1;min-width:0}
-.cplx b{display:block;font-size:16px;color:var(--ink)}
-.cplx small{display:block;font-size:14px;color:var(--mut);line-height:1.45}
-@media (max-width:620px){.accm,#accF{position:fixed;left:14px;right:14px;top:72px;width:auto}}
-
-/* ===== Petits écrans ===== */
-@media (max-width:980px){
- .hero{grid-template-columns:1fr;gap:50px;min-height:0;padding:40px 0 70px}
- .case{aspect-ratio:1/1;max-width:440px}
- .hasfeat .vit{order:-1}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .facts{grid-template-columns:1fr 1fr}
- .facts div:nth-child(3){padding-left:0;border-left:0}
- .facts div:nth-child(n+3){border-top:1px solid var(--line)}
- .split{grid-template-columns:1fr;gap:40px}.split .head{position:static}
- .cgrid{grid-template-columns:1fr;gap:50px}
- .steps li{grid-template-columns:90px 1fr;row-gap:8px}.steps p{grid-column:2}
- .fgrid{grid-template-columns:1fr 1fr}
- .mbox{grid-template-columns:1fr}.mph{min-height:300px;border-right:0;border-bottom:1px solid var(--line)}
- .minfo{padding:34px 26px}
- .menub{display:flex}
- .nav{position:fixed;inset:78px 0 0 0;flex-direction:column;gap:22px;padding:40px 32px;background:var(--bg);border-top:1px solid var(--line);opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .4s,transform .5s var(--ease)}
- .nav a{font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;color:var(--ink)}
- body.menu .nav{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:900px){
+ .ent,.contact{grid-template-columns:1fr;gap:40px}
+ .projet{grid-template-columns:1fr}
+ .pimg{border-right:0;border-bottom:1px solid var(--line);padding:40px}
+ .plogo{width:150px}
+ .fait3{grid-template-columns:1fr}
+ .fait3 div+div{border-left:0;border-top:1px solid var(--line)}
+ .pied{grid-template-columns:1fr 1fr}
 }
-@media (max-width:620px){
- .wrap{padding:0 20px}section{padding:76px 0}
- .grid{grid-template-columns:minmax(0,1fr)}
- .logo{font-size:18px;letter-spacing:.28em}.acts{gap:18px}
- .stop,.sfoot{padding-left:20px;padding-right:20px}.sbody{padding:10px 20px 26px}
- .two{grid-template-columns:1fr}
+@media(max-width:620px){
+ .wrap{padding:0 20px}
+ .nav{gap:20px}
+ .nav a:first-child{display:none}
+ .logo{font-size:18px;letter-spacing:.22em}
+ .hero{padding:24px 0 36px}
+ .hero>div{padding:26px 22px 28px}
+ section{padding-top:80px}
+ .tete{grid-template-columns:50px 1fr;margin-bottom:34px}
+ .ptxt{padding:30px 22px 32px}
+ .faits div{grid-template-columns:105px 1fr}
+ .btn{width:100%;text-align:center}
+ .pied{grid-template-columns:1fr}
 }
-/* Pour les personnes qui ne veulent pas d'animations */
-@media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
+ .monte{opacity:1;transform:none;transition:none}
+ .plogo{transition:none}
 }
-
-/* ===== Balizo aux couleurs de l'appli (mêmes couleurs, mêmes formes que l'appli Android, thème sombre) =====
-   Tout ce qui porte la classe « bz » : la section des packs et de la boutique, les petites fenêtres du compte
-   et la fenêtre « Mon compte ». Les couleurs viennent de Ui.java (FOND, PANNEAU, RELIEF, BORD, TEXTE, DOUX, ACCENT). */
-.bz{--bg:#0B0C10;--bg2:#16181F;--rel:#242833;--line:#2E3240;--ink:#F4F5F8;--mut:#9DA3B2;--gris:#666C7B;
- --gold:#5566F7;--gold2:#97A2FF;--vert:#2CCB8C;--rouge:#FF6B7A;--ambre:#F2B33D;
- --serif:Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
- font-family:Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);letter-spacing:0}
-.bz ::selection{background:var(--gold);color:#F4F5F8}
-.bz :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-.bz .lab,.bz small,.bz label,.bz h4{letter-spacing:0;text-transform:none}
-/* La section : le fond de l'appli d'un bord à l'autre de l'écran */
-section#balizo.bz{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding:90px 0 100px}
-#balizo.bz .head{border-bottom:0;margin-bottom:34px;padding-bottom:0;align-items:center}
-#balizo.bz .head::after{display:none}
-#balizo.bz .bzt{display:flex;align-items:center;gap:18px}
-#balizo.bz .bzlogo{flex:none;width:64px;height:64px;border-radius:15px;display:block}
-#balizo.bz .head .num{font-family:inherit;font-style:normal;font-size:15px;color:var(--mut);margin-bottom:4px}
-#balizo.bz h2{font-family:inherit;font-weight:700;font-size:clamp(30px,3.6vw,42px);line-height:1.15}
-#balizo.bz .pkintro{margin:0 0 30px;font-size:16px}
-#balizo.bz .grid{gap:14px}
-/* Les cartes : PANNEAU, coins de 22, sans bord */
-.bz .pk,.bz .bqa{background:var(--bg2);border:0;border-radius:22px;animation:none}
-.bz .pk{padding:22px 20px 20px}
-.bz .pk .lab{font-size:13px;font-weight:500;color:var(--gold2)}
-.bz .pk h3{font-family:inherit;font-weight:700;font-size:21px}
-.bz .pk .nb{font-family:inherit;font-weight:700;font-size:44px;color:var(--ink)}
-.bz .pk .nb small{font-family:inherit;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mut);margin-left:8px}
-.bz .pk .add{background:var(--gold);color:#F4F5F8;padding:13px 22px;min-height:48px}
-.bz .pk .add:hover{background:#4757E8;color:#F4F5F8}
-.bz .pk .add:disabled,.bz .pk .add:disabled:hover{background:var(--rel);color:var(--mut)}
-.bz .pk .st.ok,.bz .bqinfo.ok,.bz .cpatt{color:var(--vert)}
-.bz .bqa.moi{box-shadow:inset 0 0 0 1.5px var(--gold)}
-.bz .bqa:hover{border-color:transparent}
-.bz .bqv{background:var(--rel);border:0;border-radius:16px}
-.bz .bq{margin-top:56px}
-.bz .bqtop{border-bottom:0;padding-bottom:0}
-.bz .bqtop .lab{font-size:15px;color:var(--mut)}
-.bz .bqtop h3{font-family:inherit;font-weight:700;font-size:clamp(24px,2.6vw,30px)}
-.bz .bqporte{background:var(--bg2);border-radius:200px;padding:10px 20px;font-size:14px;letter-spacing:0;text-transform:none}
-.bz .bqporte b{font-family:inherit;font-weight:700;font-size:26px;color:var(--ink)}
-.bz .bqg h4{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:0;text-transform:none}
-.bz .bqg h4 span{color:var(--gold2)}
-/* Les boutons : tout ronds comme dans l'appli. Le principal en bleu Balizo, le discret en RELIEF. */
-.bz .btn,.bz .add{border:0;border-radius:200px;font-family:inherit;font-weight:500;font-size:15px;letter-spacing:0;text-transform:none;transition:background-color .2s,opacity .2s}
-.bz .btn::before,.bz .add::before{display:none}
-.bz .btn{background:var(--gold);color:#F4F5F8;padding:15px 24px;min-height:52px}
-.bz .btn:hover{background:#4757E8;color:#F4F5F8}
-.bz .add{background:var(--rel);color:var(--ink);padding:11px 18px;min-height:42px}
-.bz .add:hover{background:#2E3340;color:var(--ink)}
-.bz .add:disabled:hover{color:var(--ink);background:var(--rel)}
-.bz .bqt .add{font-size:13px;padding:8px 14px;min-height:36px;letter-spacing:0}
-.bz .lk{color:var(--mut);text-decoration-color:var(--line)}
-.bz .lk:hover{color:var(--ink)}
-/* Les champs : RELIEF, coins de 16, bord bleu quand on écrit */
-.bz input,.bz select,.bz textarea{background:var(--rel)!important;border:1.5px solid transparent!important;border-radius:16px!important;color:var(--ink);font-family:inherit}
-.bz input:focus,.bz select:focus,.bz textarea:focus{border-color:var(--gold)!important;outline:0}
-.bz input::placeholder{color:var(--gris)}
-.bz label{font-size:14px;color:var(--mut)}
-/* Les petites fenêtres du compte (sous « Connexion ») */
-.bz .accm{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px 18px 12px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-.bz .accm small{font-size:13px;color:var(--mut)}
-.bz .accm b{font-family:inherit;font-weight:700;font-size:21px}
-.bz .accm a,.bz .accm button:not(.btn){border-top:1px solid var(--line);color:var(--ink);font-size:15px}
-.bz .accm a:hover,.bz .accm button:not(.btn):hover{color:var(--gold2)}
-.bz .accm .btn{margin-top:14px;font-size:15px;padding:13px 16px;color:#F4F5F8}
-.bz .accm .accerr,.bz .cpmsg{color:var(--rouge)}
-.bz .cpmsg.bon{color:var(--vert)}
-.bz .accb .av{background:var(--gold);color:#F4F5F8;font-family:Roboto,"Segoe UI",sans-serif;font-weight:700}
-/* La fenêtre « Mon compte » */
-.bz .win{background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.bz .win .stop{border-bottom:0}
-.bz .win .stop .lab{font-size:14px;color:var(--mut)}
-.bz .win .stop h3{font-family:inherit;font-weight:700;font-size:24px}
-.bz .win .x{letter-spacing:0;text-transform:none;font-size:14px;background:var(--rel);color:var(--ink);border-radius:200px;padding:9px 16px}
-.bz .win .sbody h4{font-family:inherit;font-weight:700;font-size:17px;margin-top:26px}
-.bz .win .cpconf{background:var(--bg2);border:0;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--gold)}
-
-/* Tout le site comme l'appli : l'écriture de l'appli (Roboto), titres en gras, pas de majuscules espacées */
-.bz *{text-transform:none!important;letter-spacing:normal!important}
-.bz h1,.bz h2,.bz h3,.bz .logo,.bz .big,.bz .ini,.bz .steps .rn{font-weight:700}
-.bz h1 em,.bz h2 em,.bz h1 i{font-style:normal;color:var(--gold2)}
-.bz .head .num{font-style:normal}
-.bz .lab{font-size:13px;font-weight:500}
-.bz .logo{font-size:22px}
-/* Les cartes et les boîtes comme celles de l'appli : PANNEAU, coins de 22, sans bord */
-.bz .card,.bz .empty,.bz .sent,.bz .stats div,.bz .astate,.bz #toast{background:var(--bg2);border:0;border-radius:22px;overflow:hidden}
-.bz .case{border:0;border-radius:22px;background:var(--bg2);overflow:hidden}
-.bz .case .c{display:none}
-.bz .mbox{border-radius:22px}
-.bz .ci .th,.bz #pCv,.bz .thumbs div{border:0;border-radius:16px;background:var(--rel)}
-.bz .ar,.bz .ci .qt button,.bz .thumbs button{border:0;border-radius:200px;background:var(--rel);color:var(--ink)}
-.bz .chips span{border:0;border-radius:200px;background:var(--rel)}
-.bz .limb{border:0;border-radius:200px;background:var(--gold);color:#F4F5F8}
-.bz .cartb .n{border:0;background:var(--gold);color:#F4F5F8}
-.bz .dots i{transform:none;border:0;border-radius:50%;background:var(--rel)}
-.bz .done textarea{border:0;border-radius:16px;background:var(--rel)}
-/* Les grands chiffres et mots en contour deviennent pleins, comme dans l'appli */
-.bz .ini,.bz .steps .rn,.bz .tick span:nth-child(even){-webkit-text-stroke:0;color:var(--gold2)}
-.bz .big{-webkit-text-stroke:0;color:var(--bg2)}
-.bz .tick *{font-style:normal}
-/* Le curseur rond qui suit la souris : bleu Balizo */
-.bz #cur i{border-color:var(--gold)}
-/* Balizo seul (sans la boutique de fichiers) : le logo dans le menu, la vitrine et le bas de page */
-.bz .bzmarque{display:inline-flex;align-items:center;gap:10px}
-.bz .bzpetit{width:32px;height:32px;flex:none}
-.bz .bzcase{display:grid;place-items:center}
-.bz .bzgros{width:52%;height:auto}
-.bz .about a{color:var(--gold2)}
 </style>
-<noscript><style>#intro,#cur,#monde{display:none}.ln>span,h2 span{transform:none}.fade{opacity:1;transform:none}</style></noscript>
+<noscript><style>#intro,#couloir,#passage{display:none}.monte{opacity:1;transform:none}</style></noscript>
 </head>
-<body id="top" class="bz">
+<body id="top">
 
-<!-- Ouverture en 3D : on descend dans la vallée, on passe sous le pont, on arrive sur le site de nuit -->
-<canvas id="monde" aria-hidden="true"></canvas>
+<!-- Ouverture : on avance dans un couloir de cadres, on entre, puis le site apparaît -->
+<canvas id="couloir" aria-hidden="true"></canvas>
 <div id="passage" aria-hidden="true"></div>
 <div id="intro">
- <div class="nomjeu" aria-label="Balizo"><svg class="logo3d" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="introLF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="introLC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="introLM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#introLF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#introLC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#introLM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg></div>
- <b class="nom">Balizo</b>
- <p class="sous">Tes potes sur la carte, et vos messages.</p>
+ <div class="nom" aria-label="Novixia"><span>N</span><span>o</span><span>v</span><span>i</span><span>x</span><span>i</span><span>a</span></div>
+ <p class="sous">Applis, logiciels et sites. Grône, Valais.</p>
  <button id="entrer" type="button">Entrer</button>
  <small>Cliquer pour passer</small>
 </div>
-<script>
-// Ce script est à part : si le décor a un souci, le site s'affiche quand même.
-var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function nvxGo(){document.body.classList.add("go");window.dispatchEvent(new Event("nvx-go"))}
-var nvxOuvrir=function(){};
-(function(){
- var B=document.body,$=function(id){return document.getElementById(id)},monde=null;
- try{monde=decor()}catch(e){console.error(e)}
- if(!monde){$("monde").remove();$("intro").remove();$("passage").remove();nvxGo();return}
- B.classList.add("d3");
- var minuteur;
- function ouvrir(){clearTimeout(minuteur);scrollTo({top:0,behavior:"instant"});B.classList.remove("pret","sort");B.classList.add("intro");monde.taille();monde.debut();
-  minuteur=setTimeout(function(){B.classList.add("pret")},5200)}
- function entrer(){if(!B.classList.contains("intro")||B.classList.contains("sort"))return;clearTimeout(minuteur);B.classList.add("sort");monde.entrer();
-  setTimeout(function(){B.classList.remove("intro","sort","pret");monde.taille();monde.sortir();nvxGo()},2300)}
- $("intro").onclick=entrer;nvxOuvrir=ouvrir;
- addEventListener("DOMContentLoaded",function(){var r=$("revoir");if(!r||RM)return;r.hidden=false;r.onclick=function(e){e.preventDefault();ouvrir()}});
- addEventListener("keydown",function(e){if(e.key=="Escape"||e.key=="Enter")entrer()});
- var vu=false;try{vu=sessionStorage.getItem("nvx-intro")}catch(e){}
- // Pas d'ouverture : mode calme, déjà vue pendant cette visite, ou lien direct vers une partie de la page (#balizo...)
- if(RM||vu||location.hash.length>1){nvxGo();return}
- try{sessionStorage.setItem("nvx-intro","1")}catch(e){}
- ouvrir();
-
- // ===== Décor 3D (WebGL2, sans bibliothèque) =====
- function decor(){
- const cv=$("monde"),gl=cv.getContext("webgl2",{antialias:true});
- if(!gl)return null;
- const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
- const borne=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=borne((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
- let graine=7;const alea=(a=1,b)=>{graine=(graine*16807)%2147483647;const v=graine/2147483647;return b===undefined?v*a:a+v*(b-a)};
- const ha=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
- const bruit=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=sm(0,1,x-i),v=sm(0,1,y-j);return mix(mix(ha(i,j),ha(i+1,j),u),mix(ha(i,j+1),ha(i+1,j+1),u),v)};
- const fbm=(x,y)=>bruit(x,y)*.55+bruit(x*2.1+9,y*2.1)*.3+bruit(x*4.3,y*4.3+5)*.15;
- const riv=z=>Math.sin(z*.03)*10;
- // Couleurs : le jour (5 bandes de ciel, de l'horizon vers le haut), l'eau, les sols (rive, herbe, neige, roche), puis la nuit
- const jour=["#f1e3c4","#e3d2b2","#b9d4d6","#8fbdd0","#6aa3c8"],nuit=["#232a3d","#1b2132","#141927","#0f131d","#0B0C10"];
- const eau=hex("#4f97a8"),SOL=["#b9b08a","#6f9a5a","#eef2f1","#7b7f86"].map(hex);
- const PONT=-14;
- function haut(x,z){const d=x-riv(z),a=Math.abs(d),n=fbm(x*.022+3,z*.022+5),b=-1.8+sm(5,11,a)*2.8;
-  return b+sm(20,72,a)*(10+72*Math.pow(1-Math.abs(2*n-1),2))}
- // --- formes ---
- let T;const tri=(a,b,c,k,e=0)=>{for(const p of[a,b,c])T.push(p[0],p[1],p[2],k[0],k[1],k[2],e)};
- const quad=(a,b,c,d,k,e)=>{tri(a,b,c,k,e);tri(a,c,d,k,e)};
- const nu=(k,v)=>{const m=1+(alea()-.5)*v;alea();alea();return k.map(q=>q*m)};
- function cone(x,y,z,r1,r2,h,n,k,e=0){for(let i=0;i<n;i++){const p=(j,r,yy)=>{const t=j/n*6.2832;return[x+Math.cos(t)*r,yy,z+Math.sin(t)*r]};
-   const c=nu(k,.1);if(r2)quad(p(i,r1,y),p(i+1,r1,y),p(i+1,r2,y+h),p(i,r2,y+h),c,e);else tri(p(i,r1,y),p(i+1,r1,y),[x,y+h,z],c,e)}}
- function boite(x,y,z,l,h,p,k,e=0){const q=(a,b,c)=>[x+a*l/2,y+b*h,z+c*p/2];
-  quad(q(-1,0,1),q(1,0,1),q(1,1,1),q(-1,1,1),k,e);quad(q(-1,0,-1),q(1,0,-1),q(1,1,-1),q(-1,1,-1),k,e);
-  quad(q(-1,0,-1),q(-1,0,1),q(-1,1,1),q(-1,1,-1),k,e);quad(q(1,0,-1),q(1,0,1),q(1,1,1),q(1,1,-1),k,e);quad(q(-1,1,-1),q(1,1,-1),q(1,1,1),q(-1,1,1),k,e)}
- const feu=hex("#ffc46b"),bois=hex("#6d4f3a"),mur=hex("#e6dcc6"),ardoise=hex("#5b5560"),tuile=hex("#7d4638");
- function maison(x,z,s,toit){const y=haut(x,z)-.6,l=3.4*s,h=2.8*s,p=3*s;boite(x,y,z,l,h,p,mur);
-  const a=[x-l*.62,y+h,z+p*.6],b=[x+l*.62,y+h,z+p*.6],c=[x+l*.62,y+h,z-p*.6],d=[x-l*.62,y+h,z-p*.6],u=[x-l*.62,y+h*1.8,z],v=[x+l*.62,y+h*1.8,z];
-  quad(a,b,v,u,toit);quad(d,c,v,u,toit);tri(a,d,u,mur);tri(b,c,v,mur);
-  for(const f of[-.25,.25])boite(x+l*f,y+h*.45,z+p*.5,.55*s,.7*s,.12,feu,1)}
- function pont(z,k){const x=riv(z),D=2.6,R=6.2,Y=8.6,N=12;for(let i=0;i<N;i++){const p=j=>{const a=Math.PI-j/N*Math.PI;return[x+Math.cos(a)*R,Math.sin(a)*R]},a=p(i),b=p(i+1);
-   for(const c of[D,-D])quad([a[0],a[1],z+c],[b[0],b[1],z+c],[b[0],Y,z+c],[a[0],Y,z+c],nu(k,.14));quad([a[0],a[1],z+D],[b[0],b[1],z+D],[b[0],b[1],z-D],[a[0],a[1],z-D],nu(k.map(v=>v*.6),.1))}
-  for(const c of[-1,1]){for(let i=0;i<4;i++)for(let j=0;j<3;j++)boite(x+c*(R+1.25+j*2.5),-2+i*2.65,z,2.5,2.65,2*D,nu(k,.16));for(const e of[-D,D])boite(x+c*7,Y,z+e,14,.9,.5,nu(k,.1));boite(x+c*5.2,Y+.9,z+D,.35,1.1,.35,bois);boite(x+c*5.2,Y+2,z+D,.75,.8,.75,feu,1)}
-  boite(x,Y-.05,z,2*R+1,.1,2*D,k)}
- function sapin(x,z,s,k){const y=haut(x,z);cone(x,y-.4,z,.25*s,.2*s,1.4*s,5,bois);cone(x,y+.8*s,z,1.3*s,0,2.4*s,6,k);cone(x,y+2.1*s,z,.95*s,0,2.1*s,6,k)}
- function boule(x,y,z,rx,ry,k,e=0){const P=(i,j)=>{const a=i/8*6.2832,b=j/5*3.1416;return[x+Math.cos(a)*Math.sin(b)*rx,y+Math.cos(b)*ry,z+Math.sin(a)*Math.sin(b)*rx]};
-  for(let i=0;i<8;i++)for(let j=0;j<5;j++)quad(P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1),k,e)}
- // --- WebGL ---
- let casse=false;
- const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,"#version 300 es\nprecision highp float;\n"+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));casse=true}gl.attachShader(p,o)}
-  gl.bindAttribLocation(p,0,"p");gl.bindAttribLocation(p,1,"c");gl.linkProgram(p);const u={};return{p,u:n=>u[n]??(u[n]=gl.getUniformLocation(p,n))}};
- const A=prog(`in vec3 p;in vec4 c;uniform mat4 M,V;uniform vec3 oeil;uniform float t,eau;out vec3 w;flat out vec4 k;
-void main(){vec4 q=M*vec4(p,1.);if(eau>.5)q.y+=sin(q.x*.55+t*1.1)*.16+sin(q.z*.7-t*1.4+q.x*.3)*.16;w=q.xyz-oeil;k=c;gl_Position=V*q;}`,
-`in vec3 w;flat in vec4 k;uniform vec3 fj,fn;uniform float n,eau;out vec4 o;
-void main(){vec3 N=normalize(cross(dFdx(w),dFdy(w)));if(dot(N,w)>0.)N=-N;float d=max(0.,dot(N,normalize(vec3(-.55,.7,.4))));
-vec3 j=k.rgb*(vec3(.5,.54,.62)+vec3(.68,.58,.42)*d);if(eau>.5)j+=vec3(.5,.45,.35)*pow(d,14.);j=mix(j,k.rgb,k.a*.6);
-vec3 m=k.rgb*vec3(.26,.32,.5)*(.45+.75*d);m=mix(m,k.rgb,k.a);
-float D=length(w)*.0085,f=1.-exp(-D*D);f*=1.-k.a*n*.6;o=vec4(mix(mix(j,m,n),mix(fj,fn,n),f),1.);}`);
- const C=prog(`in vec3 p;out vec2 s;void main(){s=p.xy;gl_Position=vec4(p.xy,1.,1.);}`,
-`in vec2 s;uniform vec3 R,U,F,B[5],Z[5];uniform vec2 ech;uniform float n,t;out vec4 o;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-void main(){vec3 d=normalize(F+R*s.x*ech.x+U*s.y*ech.y);float a=atan(d.x,-d.z),e=d.y,w=fwidth(e);vec3 c=mix(B[0],Z[0],n);
-float l[4]=float[4](.07,.15,.27,.43);for(int i=0;i<4;i++){float v=float(i),b=l[i]+.018*sin(a*(5.+v*2.)+v*2.+t*.03)+.008*sin(a*17.-v);c=mix(c,mix(B[i+1],Z[i+1],n),smoothstep(-w,w,e-b));}
-vec3 S=normalize(vec3(-.12,.2-n*.5,-1.)),L=normalize(vec3(-.28,-.2+n*.55,-1.));float g=dot(d,S),q=dot(d,L);
-c=mix(c,vec3(1.,.95,.8),smoothstep(-fwidth(g),fwidth(g),g-.9972));c=mix(c,vec3(.87,.88,.84),smoothstep(-fwidth(q),fwidth(q),q-.9985));
-vec2 G=vec2(a,e)*38.,I=floor(G);float r=h(I);if(r>.88&&e>.08){float z=length(fract(G)-.5-.3*vec2(h(I+3.)-.5,h(I+7.)-.5));c=mix(c,vec3(.9,.88,.8),smoothstep(.07,.03,z)*smoothstep(.5,1.,n)*(.6+.4*sin(t*1.5+r*90.)));}
-o=vec4(c,1.);}`);
- if(casse)return null;
- function envoyer(m){const a=new Float32Array(T);m=m||{vao:gl.createVertexArray(),b:gl.createBuffer()};gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,28,12);m.n=a.length/7;return m}
- T=[];tri([-1,-1,0],[3,-1,0],[-1,3,0],[0,0,0]);const plein=envoyer();
- // oiseau, nuages, balises (une par pote : turquoise, bleu Balizo, et corail)
- T=[];tri([0,0,-.5],[0,0,.4],[1.5,0,.1],hex("#2f3947"));const aile=envoyer();
- T=[];for(let i=0;i<95;i++){const z=alea(-130,165);let x=alea(-150,150);if(z>75&&Math.abs(x-riv(z))<24)x+=x<riv(z)?-30:30;const y=alea(35,43),s=alea(.7,1.5);for(let j=0;j<4;j++)boule(x+(j-1.5)*6*s,y+alea(-1,1),z+alea(-3,3),alea(5,8)*s,alea(2,3.6)*s,hex("#f7efe0"))}const nuages=envoyer();
- const balises=["#22D8C4","#5566F7","#FF7A5C"].map(c=>{T=[];const k=hex(c);cone(0,0,0,.06,1.15,2.7,10,k,1);boule(0,3.3,0,1.5,1.5,k,1);boule(0,3.3,1.2,.6,.6,hex("#F4F5F8"),1);return envoyer()});
- const POTES=[[16,14,0],[6,24,1],[-4,15,2],[10,-16,1],[-6,-20,0],[-30,17,1],[-58,-17,0],[-62,16,0]];
- let sol,mer,pins=[];
- function batir(){graine=43;T=[];pins=[];const N=100,Mz=125,x0=-150,z0=-150,q=3,H=[];
-  for(let j=0;j<=Mz;j++)for(let i=0;i<=N;i++){const x=x0+i*q+(ha(i,j)-.5)*1.6,z=z0+j*2.8+(ha(j,i+50)-.5)*1.6;H.push([x,haut(x,z),z])}
-  const face=(a,b,c)=>{const y=(a[1]+b[1]+c[1])/3,p=Math.max(a[1],b[1],c[1])-Math.min(a[1],b[1],c[1]);tri(a,b,c,nu(y<.7?SOL[0]:p>4.6?SOL[3]:y>24?SOL[2]:SOL[1],.12))};
-  for(let j=0;j<Mz;j++)for(let i=0;i<N;i++){const a=H[j*(N+1)+i],b=H[j*(N+1)+i+1],c=H[(j+1)*(N+1)+i+1],d=H[(j+1)*(N+1)+i];face(a,b,c);face(a,c,d)}
-  const vert=hex("#3f6645");
-  for(let i=0;i<420;i++){const z=alea(-125,130),d=alea(21,95)*(alea()<.5?-1:1),x=riv(z)+d;if(haut(x,z)<26)sapin(x,z,alea(.8,1.7),nu(vert,.25))}
-  // le village : une maison sous chaque balise, d'autres autour, et l'église
-  for(const[z,d,c]of POTES){const x=riv(z)+d;maison(x,z,1.05,nu(c==2?tuile:ardoise,.2));pins.push([x,haut(x,z)+6.4,z,c])}
-  for(let i=0;i<16;i++){const z=alea(-70,30),d=alea(11,19)*(i%2?1:-1);if(POTES.some(q=>Math.abs(q[0]-z)<5&&q[1]*d>0)||Math.abs(z-PONT)<6)continue;maison(riv(z)+d,z,alea(.75,1),nu(i%3?ardoise:tuile,.25))}
-  {const z=-44,x=riv(z)+17,y=haut(x,z)-.6;boite(x,y,z,4,4.5,7,mur);quad([x-2.4,y+4.5,z+3.8],[x+2.4,y+4.5,z+3.8],[x,y+7,z+3.8],[x,y+7,z-3.8],ardoise);tri([x-2.4,y+4.5,z+3.8],[x+2.4,y+4.5,z+3.8],[x,y+7,z+3.8],mur);
-   quad([x-2.4,y+4.5,z+3.8],[x-2.4,y+4.5,z-3.8],[x,y+7,z-3.8],[x,y+7,z+3.8],ardoise);quad([x+2.4,y+4.5,z+3.8],[x+2.4,y+4.5,z-3.8],[x,y+7,z-3.8],[x,y+7,z+3.8],ardoise);
-   boite(x,y,z+4.6,2.6,9.5,2.6,mur);boite(x,y+7.2,z+5.95,.8,1.2,.12,feu,1);cone(x,y+9.5,z+4.6,2.1,0,5,4,ardoise)}
-  pont(PONT,hex("#a39a8c"));
-  sol=envoyer(sol);T=[];const L=(i,j)=>[-150+i*4,-.3,-150+j*4];for(let j=0;j<85;j++)for(let i=0;i<75;i++){if(Math.abs(-148+i*4-riv(-148+j*4))>18)continue;tri(L(i,j),L(i+1,j),L(i+1,j+1),eau);tri(L(i,j),L(i+1,j+1),L(i,j+1),eau)}mer=envoyer(mer)}
- // --- matrices ---
- const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[i*4+j]+=b[i*4+k]*a[k*4+j];return o};
- const mat=(x,y,z,s=1,ry=0,rz=0,mx=1)=>{const c=Math.cos(ry),d=Math.sin(ry),e=Math.cos(rz),f=Math.sin(rz);return new Float32Array([c*e*s*mx,f*s*mx,-d*e*s*mx,0,-c*f*s,e*s,d*f*s,0,d*s,0,c*s,0,x,y,z,1])};
- const nor=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},croix=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
- // --- caméra : pose = [z, hauteur, hauteur du regard, nuit] ---
- const HAUT=[170,74,46,0],VALLEE=[47,8,13,0],SITE=[30,11,13,1],ARCHE=[PONT+1,3.2,4,.45],SORTIE=[62,5,9,1];
- let de=SITE,vers=SITE,t0=performance.now(),duree=1,pose=[...SITE],allure=0,sx=0,sy=0,mx=0,my=0,hCv=innerHeight;
- const partir=(a,b,ms,al=0)=>{allure=al;de=[...a];vers=b;duree=RM?1:ms;t0=performance.now()};
- addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
- // Pendant l'ouverture : tout l'écran. Ensuite : jusqu'en bas du premier bloc de la page.
- function taille(){const d=Math.min(devicePixelRatio||1,1.5),h=document.querySelector(".hero"),l=document.documentElement.clientWidth;
-  hCv=Math.max(innerHeight,B.classList.contains("intro")||!h?0:Math.ceil(h.getBoundingClientRect().bottom+scrollY));
-  cv.style.height=hCv+"px";const W=Math.round(l*d),Hh=Math.round(hCv*d);if(cv.width!=W||cv.height!=Hh){cv.width=W;cv.height=Hh;dessiner(performance.now())}}
- addEventListener("resize",taille);addEventListener("load",taille);
- addEventListener("DOMContentLoaded",()=>{taille();const h=document.querySelector(".hero");if(h&&window.ResizeObserver)new ResizeObserver(taille).observe(h)});
- gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);batir();
- function dessiner(now){const t=RM?0:now/1000,k=borne((now-t0)/duree),e=allure==1?k*k*(.35+.65*k):allure==2?1-Math.pow(1-k,3):k*k*k*(k*(k*6-15)+10),elan=RM?0:allure==1?k*k:allure==2?Math.pow(1-k,3):0;
-  pose=de.map((v,i)=>mix(v,vers[i],i==1&&de[1]>40?1-Math.pow(1-e,1.5):e));sx+=(mx-sx)*.04;sy+=(my-sy)*.04;const bouge=RM?0:1;
-  const z=pose[0],o=[riv(z)+(sx*5*(1-elan)+Math.sin(t*.25)*.8)*bouge,pose[1]+(-sy*2+Math.sin(t*.4)*.3)*bouge,z],but=[riv(z-55)*.6+sx*3*bouge,pose[2],z-60];
-  const F=nor(but.map((v,i)=>v-o[i])),R=nor(croix(F,[Math.sin(e*Math.PI)*.08*bouge,1,0])),U=croix(R,F),asp=cv.width/cv.height,ty=(asp<1?.75:.52)*(1+elan*.55),tx=ty*asp;
-  const vue=new Float32Array([R[0],U[0],-F[0],0,R[1],U[1],-F[1],0,R[2],U[2],-F[2],0,-dot(R,o),-dot(U,o),dot(F,o),1]),n=.4,f=500;
-  const V=mul(new Float32Array([1/tx,0,0,0,0,1/ty,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]),vue);
-  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
-  gl.useProgram(A.p);gl.uniformMatrix4fv(A.u("V"),false,V);gl.uniform3fv(A.u("oeil"),o);gl.uniform1f(A.u("t"),t);gl.uniform1f(A.u("n"),pose[3]);gl.uniform3fv(A.u("fj"),hex(jour[0]));gl.uniform3fv(A.u("fn"),hex(nuit[0]));
-  const dessine=(m,M,eau=0)=>{gl.uniform1f(A.u("eau"),eau);gl.uniformMatrix4fv(A.u("M"),false,M);gl.bindVertexArray(m.vao);gl.drawArrays(gl.TRIANGLES,0,m.n)};
-  dessine(sol,mat(0,0,0));dessine(mer,mat(0,0,0),1);dessine(nuages,mat(Math.sin(t*.05)*5,0,0));
-  pins.forEach((q,i)=>dessine(balises[q[3]],mat(q[0],q[1]+Math.sin(t*(q[3]==2?3.2:1.3)+i*1.9)*(q[3]==2?.7:.45),q[2],1.25,t*.5+i)));
-  for(let i=0;i<9;i++){const a=t*.12+i*.16,x=Math.sin(a)*32+i%3*2,y=22+Math.sin(t*.5+i)*1.5+i%4,zz=-12+Math.cos(a)*26,b=Math.sin(t*6+i*1.7)*.55;dessine(aile,mat(x,y,zz,1,a+1.57,b));dessine(aile,mat(x,y,zz,1,a+1.57,-b,-1))}
-  gl.useProgram(C.p);gl.uniform3fv(C.u("R"),R);gl.uniform3fv(C.u("U"),U);gl.uniform3fv(C.u("F"),F);gl.uniform2f(C.u("ech"),tx,ty);gl.uniform1f(C.u("n"),pose[3]);gl.uniform1f(C.u("t"),t);gl.uniform3fv(C.u("B"),jour.flatMap(hex));gl.uniform3fv(C.u("Z"),nuit.flatMap(hex));gl.bindVertexArray(plein.vao);gl.drawArrays(gl.TRIANGLES,0,3)}
- // On ne dessine pas quand le décor n'est plus à l'écran (page descendue ou onglet caché)
- function image(now){requestAnimationFrame(image);if(document.hidden||scrollY>hCv)return;dessiner(now)}
- taille();requestAnimationFrame(image);
- return{taille,entrer(){partir(pose,ARCHE,2300,1)},sortir(){partir(SORTIE,SITE,2600,2)},debut(){partir(HAUT,VALLEE,7500)}};
- }
-})();
-</script>
-
-<div id="prog"></div>
-<div id="cur" aria-hidden="true"><i></i></div>
 
 <header id="hd"><div class="wrap bar">
  <a class="logo" href="#top">Novixia</a>
- <nav class="nav" id="nav">
-  <a href="#service">Comment ça marche</a><a href="#telecharger">Télécharger</a><a href="#balizo">Packs</a><a href="#bqBalizo">Boutique</a><a href="#secours">Secours</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+ <nav class="nav">
+  <a href="#entreprise">L'entreprise</a><a href="#projets">Projets</a><a href="#contact">Contact</a>
  </nav>
- <div class="acts">
-  <button class="menub" id="menub" aria-controls="nav">Menu</button>
-  <div class="acc" id="acc">
-   <button type="button" class="accb" id="accIn" aria-haspopup="true" aria-expanded="false"><span class="tx">Connexion</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span></button>
-   <button type="button" class="accb" id="accOn" hidden aria-haspopup="true" aria-expanded="false"><span class="av bz" id="accAv"></span><span class="ps" id="accPs"></span></button>
-   <!-- Petite fenêtre de connexion (compte de l'appli Balizo) -->
-   <form class="accm bz" id="accF" hidden novalidate>
-    <small>Compte Balizo</small><b>Connexion</b>
-    <label>E-mail<input id="accE" type="email" autocomplete="username" maxlength="120"></label>
-    <label>Mot de passe<input id="accP" type="password" autocomplete="current-password" maxlength="100"></label>
-    <p class="accerr" id="accErr" role="status" hidden></p>
-    <button class="btn" id="accGo">Se connecter</button>
-    <p class="accnote">Le même e-mail et le même mot de passe que dans l'appli.</p>
-   </form>
-   <!-- Si le compte a l'appli d'authentification : le code à 6 chiffres est demandé juste après le mot de passe -->
-   <form class="accm bz" id="accT" hidden novalidate>
-    <small>Compte Balizo</small><b>Code de l'appli</b>
-    <p class="accnote">Ton compte est protégé par une appli d'authentification. Ouvre-la et écris le code à 6 chiffres de Balizo.</p>
-    <label>Code à 6 chiffres<input id="accTCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false"></label>
-    <p class="accerr" id="accTErr" role="status" hidden></p>
-    <button class="btn" id="accTGo">Valider</button>
-    <button type="button" id="accTAutre" hidden>Utiliser plutôt ma clé</button>
-    <button type="button" id="accTPerdu">J'ai perdu mon téléphone</button>
-    <button type="button" id="accTNon">Annuler</button>
-   </form>
-   <!-- Si le compte a une clé de sécurité : elle est demandée juste après le mot de passe -->
-   <div class="accm bz" id="accK" hidden>
-    <small>Compte Balizo</small><b>Clé de sécurité</b>
-    <p class="accnote">Ton compte demande aussi ta clé. Branche-la (ou tiens-la contre le téléphone), appuie sur le bouton, puis touche-la quand elle clignote.</p>
-    <p class="accerr" id="accKErr" role="status" hidden></p>
-    <button type="button" class="btn" id="accKGo">Toucher ma clé</button>
-    <form id="accKSec" hidden novalidate><label>Un code de secours<input id="accKCode" maxlength="24" autocomplete="off" spellcheck="false"></label><button class="btn">Valider le code</button></form>
-    <button type="button" id="accKAutre" hidden>Utiliser plutôt mon code</button>
-    <button type="button" id="accKPerdu">J'ai perdu ma clé</button>
-    <button type="button" id="accKNon">Annuler</button>
-   </div>
-   <div class="accm bz" id="accM" hidden>
-    <small>Compte Balizo</small><b id="accNom"></b>
-    <button type="button" id="accCpt">Mon compte</button>
-    <a href="#balizo" id="accPk">Mes packs de pièces</a>
-    <button type="button" id="accOut">Se déconnecter</button>
-   </div>
-  </div>
- </div>
 </div></header>
 
 <main>
  <div class="wrap">
   <div class="hero">
    <div>
-    <span class="lab fade">Novixia présente Balizo · Grône, Valais</span>
-    <h1><span class="ln"><span>Tes potes</span></span><span class="ln"><span>sur la carte.</span></span><span class="ln"><span>Un bouton <em>d'aide</em>.</span></span></h1>
-    <p class="fade">Balizo te montre où sont tes potes, seulement ceux que tu as acceptés. Si ça ne va pas, un bouton les prévient tout de suite, avec ta position.</p>
-    <div class="cta fade"><a href="#telecharger" class="btn">Télécharger l'appli</a><a href="#service" class="tlink">Comment ça marche</a></div>
-   </div>
-   <div class="vit fade">
-    <div class="case bzcase" aria-hidden="true"><svg class="bzgros" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="heroLF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="heroLC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="heroLM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#heroLF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#heroLC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#heroLM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg><span class="cap lab">Balizo · par Novixia</span></div>
+    <span class="lab">Grône, Valais, Suisse</span>
+    <h1>Novixia fait des applis, des logiciels et des <em>sites</em>.</h1>
+    <p>Une entreprise de création informatique en Valais. Son premier projet s'appelle Balizo : une appli gratuite pour voir ses potes sur la carte.</p>
+    <div class="cta"><a href="#projets" class="btn">Voir les projets</a><a href="#entreprise" class="lien">Qui est Novixia</a></div>
    </div>
   </div>
 
-  <dl class="facts">
-   <div><dt class="lab">Prix</dt><dd>Gratuit, sans publicité</dd></div>
-   <div><dt class="lab">Ta position</dt><dd>Vue seulement par les potes que tu acceptes</dd></div>
-   <div><dt class="lab">Les secours</dt><dd>Balizo ne les remplace pas</dd></div>
-  </dl>
-
-  <section id="service">
-   <div class="head"><div><span class="num">01</span><h2><span>Comment ça marche</span></h2></div></div>
-   <ol class="steps">
-    <li><span class="rn">1</span><h3>Ajoute tes potes</h3><p>Chacun a un code ami. Ton pote te demande avec ton code, tu acceptes, et vous vous voyez sur la carte.</p></li>
-    <li><span class="rn">2</span><h3>Vois-les sur la carte</h3><p>Tu passes en « Caché » quand tu veux, ou tu te caches d'un seul pote. C'est toi qui choisis.</p></li>
-    <li><span class="rn">3</span><h3>Écris-leur</h3><p>Messages, photos et vocaux entre potes ou en groupe. Avec « Je rentre », tes potes voient ton trajet et sont prévenus si tu ne confirmes pas ton arrivée.</p></li>
-   </ol>
-  </section>
-
-  <!-- Télécharger : lit version.json et version-pc.json du casier « appli » du serveur. Une nouvelle version
-       envoyée avec « Envoyer la mise a jour.bat » apparaît ici toute seule, rien à changer dans cette page. -->
-  <section id="telecharger" class="split">
-   <div class="head"><span class="num">02</span><h2><span>Télécharger Balizo</span></h2></div>
-   <div>
-    <div class="dl">
-     <div class="dlx">
-      <div><span class="lab">Android</span><h3>Balizo pour téléphone</h3><p class="dlv" id="dlAv">Je regarde la dernière version…</p></div>
-      <a class="btn" id="dlAb" href="#telecharger" hidden>Télécharger</a>
-      <ol><li>Ouvre le fichier téléchargé.</li><li>Si le téléphone demande, autorise ton navigateur à installer des applis.</li><li>Ensuite, Balizo se met à jour tout seul.</li></ol>
-     </div>
-     <div class="dlx" id="dlP" hidden>
-      <div><span class="lab">Windows</span><h3>Balizo pour PC</h3><p class="dlv" id="dlPv"></p></div>
-      <a class="btn" id="dlPb" href="#telecharger">Télécharger</a>
-      <ol><li>Décompresse le zip (clic droit, puis « Extraire tout »).</li><li>Ouvre « SOS Potes.exe » dans le dossier. Si Windows affiche un avertissement, clique sur « Informations complémentaires », puis « Exécuter quand même ».</li><li>Le PC voit tes potes et les alertes, il n'envoie jamais ta position.</li></ol>
-     </div>
+  <section id="entreprise">
+   <div class="tete"><span class="num">01</span><h2>L'entreprise</h2></div>
+   <div class="ent">
+    <div class="monte">
+     <p>Novixia est une entreprise de création informatique installée à Grône, en Valais.</p>
+     <p>Tout est fait sur place : l'idée, le dessin des écrans, le code et ce site. Chaque projet a sa page ici, avec ce qu'il fait, comment l'avoir et ses conditions écrites en clair.</p>
+     <p>Une question ou une idée de projet ? Écris à l'adresse en bas de page, la réponse vient de la personne qui fait le travail.</p>
     </div>
-    <p class="dlnon">Pas encore sur iPhone.</p>
+    <dl class="faits monte">
+     <div><dt>Lieu</dt><dd>3979 Grône, Valais, Suisse</dd></div>
+     <div><dt>Responsable</dt><dd>Maxance Agué</dd></div>
+     <div><dt>Métier</dt><dd>Applis, logiciels, sites</dd></div>
+     <div><dt>Premier projet</dt><dd><a class="lien" href="balizo.html" data-projet>Balizo</a></dd></div>
+     <div><dt>E-mail</dt><dd><a class="lien" href="mailto:contact@novixia.ch">contact@novixia.ch</a></dd></div>
+    </dl>
+   </div>
+   <div class="fait3 monte">
+    <div><h3>Applis</h3><p>Pour téléphone Android, comme Balizo.</p></div>
+    <div><h3>Logiciels</h3><p>Pour PC Windows, comme la version PC de Balizo.</p></div>
+    <div><h3>Sites</h3><p>Comme celui-ci et la page de Balizo.</p></div>
    </div>
   </section>
 
-  <!-- Packs de pièces pour l'appli Balizo : on se connecte avec son compte de l'appli, on prend un pack, les pièces arrivent dans l'appli -->
-  <section id="balizo" class="bz">
-   <div class="head"><div class="bzt"><svg class="bzlogo" viewBox="0 0 512 512" role="img" aria-label="Logo Balizo"><defs><linearGradient id="bzF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="bzC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="bzM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#bzF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#bzC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#bzM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg><div><span class="num">Appli Balizo</span><h2><span>Packs et boutique</span></h2></div></div><p class="pkqui" id="pkQui"></p></div>
-   <p class="pkintro">Connecte-toi avec ton compte Balizo et prends un pack. À la prochaine ouverture de l'appli, les pièces arrivent toutes seules. Les packs sont gratuits pour l'instant.</p>
-   <div class="grid" id="pkGrid"></div>
-   <p class="pkerr" id="pkErr" role="status" hidden></p>
-   <div class="bq" id="bqBalizo">
-    <div class="bqtop"><div><span class="lab">Boutique de l'appli</span><h3>Dépense tes pièces</h3></div><div class="bqporte" id="bqPorte" hidden><b id="bqN">0</b>pièces</div></div>
-    <p class="bqinfo" id="bqInfo" role="status"></p>
-    <div id="bqListe"></div>
+  <section id="projets">
+   <div class="tete"><span class="num">02</span><h2>Les projets</h2></div>
+   <a class="projet monte" href="balizo.html" data-projet>
+    <div class="pimg"><svg class="plogo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="nvLF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D8C4"/><stop offset="1" stop-color="#1668D8"/></linearGradient><linearGradient id="nvLC" x1="0" y1="170" x2="0" y2="286" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FD0C0"/><stop offset="1" stop-color="#1877D6"/></linearGradient><linearGradient id="nvLM" x1="0" y1="145" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A5C"/><stop offset="1" stop-color="#E62E52"/></linearGradient></defs><rect width="512" height="512" rx="123" fill="url(#nvLF)"/><g transform="translate(30 30) scale(.88)"><path fill="#fff" d="M60,226 a196,136 0 1 0 392,0 a196,136 0 1 0 -392,0 Z M286,340 L384,446 L372,316 Z"/><path fill="url(#nvLC)" d="M122,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M104,286 a44,44 0 0 1 88,0 Z M338,196 a26,26 0 1 0 52,0 a26,26 0 1 0 -52,0 Z M320,286 a44,44 0 0 1 88,0 Z"/><path fill="url(#nvLM)" d="M225,176 a31,31 0 1 0 62,0 a31,31 0 1 0 -62,0 Z M204,292 a52,52 0 0 1 104,0 Z"/></g></svg></div>
+    <div class="ptxt">
+     <span class="lab">Appli · Android et Windows</span>
+     <h3>Balizo</h3>
+     <p>Tes potes sur la carte, seulement ceux que tu as acceptés. Tu leur écris, tu joues avec eux et tu les préviens quand tu rentres.</p>
+     <ul><li>Gratuit, sans publicité</li><li>Ta position vue seulement par les potes que tu acceptes</li><li>Pas un service d'urgence : en cas de danger, on appelle les secours</li></ul>
+     <span class="btn">Ouvrir la page Balizo</span>
+    </div>
+   </a>
+   <div class="suite monte">
+    <div><h3>D'autres projets sont en préparation</h3><p>Ils auront leur page ici quand ils seront prêts à être téléchargés.</p></div>
+    <a class="lien" href="#contact">Proposer un projet</a>
+   </div>
+  </section>
+
+  <section id="contact">
+   <div class="tete"><span class="num">03</span><h2>Contact</h2></div>
+   <div class="contact monte">
+    <div>
+     <p>Pour une question sur Novixia ou un projet à faire, écris à cette adresse.</p>
+     <a class="mail" href="mailto:contact@novixia.ch">contact@novixia.ch</a>
+    </div>
+    <div>
+     <p>Pour une question sur l'appli Balizo (compte, pièces, téléchargement), le formulaire est sur sa page.</p>
+     <a class="lien" href="balizo.html#contact">Écrire depuis la page Balizo</a>
+    </div>
    </div>
   </section>
  </div>
-
- <div class="tick" aria-hidden="true"><div id="tick"></div></div>
-
- <div class="wrap">
-  <section id="secours" class="split">
-   <div class="head"><span class="num">03</span><h2><span>Pas un service d'urgence</span></h2></div>
-   <div class="about">
-    <p>Balizo sert à voir tes potes et à leur écrire. Il ne prévient ni la police ni l'ambulance. En cas de danger, appelle le 117 (police), le 144 (ambulance), le 118 (pompiers) ou le 112.</p>
-    <p>Balizo n'a pas de bouton d'alerte. Une position ou une notification peut arriver en retard ou pas du tout : téléphone éteint, batterie vide, pas de réseau. Ne compte jamais seulement sur Balizo. Tout est expliqué dans les <a href="sos-potes/legal.html#conditions">conditions d'utilisation</a>.</p>
-   </div>
-  </section>
-
-  <section id="faq" class="split">
-   <div class="head"><span class="num">04</span><h2><span>Questions fréquentes</span></h2></div>
-   <div id="qs">
-    <div class="q"><button aria-expanded="false">Est-ce que Balizo appelle les secours ?<i></i></button><div class="a"><div><p>Non. Balizo n'a pas de bouton d'alerte et n'appelle personne. En cas de danger, appelle toi-même le 117, le 118, le 144 ou le 112. Le menu d'aide de l'appli te donne ces numéros, avec un bouton pour appeler.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Qui voit ma position ?<i></i></button><div class="a"><div><p>Seulement les potes que tu as acceptés. Une personne qui a juste ton code ami ne voit rien tant que tu n'as pas accepté sa demande.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Comment cacher ma position ?<i></i></button><div class="a"><div><p>Touche « Visible » en haut de la carte : il passe à « Caché » et l'appli arrête d'envoyer ta position. Pour un seul pote, touche « Cacher » sous son nom dans la page des potes. Tu peux aussi enlever un pote.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Où est passé le bouton « J'ai besoin d'aide » ?<i></i></button><div class="a"><div><p>Il a été enlevé dans la version 7.6, avec la sirène et les alarmes SOS entre potes. En cas de danger, appelle les secours. Le menu d'aide de l'appli garde le bouton pour appeler et la liste des numéros d'urgence.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Mon pote n'a pas reçu la notification. Pourquoi ?<i></i></button><div class="a"><div><p>Souvent parce qu'Android endort l'appli pour la batterie, ou que les notifications sont coupées. Va dans Potes, puis Paramètres et Notifications : chaque ligne te dit si le réglage est bon.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">C'est vraiment gratuit ?<i></i></button><div class="a"><div><p>Oui, l'appli, l'abonnement Pro et les pièces. Il n'y a pas de publicité et tes données ne sont pas vendues.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">À quoi servent les pièces ?<i></i></button><div class="a"><div><p>Tu en gagnes avec les quêtes du jour dans l'appli, et tu peux prendre des packs gratuits sur cette page. Tu les dépenses dans la boutique plus haut : couleurs, fonds, écritures et styles de perso. Ce que tu achètes arrive dans l'appli à sa prochaine ouverture.</p></div></div></div>
-    <div class="q"><button aria-expanded="false">Comment supprimer mon compte ?<i></i></button><div class="a"><div><p>Écris-nous depuis l'adresse e-mail de ton compte, avec le formulaire plus bas ou par e-mail. Tout est effacé du serveur.</p></div></div></div>
-   </div>
-  </section>
- </div>
-
- <section id="contact" class="contact"><div class="wrap cgrid">
-  <div>
-   <span class="lab">Contact</span>
-   <div class="head plain"><h2><span>Une question ? Écris-nous.</span></h2></div>
-   <p>Une question sur l'appli, ton compte, tes pièces ou un souci ? Une vraie personne te répond.</p>
-   <p class="or">Ou directement par e-mail :</p>
-   <a class="mail" id="mail" href="#"></a>
-  </div>
-  <div>
-   <!-- Le formulaire envoie le message à la fonction Supabase « contact », qui l'envoie à la boîte e-mail -->
-   <form id="cf" novalidate>
-    <div class="fld"><label for="cfN">Ton nom</label><input id="cfN" name="nom" maxlength="80" autocomplete="name" required></div>
-    <div class="fld"><label for="cfE">Ton e-mail</label><input id="cfE" name="email" type="email" maxlength="120" autocomplete="email" required></div>
-    <div class="fld"><label for="cfM">Ton message</label><textarea id="cfM" name="message" rows="5" maxlength="5000" required></textarea></div>
-    <div class="hp" aria-hidden="true"><label for="cfH">Laisse cette case vide</label><input id="cfH" name="site" tabindex="-1" autocomplete="off"></div>
-    <div class="cfrow"><button class="btn" id="cfB">Envoyer le message</button><p id="cfS" role="status"></p></div>
-   </form>
-   <div class="sent" id="cfOk" hidden><i></i><h3>Message envoyé.</h3><p id="cfOkT"></p><button type="button" class="lk" id="cfNew">Écrire un autre message</button></div>
-  </div>
- </div></section>
 </main>
 
 <footer><div class="wrap">
- <div class="fgrid">
-  <div><a class="logo" href="#top">Novixia</a><p style="margin-top:12px">Studio de création informatique.<br>Créateur de l'appli Balizo.<br>Grône, Valais, Suisse.</p></div>
-  <div><h4>Balizo</h4><ul><li><a href="#service">Comment ça marche</a></li><li><a href="#telecharger">Télécharger</a></li><li><a href="#balizo">Packs de pièces</a></li><li><a href="#bqBalizo">Boutique de l'appli</a></li><li><a href="#secours">Pas un service d'urgence</a></li></ul></div>
-  <div><h4>Aide</h4><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="#contact">Contact</a></li><li><a href="sos-potes/legal.html#faq">Toutes les questions</a></li></ul></div>
-  <div><h4>Légal</h4><ul><li><a href="legal.html#conditions-site">Conditions du site</a></li><li><a href="legal.html#conditions">Conditions de Balizo</a></li><li><a href="sos-potes/legal.html#confidentialite">Confidentialité de l'appli</a></li><li><a href="legal.html#mentions">Mentions légales</a></li><li><a href="legal.html#cookies">Cookies</a></li></ul></div>
+ <div class="pied">
+  <div><a class="logo" href="#top" style="color:var(--ink)">Novixia</a><p style="margin-top:12px">Entreprise de création informatique.<br>Grône, Valais, Suisse.</p></div>
+  <div><h4>Projets</h4><ul><li><a href="balizo.html" data-projet>Balizo</a></li><li><a href="balizo.html#telecharger">Télécharger Balizo</a></li></ul></div>
+  <div><h4>Légal</h4><ul><li><a href="legal.html#conditions-site">Conditions du site</a></li><li><a href="legal.html#mentions">Mentions légales</a></li><li><a href="legal.html#cookies">Cookies</a></li></ul></div>
  </div>
- <div class="big" aria-hidden="true">Novixia</div>
- <p>© 2026 Novixia. Tous droits réservés. <a href="#top" class="revoir" id="revoir" hidden>Revoir l'ouverture</a></p>
+ <p>© 2026 Novixia. Tous droits réservés.<a href="#top" id="revoir" hidden>Revoir l'ouverture</a></p>
 </div></footer>
 
-<!-- Fond sombre derrière les panneaux -->
-<div class="shade" id="shade"></div>
-
-<div id="toast" role="status"><span id="toastT"></span></div>
-
-<!-- Mon compte (compte de l'appli Balizo) : pseudo, e-mail, mot de passe, clé, déconnexion partout. Version 6.1 : chaque changement se confirme (clé ou mot de passe) -->
-<div class="win panel bz" id="cpt" role="dialog" aria-modal="true" aria-label="Mon compte">
- <div class="stop"><div><span class="lab">Compte Balizo</span><h3>Mon compte</h3></div><button class="x" data-close>Fermer</button></div>
- <div class="sbody">
-  <h4>Pseudo</h4>
-  <p class="cpnote">Le nom que tes potes voient dans l'appli.</p>
-  <div class="inl"><input id="cpPs" maxlength="20" autocomplete="nickname" aria-label="Pseudo"><button type="button" class="add" id="cpPsOk">Enregistrer</button></div>
-  <p class="cpmsg" id="cpPsMsg" role="status"></p>
-  <h4>E-mail</h4>
-  <p class="cpval" id="cpMail"></p>
-  <p class="cpatt" id="cpMailAtt" hidden></p>
-  <form id="cpEm" novalidate>
-   <label>Nouvel e-mail<input type="email" id="cpE1" autocomplete="email" maxlength="120"></label>
-   <div class="inl"><button class="btn" id="cpEOk">Changer l'e-mail</button></div>
-   <p class="cpmsg" id="cpEMsg" role="status"></p>
-  </form>
-  <h4>Mot de passe</h4>
-  <form id="cpMdp" novalidate>
-   <label>Nouveau mot de passe<input type="password" id="cpM1" autocomplete="new-password" maxlength="100"></label>
-   <label>Encore une fois le nouveau<input type="password" id="cpM2" autocomplete="new-password" maxlength="100"></label>
-   <div class="inl"><button class="btn" id="cpMOk">Changer le mot de passe</button></div>
-   <p class="cpmsg" id="cpMMsg" role="status"></p>
-  </form>
-  <h4>Clé de sécurité</h4>
-  <p class="cpval" id="cpCle"></p>
-  <!-- Chaque changement se confirme : la clé si le compte en a une, sinon le mot de passe actuel. Cette boîte se pose sous le changement en cours. -->
-  <div class="cpconf" id="cpConf" hidden role="group" aria-labelledby="cpConfT">
-   <p class="cpval" id="cpConfT"></p>
-   <form id="cpConfP" novalidate>
-    <label>Mot de passe actuel<input type="password" id="cpConfM" autocomplete="current-password" maxlength="100"></label>
-    <div class="inl"><button class="btn" id="cpConfOk">Confirmer</button><button type="button" class="lk" data-annule>Annuler</button></div>
-   </form>
-   <div class="inl" id="cpConfC"><button type="button" class="btn" id="cpConfK">Toucher ma clé</button><button type="button" class="lk" data-annule>Annuler</button></div>
-   <p class="cpmsg" id="cpConfMsg" role="status"></p>
-  </div>
-  <h4>Lieux à prévenir</h4>
-  <p class="cpnote">Les lieux gardés dans ton compte. Pour en ajouter un, va sur place avec l'appli Balizo (Potes, Réglages, Lieux à prévenir).</p>
-  <ul class="cplx" id="cpLieux"></ul>
-  <p class="cpmsg" id="cpLieuxMsg" role="status"></p>
-  <h4>Appareils connectés</h4>
-  <p class="cpnote">Si tu as perdu un téléphone ou oublié de te déconnecter quelque part.</p>
-  <div class="inl"><button type="button" class="lk" id="cpTout">Se déconnecter partout</button></div>
-  <p class="cpmsg" id="cpToutMsg" role="status"></p>
- </div>
-</div>
-
 <script>
-const $=id=>document.getElementById(id);
-// ===== À CHANGER ICI : l'adresse qui reçoit les commandes =====
-const SHOP_EMAIL="contact@novixia.ch";
-$("mail").textContent=SHOP_EMAIL;$("mail").href="mailto:"+SHOP_EMAIL;
+(function(){
+ var B=document.body,$=function(id){return document.getElementById(id)};
+ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ===== Formulaire de contact =====
-// Adresse de ta fonction Supabase « contact » (voir GUIDE-CONTACT.txt). À changer si tu changes de projet Supabase.
-const CONTACT_URL="https://hpebvqylxynjovzzaxke.supabase.co/functions/v1/contact";
-$("cf").addEventListener("submit",async e=>{e.preventDefault();
- const f=e.target.elements,st=$("cfS"),b=$("cfB"),nom=f.nom.value.trim(),email=f.email.value.trim(),message=f.message.value.trim();
- const err=!nom?"Écris ton nom.":!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)?"Ton adresse e-mail n'a pas l'air juste.":message.length<10?"Ton message est trop court.":"";
- if(err){st.textContent=err;st.className="bad";return}
- b.disabled=true;b.textContent="Envoi en cours";st.textContent="";st.className="";
- let raison="",ok=false;
- try{const r=await fetch(CONTACT_URL,{method:"POST",body:JSON.stringify({nom,email,message,site:f.site.value})});
-  const d=await r.json().catch(()=>({}));ok=r.ok&&d.ok===true;if(!ok&&typeof d.erreur=="string")raison=d.erreur}catch(x){}
- b.disabled=false;b.textContent="Envoyer le message";
- if(ok){$("cf").reset();$("cf").hidden=true;$("cfOkT").textContent=`Merci ${nom}. On te répond par e-mail à ${email}.`;$("cfOk").hidden=false;return}
- // Si l'envoi rate, on propose d'écrire directement par e-mail (le message est déjà recopié)
- const a=document.createElement("a");a.textContent=SHOP_EMAIL;
- a.href="mailto:"+SHOP_EMAIL+"?subject="+encodeURIComponent("Message de "+nom)+"&body="+encodeURIComponent(message);
- st.className="bad";st.textContent=(raison||"L'envoi n'a pas marché.")+" Tu peux aussi nous écrire à ";st.append(a,".")});
-$("cfNew").addEventListener("click",()=>{$("cfOk").hidden=true;$("cf").hidden=false;$("cfS").textContent="";$("cfN").focus()});
+ // ===== Le couloir (canvas 2D, sans bibliothèque) =====
+ // Des cadres posés l'un derrière l'autre. La caméra avance : chaque cadre grandit puis passe autour de nous.
+ var cv=$("couloir"),g=cv.getContext&&cv.getContext("2d"),L=0,H=0,net=1;
+ var PAS=1.25,NB=44;            // écart entre deux cadres, nombre de cadres dessinés
+ var milieu=.5,cam=0,vit=.55,vitCible=.55,champ=1,champCible=1,tempsAvant=0,actif=true;
+ // Couleurs pleines : chaque cadre a une seule couleur, plus sombre quand il est loin
+ var FOND=[11,12,16],TRAIT=[85,102,247],CLAIR=[151,162,255];
+ function teinte(c,t){return "rgb("+Math.round(FOND[0]+(c[0]-FOND[0])*t)+","+Math.round(FOND[1]+(c[1]-FOND[1])*t)+","+Math.round(FOND[2]+(c[2]-FOND[2])*t)+")"}
+ function taille(){if(!g)return;net=Math.min(devicePixelRatio||1,1.5);L=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(L*net);cv.height=Math.round(H*net)}
+ // Le couloir tourne doucement : son centre se déplace selon la profondeur
+ function centre(z){return [Math.sin(z*.07)*.8+Math.sin(z*.031+1)*.5,Math.cos(z*.053)*.3]}
+ function dessiner(){
+  g.setTransform(net,0,0,net,0,0);g.fillStyle=teinte(FOND,0);g.fillRect(0,0,L,H);
+  var f=Math.min(L,H)*.62/champ,ici=centre(cam),premier=Math.floor(cam/PAS);
+  for(var i=NB;i>=0;i--){
+   var n=premier+i,z=n*PAS-cam;if(z<.12)continue;
+   var k=f/z,c=centre(n*PAS),x=L*milieu+(c[0]-ici[0])*k,y=H/2+(c[1]-ici[1])*k;
+   var prox=Math.max(0,1-z/(NB*PAS)),t=.12+.88*Math.pow(prox,1.4);if(z<1)t*=z;
+   var demiL=1.75*k,demiH=1.05*k;
+   // Un cadre sur quatre est plus clair et plus épais : ça donne le rythme
+   var fort=n%4==0;
+   g.lineWidth=Math.max(1,(fort?.022:.009)*k);
+   g.strokeStyle=teinte(fort?CLAIR:TRAIT,fort?t:t*.75);
+   g.strokeRect(x-demiL,y-demiH,demiL*2,demiH*2);
+   // Petits carreaux pleins sur les murs, un côté puis l'autre
+   if(n%2==0){var cote=n%4==0?-1:1,cw=.34*k,ch=.46*k;
+    g.fillStyle=teinte(n%6==0?CLAIR:TRAIT,t*.55);
+    g.fillRect(x+cote*demiL*.72-cw/2,y-ch/2+Math.sin(n*1.7)*demiH*.4,cw,ch)}
+  }
+ }
+ function tour(t){
+  requestAnimationFrame(tour);
+  var dt=Math.min(.05,(t-tempsAvant)/1000||0);tempsAvant=t;
+  if(!actif)return;
+  var a=Math.min(1,dt*2.6);vit+=(vitCible-vit)*a;champ+=(champCible-champ)*a;
+  // Sur le site, le fond du couloir se place à droite du panneau de texte
+  milieu+=((B.classList.contains("intro")||L<900?.5:.74)-milieu)*Math.min(1,dt*1.6);
+  cam+=vit*dt;dessiner();
+ }
+ function voirCouloir(){actif=B.classList.contains("intro")||scrollY<innerHeight}
 
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ // ===== Ouverture =====
+ var minuteur;
+ function fin(){B.classList.remove("intro","sort","pret");taille();voirCouloir()}
+ function ouvrir(){clearTimeout(minuteur);scrollTo({top:0,behavior:"instant"});B.classList.remove("pret","sort");B.classList.add("intro");
+  taille();actif=true;vit=3.2;vitCible=.55;champ=1;champCible=1;
+  // Les lettres arrivent l'une après l'autre
+  var l=document.querySelectorAll("#intro .nom span");for(var i=0;i<l.length;i++)l[i].style.transitionDelay=(i*.09)+"s";
+  minuteur=setTimeout(function(){B.classList.add("pret")},500)}
+ function entrer(){if(!B.classList.contains("intro")||B.classList.contains("sort"))return;clearTimeout(minuteur);
+  var l=document.querySelectorAll("#intro .nom span");for(var i=0;i<l.length;i++)l[i].style.transitionDelay="0s";
+  B.classList.add("pret","sort");vitCible=26;champCible=.62;   // on accélère, le champ de vision s'élargit
+  setTimeout(function(){fin();vit=9;vitCible=.3;champ=.7;champCible=1},1850)}  // derrière l'écran sombre : on ralentit et le site apparaît
 
-// ===== Panneaux (un seul ouvert à la fois) =====
-function openL(id){closeAll();$(id).classList.add("open");$("shade").classList.add("open");document.body.classList.add("lock")}
-function closeAll(){["cpt"].forEach(l=>$(l).classList.remove("open"));$("shade").classList.remove("open");document.body.classList.remove("lock","menu")}
-$("shade").addEventListener("click",closeAll);
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeAll));
-addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
-$("menub").addEventListener("click",()=>document.body.classList.toggle("menu"));
-$("nav").addEventListener("click",e=>{if(e.target.closest("a"))document.body.classList.remove("menu")});
+ if(!g){cv.remove();$("intro").remove();$("passage").remove()}
+ else{
+  taille();addEventListener("resize",taille);addEventListener("scroll",voirCouloir,{passive:true});
+  $("intro").onclick=entrer;
+  addEventListener("keydown",function(e){if(e.key=="Escape"||e.key=="Enter")entrer()});
+  var vu=false;try{vu=sessionStorage.getItem("nvx-accueil")}catch(e){}
+  if(RM){dessiner();actif=false}                      // mode calme : une image fixe, pas d'ouverture
+  else{
+   requestAnimationFrame(tour);
+   $("revoir").hidden=false;$("revoir").onclick=function(e){e.preventDefault();ouvrir()};
+   if(!vu){try{sessionStorage.setItem("nvx-accueil","1")}catch(e){}ouvrir()}else{vitCible=.3}
+  }
+ }
 
-// ===== Petit message en bas de l'écran =====
-function say(t){$("toastT").textContent=t;const e=$("toast");e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3200)}
+ // ===== Aller sur un projet : la carte grandit, puis on change de page =====
+ var modele=document.querySelector(".plogo");
+ function plonger(e){
+  var a=e.currentTarget;if(RM||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  e.preventDefault();
+  var carte=a.classList.contains("projet")?a:document.querySelector(".projet"),r=a.getBoundingClientRect();
+  if(a!=carte){r={left:r.left,top:r.top,width:r.width,height:r.height}}
+  var p=document.createElement("div");p.id="plonge";
+  p.style.left=r.left+"px";p.style.top=r.top+"px";p.style.width=r.width+"px";p.style.height=r.height+"px";
+  if(modele)p.appendChild(modele.cloneNode(true)).removeAttribute("class");
+  B.appendChild(p);p.getBoundingClientRect();
+  p.style.left="0px";p.style.top="0px";p.style.width="100vw";p.style.height="100vh";p.classList.add("va");
+  setTimeout(function(){location.href=a.href},620);
+ }
+ var liens=document.querySelectorAll("[data-projet]");for(var i=0;i<liens.length;i++)liens[i].addEventListener("click",plonger);
+ // Si on revient avec le bouton « retour » du navigateur, on enlève la carte agrandie
+ addEventListener("pageshow",function(){var p=$("plonge");if(p)p.remove()});
 
-// ===== Questions : ouvrir / fermer en douceur =====
-$("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=b.parentNode,o=!q.classList.contains("open");
- q.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});
-
-// ===== Bande qui défile =====
-(function(){const w=["Novixia","Balizo","Tes potes sur la carte","Messages entre potes","Gratuit","Sans publicité","Grône, Valais"];
- const h=w.map(t=>`<span>${t}</span>`).join("");$("tick").innerHTML=h+h})();
-
-// ===== Animations =====
-// Trait doré en haut (avancement de la page) + ligne sous le menu
-function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;
- $("prog").style.transform=`scaleX(${m>0?Math.min(1,scrollY/m):0})`;$("hd").classList.toggle("sc",scrollY>10)}
-addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
-
-// Titres : le texte monte et le trait doré se trace quand on arrive dessus
-(function(){const hs=document.querySelectorAll(".head");
- if(!("IntersectionObserver"in window)){hs.forEach(h=>h.classList.add("in"));return}
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.3});
- hs.forEach(h=>io.observe(h))})();
-
-// Anneau doré qui suit la souris (seulement avec une vraie souris)
-(function(){if(RM||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
- const c=$("cur");let x=0,y=0,tx=0,ty=0,on=false;
- addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;if(!on){on=true;x=tx;y=ty;c.classList.add("v")}
-  c.classList.toggle("h",!!e.target.closest("a,button:not(#secret),.card,input,select,textarea,label"))});
- document.documentElement.addEventListener("pointerleave",()=>{on=false;c.classList.remove("v")});
- (function loop(){x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)})()})();
-
-// ===== Compte Balizo, clé de sécurité, « Mon compte » et packs de pièces =====
-// On se connecte avec le compte de l'appli Balizo (petite fenêtre en haut). La connexion est gardée dans ce navigateur.
-// Si le compte a une clé de sécurité, le serveur ne donne rien tant que la clé n'a pas été touchée :
-// la page la demande juste après le mot de passe (même fonction « sos-cle » que la page cle.html).
-// Un pack pris ici est donné par l'appli à sa prochaine ouverture (fonction sos_recevoir_packs côté serveur).
-(function(){const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),SERVEUR=LOCAL?location.origin:"https://hpebvqylxynjovzzaxke.supabase.co",CLE="sb_publishable_Z9xyjcWjeKRhjAyJg6dGCA_4bT9hfhS",K="balizo-session";
- const RYTHMES={une_fois:"Une fois par compte",jour:"Chaque jour",semaine:"Chaque semaine"};
- let ses=null;try{ses=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
- const garder=s=>{ses=s;try{s?localStorage.setItem(K,JSON.stringify(s)):localStorage.removeItem(K)}catch(e){}};
- const appel=async(m,c,corps,compte,jeton)=>{const h={apikey:CLE,"Content-Type":"application/json"};const j=jeton||(compte&&ses&&ses.jeton);if(j)h.Authorization="Bearer "+j;
-  const r=await fetch(SERVEUR+c,{method:m,headers:h,body:corps?JSON.stringify(corps):undefined});
-  const t=await r.text();let x=null;try{x=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,code:r.status,json:x}};
- const nouvelle=(j,email)=>{const uid=j&&j.user&&j.user.id;if(!j||!j.access_token||!uid)return null;
-  return{jeton:j.access_token,relance:j.refresh_token,fin:Date.now()+(j.expires_in||3600)*1000,uid,email:email||(j.user.email||""),pseudo:ses&&ses.uid==uid?ses.pseudo:undefined,cle:"?"}};
- const connecte=()=>!!(ses&&ses.uid&&ses.cle=="ok");
- // Le jeton dure une heure : renouvelé un peu avant. Refusé = déconnecté.
- // Le jeton long ne sert qu'une fois. Si un autre onglet l'a déjà renouvelé, on prend le sien au lieu de
- // se faire refuser (avant : refusé = déconnecté, par exemple après une mise à jour du site avec deux onglets ouverts).
- const relu=()=>{try{const x=JSON.parse(localStorage.getItem(K)||"null");return x&&ses&&x.uid==ses.uid?x:null}catch(e){return null}};
- const prendre=x=>{ses=Object.assign({},ses,{jeton:x.jeton,relance:x.relance,fin:x.fin,cle:x.cle||ses.cle})};
- async function frais1(){if(!ses)return false;const x=relu();if(x&&x.fin>ses.fin)prendre(x);if(Date.now()<ses.fin-60000)return true;
-  const avant=ses.relance;
-  const r=await appel("POST","/auth/v1/token?grant_type=refresh_token",{refresh_token:avant});
-  if(r.ok&&r.json&&r.json.access_token){garder(Object.assign({},ses,{jeton:r.json.access_token,relance:r.json.refresh_token,fin:Date.now()+(r.json.expires_in||3600)*1000}));return true}
-  if(r.code>=400&&r.code<500){const y=relu();if(y&&y.relance!=avant&&Date.now()<y.fin-5000){prendre(y);return true}
-   garder(null);haut()}return false}
- // Un seul onglet renouvelle à la fois (les autres attendent puis prennent le nouveau jeton).
- function frais(){return navigator.locks&&navigator.locks.request?navigator.locks.request("balizo-jeton",frais1):frais1()}
- // La clé de sécurité : { cle: le compte en a une, ok: elle est passée pour cette connexion }.
- // Un serveur sans la clé (fonction absente) = compte normal : le site marche quand même.
- async function etatCle(){const r=await appel("POST","/rest/v1/rpc/sos_cle_etat",{},true);
-  if(r.ok&&r.json)return r.json;if(r.code==404)return{cle:false,ok:true};throw new Error("etat "+r.code)}
- // Se déconnecter de CE navigateur seulement (scope=local) : l'appli et les autres appareils restent connectés.
- async function sortir(partout){const s=ses;garder(null);haut();charger();if(!s)return;
-  try{await appel("POST","/rest/v1/rpc/sos_cle_fin",{},false,s.jeton)}catch(e){}
-  try{await appel("POST","/auth/v1/logout?scope="+(partout?"global":"local"),null,false,s.jeton)}catch(e){}}
-
- // ----- Haut de page : les petites fenêtres -----
- const FEN=["accF","accT","accK","accM"];
- const fermer=()=>{FEN.forEach(f=>$(f).hidden=true);$("accIn").setAttribute("aria-expanded",false);$("accOn").setAttribute("aria-expanded",false)};
- const montrerFen=f=>{fermer();$(f).hidden=false;(f=="accM"?$("accOn"):$("accIn")).setAttribute("aria-expanded",true)};
- function haut(){const on=connecte();$("accIn").hidden=on;$("accOn").hidden=!on;if(!on)$("accM").hidden=true;
-  const nom=on?ses.pseudo||"Mon compte":"";$("accPs").textContent=$("accNom").textContent=nom;$("accAv").textContent=nom.trim()[0]||"B";
-  $("pkQui").innerHTML=on?"Connecté : <b>"+esc(nom)+"</b>":"";if(!on&&$("cpt").classList.contains("open"))closeAll()}
- const dire=(id,t)=>{$(id).textContent=t||"";$(id).hidden=!t};
- function ouvrirConnexion(msg){if(ses&&ses.cle=="code")return ouvrirCode(msg);if(ses&&ses.cle=="attente")return ouvrirCle(msg);
-  montrerFen("accF");dire("accErr",msg);setTimeout(()=>$("accE").focus({preventScroll:true}),30)}
- function ouvrirCle(msg){montrerFen("accK");$("accKAutre").hidden=!(ses&&ses.unDes);$("accKSec").hidden=true;dire("accKErr",msg);$("accKGo").disabled=false;$("accKGo").textContent="Toucher ma clé"}
- function ouvrirCode(msg){montrerFen("accT");$("accTAutre").hidden=!(ses&&ses.unDes);dire("accTErr",msg);secoursT=false;$("accTCode").value="";$("accTCode").maxLength=6;$("accTCode").setAttribute("inputmode","numeric");
-  $("accTCode").previousSibling.textContent="Code à 6 chiffres";$("accTGo").disabled=false;$("accTGo").textContent="Valider";setTimeout(()=>$("accTCode").focus({preventScroll:true}),30)}
- $("accIn").addEventListener("click",e=>{e.stopPropagation();($("accF").hidden&&$("accK").hidden&&$("accT").hidden)?ouvrirConnexion():fermer()});
- $("accOn").addEventListener("click",e=>{e.stopPropagation();$("accM").hidden?montrerFen("accM"):fermer()});
- $("accPk").addEventListener("click",fermer);
- document.addEventListener("click",e=>{if(!e.target.closest("#acc"))fermer()});
- addEventListener("keydown",e=>{if(e.key=="Escape")fermer()});
-
- // Après le mot de passe (ou en rouvrant la page) : le code de l'appli d'authentification et la clé.
- // « cle_ok » et « totp_ok » viennent du serveur depuis Balizo 6.6 ; un serveur d'avant n'a que « ok ».
- // Balizo 7.2 : « les_deux » faux = un des deux suffit ; « cle_dabord » = la clé est demandée en premier.
- const manque=et=>{if(ses)ses.unDes=!!(et.les_deux===false&&et.cle&&et.totp);if(et.ok)return "";
-  const code=et.totp&&et.totp_ok===false,cle=et.cle&&!("cle_ok" in et?et.cle_ok:et.ok);
-  return code&&cle?(et.cle_dabord?"attente":"code"):code?"code":cle?"attente":""};
- $("accKAutre").addEventListener("click",()=>{if(!ses)return;ses.cle="code";garder(ses);ouvrirCode()});
- $("accTAutre").addEventListener("click",()=>{if(!ses)return;ses.cle="attente";garder(ses);ouvrirCle()});
- async function suiteConnexion(){const et=await etatCle(),m=manque(et);
-  if(m){ses.cle=m;garder(ses);haut();m=="code"?ouvrirCode():ouvrirCle();return false}
-  ses.cle="ok";garder(ses);haut();fermer();await charger();return true}
- $("accF").addEventListener("submit",async e=>{e.preventDefault();const email=$("accE").value.trim(),mdp=$("accP").value,b=$("accGo");
-  if(!email||!mdp)return dire("accErr","Écris ton e-mail et ton mot de passe.");
-  dire("accErr","");b.disabled=true;b.textContent="Connexion…";
-  try{const r=await appel("POST","/auth/v1/token?grant_type=password",{email,password:mdp}),s=r.ok&&nouvelle(r.json,email);
-   if(s){$("accP").value="";garder(s);await suiteConnexion()}
-   else{const m=r.json&&(r.json.error_code||r.json.error||"");
-    dire("accErr",m=="email_not_confirmed"?"Ton adresse n'est pas encore confirmée. Clique sur le lien reçu par e-mail (regarde aussi dans les spams), puis reviens.":m=="invalid_credentials"||m=="invalid_grant"||r.code==400?"E-mail ou mot de passe faux.":r.code==429?"Trop d'essais. Attends quelques minutes.":"Connexion impossible pour l'instant. Réessaie plus tard.")}}
-  catch(x){if(ses&&ses.cle=="?"){garder(null);haut()}dire("accErr","Pas de réponse du serveur. Vérifie ta connexion internet.")}
-  b.disabled=false;b.textContent="Se connecter"});
-
- // ----- La clé de sécurité, touchée ici même (novixia.ch est le site de la clé) -----
- const b64=o=>{o=new Uint8Array(o);let s="";for(const x of o)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
- const de64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
- const FONCTION=SERVEUR+"/functions/v1/sos-cle";
- const fonction=async corps=>{const r=await fetch(FONCTION,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corps)});
-  return{code:r.status,json:await r.json().catch(()=>({}))}};
- // Toucher la clé pour CETTE connexion. Rend vrai si la clé est acceptée ; sinon lance {fin} (connexion finie), {msg} ou l'erreur du navigateur.
- async function toucherCle(){
-  if(!window.PublicKeyCredential||!navigator.credentials)throw{msg:"Ce navigateur ne sait pas lire les clés de sécurité. Essaie avec Chrome, Edge, Firefox ou Safari à jour."};
-  if(!await frais())throw{fin:true};
-  const d=await appel("POST","/rest/v1/rpc/sos_cle_demande",{genre_voulu:"verif"},true);
-  if(d.code==401)throw{fin:true};
-  if(!d.ok||!d.json||!d.json.code)throw{msg:"Le serveur n'a pas préparé la clé. Réessaie dans un instant."};
-  const deb=await fonction({action:"debut",code:d.json.code});
-  if(deb.code!=200||!deb.json.options)throw{msg:"Le serveur n'a pas préparé la clé. Réessaie dans un instant."};
-  const g=JSON.parse(JSON.stringify(deb.json.options));g.challenge=de64(g.challenge);
-  g.allowCredentials=(g.allowCredentials||[]).map(x=>({type:x.type,id:de64(x.id)}));
-  const cred=await navigator.credentials.get({publicKey:g}),rr=cred.response;
-  const fin=await fonction({action:"fin",code:d.json.code,reponse:{id:b64(cred.rawId),clientDataJSON:b64(rr.clientDataJSON),authenticatorData:b64(rr.authenticatorData),signature:b64(rr.signature)}});
-  if(fin.code==200&&fin.json.ok)return true;
-  throw{msg:fin.code==403?"La clé n'a pas été acceptée. Vérifie que c'est bien la clé de ce compte, puis réessaie.":"Le serveur n'a pas répondu comme prévu. Réessaie."}}
- const erreurCle=x=>{const n=x&&x.name;
-  return x&&x.msg?x.msg:n=="NotAllowedError"?"La clé n'a pas été touchée à temps, ou tu as annulé. Réessaie.":n=="SecurityError"?"Cette page n'est pas à la bonne adresse pour utiliser la clé.":n=="InvalidStateError"?"Cette clé n'est pas celle du compte.":"Pas de réponse. Vérifie ta connexion internet, puis réessaie."};
- $("accKGo").addEventListener("click",async()=>{const b=$("accKGo");
-  b.disabled=true;b.textContent="Touche ta clé…";dire("accKErr","");
-  try{await toucherCle();await suiteConnexion();return}
-  catch(x){if(x&&x.fin){garder(null);haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
-   dire("accKErr",erreurCle(x))}
-  b.disabled=false;b.textContent="Toucher ma clé"});
- $("accKPerdu").addEventListener("click",()=>{$("accKSec").hidden=false;dire("accKErr","");$("accKCode").focus()});
- // Clé perdue : un des 8 codes de secours enlève les clés du compte (comme dans l'appli).
- $("accKSec").addEventListener("submit",async e=>{e.preventDefault();const c=$("accKCode").value.trim();if(!c)return dire("accKErr","Écris un de tes codes de secours.");
-  try{if(!await frais()){if(ses)throw 0;return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
-   const r=await appel("POST","/rest/v1/rpc/sos_cle_secours",{code_secours:c},true);
-   if(r.ok&&r.json=="ok"){$("accKCode").value="";await suiteConnexion();say("Ta clé est enlevée du compte. Tu peux en mettre une nouvelle dans l'appli Balizo.");return}
-   dire("accKErr",r.json=="attente"?"Trop d'erreurs. Attends une heure avant de réessayer.":"Ce code n'est pas bon. Vérifie-le, ou essaie un autre code.")}
-  catch(x){dire("accKErr","Pas de réponse du serveur. Réessaie.")}});
- $("accKNon").addEventListener("click",()=>{fermer();sortir(false)});
-
- // ----- Le code de l'appli d'authentification (Balizo 6.6) -----
- // Le serveur rend une nouvelle session (même connexion, niveau aal2) : la clé déjà touchée reste valable.
- let secoursT=false;
- $("accTPerdu").addEventListener("click",()=>{secoursT=true;const c=$("accTCode");c.value="";c.maxLength=24;c.setAttribute("inputmode","text");
-  c.previousSibling.textContent="Un code de secours";dire("accTErr","Écris un des codes de secours notés quand tu as activé l'appli. Il enlève l'appli du compte.");c.focus()});
- $("accTNon").addEventListener("click",()=>{fermer();sortir(false)});
- $("accTCode").addEventListener("input",()=>{if(!secoursT){const c=$("accTCode");c.value=c.value.replace(/\D/g,"").slice(0,6);if(c.value.length==6)$("accT").requestSubmit()}});
- $("accT").addEventListener("submit",async e=>{e.preventDefault();const b=$("accTGo"),code=$("accTCode").value.trim();
-  if(!secoursT&&!/^\d{6}$/.test(code))return dire("accTErr","Écris les 6 chiffres.");
-  if(secoursT&&!code)return dire("accTErr","Écris un de tes codes de secours.");
-  if(b.disabled)return;b.disabled=true;b.textContent="Un instant…";dire("accTErr","");
-  try{if(!await frais()){if(ses)throw 0;return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
-   if(secoursT){const r=await appel("POST","/rest/v1/rpc/sos_totp_secours",{code_secours:code},true);
-    if(r.ok&&r.json=="ok"){await suiteConnexion();say("L'appli d'authentification est enlevée du compte. Tu peux la remettre dans l'appli Balizo.");return}
-    dire("accTErr",r.json=="attente"?"Trop d'erreurs. Attends une heure avant de réessayer.":"Ce code n'est pas bon. Vérifie-le, ou essaie un autre code.")}
-   else{const u=await appel("GET","/auth/v1/user",null,true);
-    const f=u.ok&&u.json&&(u.json.factors||[]).find(x=>x.factor_type=="totp"&&x.status=="verified");
-    if(!f){await suiteConnexion();return}
-    const ch=await appel("POST","/auth/v1/factors/"+f.id+"/challenge",{},true);
-    if(!ch.ok||!ch.json||!ch.json.id)throw 0;
-    const v=await appel("POST","/auth/v1/factors/"+f.id+"/verify",{challenge_id:ch.json.id,code},true);
-    const s=v.ok&&nouvelle(v.json,ses.email);
-    if(s){s.pseudo=ses.pseudo;garder(s);$("accTCode").value="";await suiteConnexion();return}
-    const m=v.json&&(v.json.error_code||"");
-    dire("accTErr",v.code==429||m=="over_request_rate_limit"?"Trop d'essais. Attends une minute.":"Ce code n'est pas bon. Regarde le code qui s'affiche maintenant dans ton appli.");$("accTCode").value=""}}
-  catch(x){dire("accTErr","Pas de réponse du serveur. Réessaie.")}
-  b.disabled=false;b.textContent="Valider"});
-
- // ----- Le menu du compte -----
- $("accOut").addEventListener("click",()=>{fermer();sortir(false)});
- $("accCpt").addEventListener("click",()=>{fermer();ouvrirCompte()});
-
- // ----- La fenêtre « Mon compte » -----
- const msg=(id,t,bon)=>{$(id).textContent=t||"";$(id).className="cpmsg"+(bon?" bon":"")};
- async function ouvrirCompte(){if(!connecte())return;
-  $("cpPs").value=ses.pseudo||"";$("cpMail").textContent=ses.email||"…";$("cpCle").textContent="…";$("cpMdp").reset();$("cpEm").reset();
-  aCle=null;if(attenteConf)attenteConf(false);$("cpMailAtt").hidden=true;
-  ["cpPsMsg","cpMMsg","cpEMsg","cpToutMsg"].forEach(i=>msg(i,""));$("cpTout").textContent="Se déconnecter partout";$("cpTout").dataset.sur="";
-  openL("cpt");
-  try{if(!await frais())return;
-   const [u,et]=await Promise.all([appel("GET","/auth/v1/user",null,true),etatCle()]);
-   if(u.ok&&u.json&&u.json.email){ses.email=u.json.email;garder(ses);$("cpMail").textContent=u.json.email}
-   attente(u.ok&&u.json&&u.json.new_email);
-   aCle=!!et.cle;
-   const mq=manque(et);
-   if(mq){ses.cle=mq;garder(ses);closeAll();haut();return mq=="code"?ouvrirCode("Ton compte demande le code de ton appli d'authentification."):ouvrirCle("Ton compte demande ta clé.")}
-   const cl=et.cles||[];
-   $("cpCle").textContent=!et.cle?"Pas de clé sur ce compte. Tu peux en ajouter une dans l'appli Balizo (Potes, Réglages, Mon compte).":
-    (cl.length>1?cl.length+" clés : ":"Active : ")+cl.map(c=>c.nom).join(", ")+". Codes de secours qui restent : "+(et.secours||0)+". Pour ajouter ou enlever une clé, passe par l'appli."}
-  catch(e){$("cpCle").textContent="Pas pu lire l'état de la clé."}
-  lieux()}
-
- // Balizo 7.3 : les lieux à prévenir gardés dans le compte. On les voit ici et on peut en enlever un.
- async function lieux(){const ul=$("cpLieux");ul.innerHTML="";msg("cpLieuxMsg","");
-  try{const r=await appel("GET","/rest/v1/lieux?select=id,nom,rayon,arrivee,depart,qui&order=nom.asc",null,true);
-   if(r.code==404){ul.innerHTML='<li><span class="lxt"><small>Pas encore disponible sur le serveur.</small></span></li>';return}
-   if(!r.ok||!Array.isArray(r.json))throw 0;
-   if(!r.json.length){ul.innerHTML='<li><span class="lxt"><small>Aucun lieu pour l\'instant.</small></span></li>';return}
-   for(const l of r.json){const li=document.createElement("li");
-    const quand=l.arrivee&&l.depart?"à l'arrivée et au départ":l.arrivee?"à l'arrivée":l.depart?"au départ":"jamais (les deux sont coupés)";
-    const qui=Array.isArray(l.qui)?(l.qui.length?l.qui.map(x=>x.pseudo).join(", "):"personne"):"tous tes potes";
-    li.innerHTML='<span class="lxt"><b></b><small></small></span><button type="button" class="lk">Enlever</button>';
-    li.querySelector("b").textContent=l.nom;li.querySelector("small").textContent=l.rayon+" m · prévient "+qui+", "+quand;
-    const b=li.querySelector("button");
-    b.addEventListener("click",async()=>{
-     if(!b.dataset.sur){b.dataset.sur="1";b.textContent="Clique encore";setTimeout(()=>{b.dataset.sur="";b.textContent="Enlever"},5000);return}
-     b.disabled=true;
-     try{if(!await frais())return;const d=await appel("DELETE","/rest/v1/lieux?id=eq."+encodeURIComponent(l.id),null,true);
-      if(!d.ok)throw 0;msg("cpLieuxMsg","« "+l.nom+" » est enlevé. L'appli suit à sa prochaine ouverture.",true);li.remove();
-      if(!ul.children.length)ul.innerHTML='<li><span class="lxt"><small>Aucun lieu pour l\'instant.</small></span></li>'}
-     catch(e){b.disabled=false;msg("cpLieuxMsg","Pas pu enlever ce lieu. Réessaie.")}});
-    ul.appendChild(li)}}
-  catch(e){msg("cpLieuxMsg","Pas pu lire tes lieux.")}}
- $("cpPsOk").addEventListener("click",async()=>{const p=$("cpPs").value.trim(),b=$("cpPsOk");
-  if(p.length<2||p.length>20)return msg("cpPsMsg","Choisis un pseudo de 2 à 20 lettres.");
-  if(p==ses.pseudo)return msg("cpPsMsg","C'est déjà ton pseudo.");
-  msg("cpPsMsg","");if(!await confirmer("changer ton pseudo",$("cpPsMsg")))return;
-  b.disabled=true;
-  try{if(!await frais())throw 0;
-   const r=await fetch(SERVEUR+"/rest/v1/profils?id=eq."+encodeURIComponent(ses.uid),{method:"PATCH",headers:{apikey:CLE,"Content-Type":"application/json",Authorization:"Bearer "+ses.jeton,Prefer:"return=representation"},body:JSON.stringify({pseudo:p})});
-   const a=await r.json().catch(()=>null);
-   if(r.ok&&Array.isArray(a)&&a.length){ses.pseudo=p;garder(ses);haut();msg("cpPsMsg","C'est fait. Tes potes verront ton nouveau pseudo dans quelques secondes.",true)}
-   else msg("cpPsMsg","Ça n'a pas marché. Ce pseudo est peut-être déjà pris, ou trop spécial. Essaie-en un autre.")}
-  catch(e){msg("cpPsMsg","Pas de réponse du serveur. Réessaie.")}
-  b.disabled=false});
- // ----- Version 6.1 : chaque changement se confirme -----
- // Le compte a une clé : on la touche. Sinon : le mot de passe actuel, vérifié par une connexion d'essai refermée tout de suite.
- let aCle=null,attenteConf=null;
- async function confirmer(quoi,ancre){if(attenteConf)attenteConf(false);
-  if(aCle===null){try{aCle=!!(await etatCle()).cle}catch(e){aCle=false}}
-  const c=$("cpConf");ancre.after(c);
-  $("cpConfT").textContent=(aCle?"Touche ta clé de sécurité pour ":"Écris ton mot de passe actuel pour ")+quoi+".";
-  $("cpConfP").hidden=aCle;$("cpConfC").hidden=!aCle;$("cpConfM").value="";msg("cpConfMsg","");
-  $("cpConfK").disabled=$("cpConfOk").disabled=false;$("cpConfK").textContent="Toucher ma clé";$("cpConfOk").textContent="Confirmer";
-  c.hidden=false;c.scrollIntoView({block:"nearest",behavior:"smooth"});
-  setTimeout(()=>(aCle?$("cpConfK"):$("cpConfM")).focus({preventScroll:true}),40);
-  return new Promise(ok=>{attenteConf=v=>{attenteConf=null;c.hidden=true;$("cpConfM").value="";ok(v)}})}
- document.querySelectorAll("#cpConf [data-annule]").forEach(b=>b.addEventListener("click",()=>{if(attenteConf)attenteConf(false)}));
- $("cpConfP").addEventListener("submit",async e=>{e.preventDefault();const m=$("cpConfM").value,b=$("cpConfOk");
-  if(!m)return msg("cpConfMsg","Écris ton mot de passe actuel.");
-  b.disabled=true;b.textContent="Un instant…";msg("cpConfMsg","");
-  try{const t=await appel("POST","/auth/v1/token?grant_type=password",{email:ses.email,password:m});
-   if(t.ok){if(t.json&&t.json.access_token)appel("POST","/auth/v1/logout?scope=local",null,false,t.json.access_token).catch(()=>{});
-    if(attenteConf)attenteConf(true);return}
-   msg("cpConfMsg",t.code==429?"Trop d'essais. Attends quelques minutes.":"Ce n'est pas le bon mot de passe.")}
-  catch(x){msg("cpConfMsg","Pas de réponse du serveur. Réessaie.")}
-  b.disabled=false;b.textContent="Confirmer"});
- $("cpConfK").addEventListener("click",async()=>{const b=$("cpConfK");
-  b.disabled=true;b.textContent="Touche ta clé…";msg("cpConfMsg","");
-  try{await toucherCle();if(attenteConf)attenteConf(true);return}
-  catch(x){if(x&&x.fin){if(attenteConf)attenteConf(false);garder(null);closeAll();haut();return ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")}
-   msg("cpConfMsg",erreurCle(x))}
-  b.disabled=false;b.textContent="Toucher ma clé"});
-
- // L'e-mail : le serveur envoie un lien de confirmation. L'adresse change quand on a cliqué dessus.
- function attente(nv){$("cpMailAtt").hidden=!nv;$("cpMailAtt").textContent=nv?"En attente : "+nv+". Clique sur le lien reçu par e-mail pour finir le changement.":""}
- $("cpEm").addEventListener("submit",async e=>{e.preventDefault();const n=$("cpE1").value.trim().toLowerCase(),b=$("cpEOk");
-  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(n))return msg("cpEMsg","Cette adresse e-mail n'a pas l'air juste.");
-  if(n==(ses.email||"").toLowerCase())return msg("cpEMsg","C'est déjà l'e-mail de ton compte.");
-  msg("cpEMsg","");if(!await confirmer("changer ton e-mail",$("cpEMsg")))return;
-  b.disabled=true;b.textContent="Un instant…";
-  try{if(!await frais())throw 0;
-   const r=await appel("PUT","/auth/v1/user",{email:n},true),c=r.json&&(r.json.error_code||r.json.code||"");
-   if(r.ok){$("cpEm").reset();attente(n);msg("cpEMsg","C'est envoyé. Un lien de confirmation part vers "+n+" (et parfois aussi vers ton adresse actuelle). Ton e-mail change quand tu as cliqué sur le lien. Ensuite, connecte-toi avec la nouvelle adresse, ici et dans l'appli.",true)}
-   else msg("cpEMsg",c=="email_exists"||/already/i.test(JSON.stringify(r.json||""))?"Cette adresse est déjà prise par un autre compte.":c=="email_address_invalid"?"Cette adresse e-mail n'est pas acceptée.":c=="over_email_send_rate_limit"||r.code==429?"Trop d'e-mails envoyés. Attends un peu avant de réessayer.":"Ça n'a pas marché. Réessaie dans un instant.")}
-  catch(x){msg("cpEMsg","Pas de réponse du serveur. Réessaie.")}
-  b.disabled=false;b.textContent="Changer l'e-mail"});
-
- // Mot de passe : le nouveau deux fois, puis la confirmation (clé ou mot de passe actuel).
- $("cpMdp").addEventListener("submit",async e=>{e.preventDefault();const n1=$("cpM1").value,n2=$("cpM2").value,b=$("cpMOk");
-  if(!n1)return msg("cpMMsg","Écris ton nouveau mot de passe deux fois.");
-  if(n1.length<6)return msg("cpMMsg","Le nouveau mot de passe doit faire 6 caractères au moins.");
-  if(n1!=n2)return msg("cpMMsg","Les deux nouveaux mots de passe ne sont pas pareils.");
-  msg("cpMMsg","");if(!await confirmer("changer ton mot de passe",$("cpMMsg")))return;
-  b.disabled=true;b.textContent="Un instant…";
-  try{if(!await frais())throw 0;
-   const r=await appel("PUT","/auth/v1/user",{password:n1},true),c=r.json&&(r.json.error_code||r.json.code||"");
-   if(r.ok){$("cpMdp").reset();msg("cpMMsg","Ton mot de passe est changé. Sers-t'en la prochaine fois que tu te connectes, ici ou dans l'appli.",true)}
-   else msg("cpMMsg",c=="same_password"?"Le nouveau mot de passe est le même que l'ancien.":c=="weak_password"?"Ce mot de passe est trop simple. Prends-en un plus long.":c=="reauthentication_needed"?"Le serveur demande une vérification en plus. Change ton mot de passe depuis l'appli.":"Ça n'a pas marché. Réessaie dans un instant.")}
-  catch(x){msg("cpMMsg","Pas de réponse du serveur. Réessaie.")}
-  b.disabled=false;b.textContent="Changer le mot de passe"});
- // Se déconnecter partout : deux clics, pour ne pas le faire par erreur.
- $("cpTout").addEventListener("click",()=>{const b=$("cpTout");
-  if(!b.dataset.sur){b.dataset.sur="1";b.textContent="Clique encore pour confirmer";msg("cpToutMsg","Tu seras déconnecté du site et de l'appli Balizo sur tous tes appareils.");
-   setTimeout(()=>{b.dataset.sur="";b.textContent="Se déconnecter partout"},6000);return}
-  closeAll();sortir(true);say("Tu es déconnecté partout.")});
-
- // Connexion ou déconnexion dans un autre onglet : la page suit.
- addEventListener("storage",e=>{if(e.key==K){try{ses=JSON.parse(e.newValue||"null")}catch(x){ses=null}haut();charger()}});
-
- // ----- Les packs -----
- const quandP=iso=>{const d=new Date(iso);if(isNaN(d))return"";const dm=new Date();dm.setDate(dm.getDate()+1);
-  const h=d.toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
-  return d.toDateString()==new Date().toDateString()?"aujourd'hui à "+h:d.toDateString()==dm.toDateString()?"demain à "+h:"le "+d.toLocaleDateString("fr-CH",{weekday:"long",day:"numeric",month:"long"})+" à "+h};
- // Quand ce pack pourra être repris (null = maintenant, « jamais » = une seule fois)
- function prochain(p,der){if(!der)return null;const d=new Date(der);if(p.rythme=="une_fois")return"jamais";
-  if(p.rythme=="semaine"){const s=new Date(d.getTime()+7*864e5);return s>new Date()?s.toISOString():null}
-  const z={timeZone:"Europe/Zurich"};return d.toLocaleDateString("fr-CH",z)==new Date().toLocaleDateString("fr-CH",z)?"demain":null}
- const pkErr=t=>{$("pkErr").textContent=t||"";$("pkErr").hidden=!t};
- let packs=[];
- function dessiner(pris){const der={};pris.forEach(p=>{if(!der[p.pack]||p.pris_le>der[p.pack])der[p.pack]=p.pris_le});
-  $("pkGrid").innerHTML=packs.map((p,i)=>{const at=connecte()&&p.gratuit?prochain(p,der[p.code]):null;
-   let bt="Prendre le pack",dis=false,st="";
-   if(!p.gratuit){bt="Bientôt";dis=true}
-   else if(at=="jamais"){bt="Déjà pris";dis=true;st="Ce pack se prend une seule fois."}
-   else if(at){bt="Déjà pris";dis=true;st=at=="demain"?"Tu pourras le reprendre demain.":"Tu pourras le reprendre "+quandP(at)+"."}
-   return `<article class="pk${p.gratuit?"":" ferme"}" style="--i:${i}"><span class="lab">${esc(p.gratuit?RYTHMES[p.rythme]||"":"Bientôt")}</span>
-    <h3>${esc(p.nom)}</h3><div class="nb">${Number(p.pieces).toLocaleString("fr-CH")}<small>pièces</small></div><p>${esc(p.detail||"")}</p>
-    <button type="button" class="add" data-pk="${esc(p.code)}"${dis?" disabled":""}>${bt}</button><div class="st" aria-live="polite">${esc(st)}</div>
-    <i class="b t"></i><i class="b r"></i><i class="b bt"></i><i class="b l"></i></article>`}).join("");
-  if(!packs.length)pkErr("Aucun pack pour le moment.")}
- async function charger(){pkErr("");
-  try{const co=connecte()?await frais():false;   // false aussi si le serveur ne répond pas : on montre les packs sans compte
-   const rs=await Promise.all([appel("GET","/rest/v1/packs_site?select=code,nom,detail,pieces,gratuit,rythme&order=ordre",null,co),
-    co?appel("GET","/rest/v1/packs_pris?select=pack,pris_le&order=pris_le.desc&limit=200",null,true):Promise.resolve({ok:true,json:[]}),
-    co?appel("GET","/rest/v1/profils?id=eq."+encodeURIComponent(ses.uid)+"&select=pseudo",null,true):Promise.resolve({ok:true,json:[]})]);
-   if(co&&rs.some(r=>r.code==401)){garder(null);haut();return charger()}
-   const pr=rs[2].json&&rs[2].json[0];if(pr&&pr.pseudo&&ses){ses.pseudo=pr.pseudo;garder(ses);haut()}
-   if(!rs[0].ok||!rs[1].ok){packs=[];$("pkGrid").innerHTML="";return pkErr("Les packs ne sont pas encore prêts. Reviens un peu plus tard.")}
-   packs=rs[0].json||[];dessiner(rs[1].json||[]);boutique()}
-  catch(e){pkErr("Les packs n'ont pas pu se charger. Vérifie ta connexion internet.");boutique()}}
- $("pkGrid").addEventListener("click",async e=>{const b=e.target.closest("[data-pk]");if(!b||b.disabled)return;
-  const st=b.nextElementSibling;
-  if(!connecte()){e.stopPropagation();ouvrirConnexion("Connecte-toi pour prendre ce pack.");return}   // stop : sinon ce même clic referme la fenêtre
-  e.stopPropagation();b.disabled=true;b.textContent="Un instant…";
-  const remettre=()=>{b.disabled=false;b.textContent="Prendre le pack"};
-  try{if(!await frais()){haut();ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.");return remettre()}
-   const r=await appel("POST","/rest/v1/rpc/sos_prendre_pack",{p_code:b.dataset.pk},true),j=r.json||{};
-   if(r.code==401){garder(null);haut();ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.");return remettre()}
-   if(r.code==403){ses.cle="attente";garder(ses);haut();ouvrirCle("Ton compte demande ta clé.");return remettre()}
-   if(r.ok&&j.ok){b.textContent="Pris";st.className="st ok";st.textContent=j.pieces+" pièces t'attendent. Ouvre l'appli Balizo pour les recevoir.";return}
-   b.textContent="Déjà pris";st.textContent=j.raison=="deja"?(j.prochain?"Tu pourras le reprendre "+quandP(j.prochain)+".":"Ce pack se prend une seule fois.")
-    :j.raison=="bientot"?"Ce pack n'est pas encore ouvert.":"Ça n'a pas marché. Recharge la page et réessaie."}
-  catch(x){remettre();st.textContent="Pas de connexion internet ?"}});
-
-
- // ----- La boutique (version 5.9) : tout ce qui s'achetait dans l'appli s'achète ici, avec les pièces du compte -----
- // Les prix viennent du serveur (table boutique_articles). Un achat passe par sos_acheter : le serveur vérifie les pièces,
- // les enlève et range l'article dans le compte. L'appli le reçoit à sa prochaine ouverture (avec une petite fête).
- const GROUPES=[["couleur","Couleurs de l'appli"],["fond","Fonds de l'appli"],["ecriture","Écritures"],["style","Styles de perso dans les jeux"]];
- const POLICE={serif:"Georgia,'Times New Roman',serif",monospace:"'Courier New',monospace",condensed:"'Arial Narrow','Roboto Condensed',sans-serif",casual:"'Comic Sans MS','Segoe Print',cursive",light:"Jost,sans-serif;font-weight:300"};
- const CHAPEAU={
-  antennes:'<path d="M27 27 21 10M37 27l6-17" stroke="#1B1E24" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="9" r="3.4" fill="#F2B33D"/><circle cx="43" cy="9" r="3.4" fill="#F2B33D"/>',
-  fete:'<path d="M23 29h18L32 5z" fill="#8E5BD6"/><path d="M25.6 23h12.8M28.4 16h7.2" stroke="#F2B33D" stroke-width="2.4"/><circle cx="32" cy="5" r="3" fill="#E8604C"/>',
-  bonnet:'<path d="M17 30a15 17 0 0 1 30 0z" fill="#2FB37A"/><rect x="16" y="26" width="32" height="6" fill="#F4F5F7"/><circle cx="32" cy="12" r="3.6" fill="#F4F5F7"/>',
-  couronne:'<path d="M20 29V15l6 7 6-11 6 11 6-7v14z" fill="#F2B33D"/><circle cx="32" cy="23" r="2.4" fill="#C8463A"/>',
-  casquette:'<path d="M18 30a14 15 0 0 1 28 0z" fill="#D64545"/><rect x="38" y="27" width="16" height="4" rx="2" fill="#A83226"/>',
-  chantier:'<path d="M16 29a16 17 0 0 1 32 0z" fill="#F2C230"/><rect x="30" y="13" width="4" height="15" fill="#D9A70F"/><rect x="13" y="27" width="38" height="4" rx="2" fill="#D9A70F"/>',
-  haut:'<rect x="22" y="5" width="20" height="21" fill="#1B1E24"/><rect x="22" y="20" width="20" height="4" fill="#C8463A"/><rect x="15" y="24" width="34" height="5" rx="2" fill="#1B1E24"/>',
-  paille:'<ellipse cx="32" cy="28" rx="22" ry="4.5" fill="#E3C07A"/><path d="M22 28a10 13 0 0 1 20 0z" fill="#E3C07A"/><rect x="22" y="23" width="20" height="3.4" fill="#8A5A2B"/>'};
- const tete=(t,c)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="43" r="15" fill="${esc(t)}"/><circle cx="27" cy="42" r="2.2" fill="#1B1E24"/><circle cx="37" cy="42" r="2.2" fill="#1B1E24"/>${CHAPEAU[c]||""}</svg>`;
- function apercu(a){const v=a.apercu||{};
-  if(a.groupe=="couleur")return`<span class="pt" style="background:${esc(v.couleur)}"></span>`;
-  if(a.groupe=="fond"){const f=v.fond||[];return`<span class="ec" style="background:${esc(f[0])};border-color:${esc(f[2])}"><i style="background:${esc(f[1])}"></i><u></u></span>`}
-  if(a.groupe=="ecriture")return`<span class="aa" style="font-family:${POLICE[v.famille]||"inherit"}">Aa</span>`;
-  return tete(v.teinte||"#888",v.chapeau)}
- let articles=[],bq=null,bqCharge=false,confirme=null;
- // « Plus que 3 jours », « Dernier jour » : jusqu'à la date de fin de l'article de saison.
- function reste(fin){const h=(Date.parse(fin)-Date.now())/36e5;if(!(h>0))return"Plus en vente";
-  return h<=24?"Dernier jour":"Plus que "+Math.ceil(h/24)+" jours"}
- const info=(t,ok)=>{$("bqInfo").textContent=t||"";$("bqInfo").className="bqinfo"+(ok?" ok":"")};
- function porte(n,anime){const e=$("bqN");$("bqPorte").hidden=n==null;if(n==null)return;
-  const de=Number(e.textContent.replace(/\D/g,""))||0;if(!anime||RM||de==n){e.textContent=n.toLocaleString("fr-CH");return}
-  const t0=performance.now();(function pas(t){const x=Math.min(1,(t-t0)/700);e.textContent=Math.round(de+(n-de)*(1-Math.pow(1-x,3))).toLocaleString("fr-CH");if(x<1)requestAnimationFrame(pas)})(t0)}
- function dessinerBoutique(){const on=connecte(),pret=on&&bq&&bq.compte&&bq.pro,mes=new Set(bq&&bq.achats||[]);
-  // 7.4 : les articles de saison (avec une date de fin) passent en premier, dans leur propre groupe.
-  $("bqListe").innerHTML=[["saison","En vente quelques jours"],...GROUPES].map(([g,titre])=>{const l=articles.filter(a=>g=="saison"?!!a.fin:a.groupe==g&&!a.fin);if(!l.length)return"";
-   const prix=[...new Set(l.map(a=>a.prix))],pp=prix.length==1?" · <span>"+prix[0]+" pièces</span>":"";
-   return`<div class="bqg"><h4>${esc(titre)}${pp}</h4><div class="bql">`+l.map((a,i)=>{const moi=mes.has(a.id),manque=pret&&!moi?a.prix-bq.pieces:0;
-    let bt=a.prix+" pièces",dis=false,sous=a.fin?reste(a.fin):a.apercu&&a.apercu.jeu?a.apercu.jeu:"";
-    if(moi){bt="À toi";dis=true;sous="Dans l'appli : Boutique, Mettre"}
-    else if(on&&!pret)dis=true;
-    else if(manque>0){dis=true;sous="Il t'en manque "+manque}
-    return`<article class="bqa${moi?" moi":""}" style="--i:${i}" data-art="${esc(a.id)}"><div class="bqv">${apercu(a)}</div><div class="bqt"><b>${esc(a.nom)}</b><small>${esc(sous)}</small>
-     <button type="button" class="add" data-achat="${esc(a.id)}"${dis?" disabled":""}>${esc(bt)}</button></div></article>`}).join("")+`</div></div>`}).join("")}
- async function boutique(){
-  try{if(!articles.length){let r=await appel("GET","/rest/v1/boutique_articles?select=id,groupe,nom,prix,apercu,fin&order=ordre",null,false);
-    // Serveur d'avant la 7.4 (pas de colonne « fin ») : on lit comme avant.
-    if(!r.ok&&r.code==400)r=await appel("GET","/rest/v1/boutique_articles?select=id,groupe,nom,prix,apercu&order=ordre",null,false);
-    if(!r.ok){$("bqListe").innerHTML="";porte(null);return info("La boutique n'est pas encore ouverte sur le site. Reviens un peu plus tard.")}
-    articles=r.json||[]}
-   bq=null;
-   if(connecte()&&await frais()){const r=await appel("POST","/rest/v1/rpc/sos_ma_boutique",{},true);
-    if(r.code==403){ses.cle="attente";garder(ses);haut();ouvrirCle("Ton compte demande ta clé.")}
-    else if(r.ok)bq=r.json}
-   const on=connecte();porte(bq&&bq.compte?bq.pieces:null,bqCharge);bqCharge=true;
-   info(!on?"Connecte-toi avec ton compte Balizo pour voir tes pièces et acheter.":!bq?"Ton porte-monnaie n'a pas pu être lu. Recharge la page.":
-    !bq.compte?"Ouvre une fois l'appli Balizo (connectée à ce compte), puis recharge cette page : tes pièces arriveront ici.":
-    !bq.pro?"La boutique va avec l'abonnement Pro, qui est gratuit. Active-le dans l'appli (Potes, Pro), ouvre l'appli une fois, puis recharge cette page.":
-    "Ce que tu achètes arrive dans l'appli à sa prochaine ouverture. Les pièces se gagnent dans l'appli, elles ne s'achètent pas avec de l'argent.");
-   dessinerBoutique()}
-  catch(e){info("La boutique n'a pas pu se charger. Vérifie ta connexion internet.")}}
- $("bqListe").addEventListener("click",async e=>{const b=e.target.closest("[data-achat]");if(!b||b.disabled)return;e.stopPropagation();
-  if(!connecte())return ouvrirConnexion("Connecte-toi pour acheter.");
-  const id=b.dataset.achat,a=articles.find(x=>x.id==id);if(!a)return;
-  // Deux clics : le premier demande de confirmer, le deuxième achète.
-  if(confirme!=b){if(confirme){confirme.classList.remove("sur");confirme.textContent=confirme.dataset.t}
-   confirme=b;b.dataset.t=b.textContent;b.classList.add("sur");b.textContent="Acheter ?";clearTimeout(b._t);
-   b._t=setTimeout(()=>{if(confirme==b){b.classList.remove("sur");b.textContent=b.dataset.t;confirme=null}},5000);return}
-  confirme=null;clearTimeout(b._t);b.classList.remove("sur");b.disabled=true;b.textContent="Un instant…";
-  try{if(!await frais()){haut();return ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.")}
-   const r=await appel("POST","/rest/v1/rpc/sos_acheter",{p_article:id},true),j=r.json||{};
-   if(r.code==401){garder(null);haut();return ouvrirConnexion("Ta connexion a expiré. Reconnecte-toi.")}
-   if(r.code==403){ses.cle="attente";garder(ses);haut();return ouvrirCle("Ton compte demande ta clé.")}
-   if(r.ok&&j.ok){bq.achats=(bq.achats||[]).concat(id);bq.pieces=j.pieces;porte(j.pieces,true);dessinerBoutique();
-    const c=$("bqListe").querySelector(`[data-art="${CSS.escape(id)}"]`);if(c)c.classList.add("vient");
-    info("« "+a.nom+" » est à toi. Ouvre l'appli Balizo pour le recevoir, puis mets-le dans Boutique.",true);return}
-   const raison=j.raison=="pieces"?"Il te manque "+j.manque+" pièces pour « "+a.nom+" ».":j.raison=="deja"?"Tu as déjà « "+a.nom+" ».":
-    j.raison=="pro"?"Active d'abord l'abonnement Pro (gratuit) dans l'appli.":j.raison=="compte"?"Ouvre une fois l'appli Balizo, puis recharge cette page.":"Ça n'a pas marché. Recharge la page et réessaie.";
-   await boutique();info(raison)}
-  catch(x){info("Pas de réponse du serveur. Vérifie ta connexion internet.");b.disabled=false;b.textContent=b.dataset.t||a.prix+" pièces"}});
- // À l'ouverture : la connexion gardée est relue (jeton, clé), puis les packs.
- // Arrivée par le lien de l'appli (novixia.ch/#balizo) : on va droit aux packs une fois qu'ils sont là.
- // Télécharger : toujours le fichier de la dernière version envoyée sur le serveur.
- (async()=>{const casier=SERVEUR+"/storage/v1/object/public/appli/",t="?t="+Date.now();
-  const mo=n=>n?" · "+(n/1048576).toFixed(1).replace(".",",")+" Mo":"";
-  try{const r=await fetch(casier+"version.json"+t);if(!r.ok)throw 0;const v=await r.json();if(!v.fichier)throw 0;
-   $("dlAv").textContent="Version "+v.nom+mo(v.taille);const b=$("dlAb");
-   b.href=casier+encodeURIComponent(v.fichier)+"?download="+encodeURIComponent("Balizo-"+v.nom+".apk");b.hidden=false}
-  catch(e){$("dlAv").textContent="Le téléchargement ne marche pas pour l'instant. Réessaie plus tard."}
-  try{const[r,z]=await Promise.all([fetch(casier+"version-pc.json"+t),fetch(casier+"Balizo-PC.zip",{method:"HEAD"})]);
-   if(!r.ok||!z.ok)return;const v=await r.json();
-   $("dlPv").textContent="Version "+v.nom+mo(+z.headers.get("content-length"))+" · Windows 10 ou 11";
-   $("dlPb").href=casier+"Balizo-PC.zip?download="+encodeURIComponent("Balizo-PC-"+v.nom+".zip");$("dlP").hidden=false}catch(e){}})();
-
- (async()=>{haut();
-  if(ses&&ses.uid){try{if(await frais()){const et=await etatCle();ses.cle=manque(et)||"ok";garder(ses);haut()}}catch(e){}}
-  await charger();
-  if(location.hash=="#balizo")scrollTo({top:scrollY+$("balizo").getBoundingClientRect().top-70,behavior:"instant"})})()})();
+ // ===== Petites choses =====
+ addEventListener("scroll",function(){$("hd").classList.toggle("bas",scrollY>10)},{passive:true});
+ var blocs=document.querySelectorAll(".monte");
+ if("IntersectionObserver" in window&&!RM){
+  var obs=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("vu");obs.unobserve(x.target)}})},{threshold:.15});
+  for(var j=0;j<blocs.length;j++)obs.observe(blocs[j]);
+ }else for(var j=0;j<blocs.length;j++)blocs[j].classList.add("vu");
+})();
 </script>
 </body>
 </html>
