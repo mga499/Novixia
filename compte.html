@@ -1250,9 +1250,12 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  $("accCpt").addEventListener("click",()=>{fermer();if(PC){ouvrirCompte();scrollTo({top:0})}else passer("compte.html")});
  $("cptHorsGo").addEventListener("click",e=>{e.stopPropagation();scrollTo({top:0});ouvrirConnexion()});
  // Sur compte.html : le compte s'affiche dès qu'on est connecté, et le bloc « Se connecter » sinon
- let pagePour=null;
+ let pagePour=null,vuHors=false;
  function pageCompte(on){if(!PC)return;document.body.classList.toggle("hors",!on);
-  if(!on){pagePour=null;return}
+  if(!on){pagePour=null;vuHors=true;return}
+  // On vient de se connecter ici en arrivant d'une autre page du site (accueil Novixia, page légale) : on y retourne
+  if(vuHors){vuHors=false;let r=null;try{r=sessionStorage.getItem("nvx-retour");sessionStorage.removeItem("nvx-retour")}catch(e){}
+   if(r=="index.html"||r=="legal.html"){pagePour=ses.uid;passer(r);return}}
   if(pagePour!==ses.uid){pagePour=ses.uid;ouvrirCompte()}
   // Le pseudo arrive parfois juste après la connexion : on le met dans la case si elle est encore vide
   else if(!$("cpPs").value&&ses.pseudo&&document.activeElement!=$("cpPs"))$("cpPs").value=ses.pseudo}
