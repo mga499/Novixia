@@ -1255,7 +1255,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   if(!on){pagePour=null;vuHors=true;return}
   // On vient de se connecter ici en arrivant d'une autre page du site (accueil Novixia, page légale) : on y retourne
   if(vuHors){vuHors=false;let r=null;try{r=sessionStorage.getItem("nvx-retour");sessionStorage.removeItem("nvx-retour")}catch(e){}
-   if(r=="index.html"||r=="legal.html"){pagePour=ses.uid;passer(r);return}}
+   if(r=="index.html"||r=="legal.html"||r=="authenticator.html"){pagePour=ses.uid;passer(r);return}}
   if(pagePour!==ses.uid){pagePour=ses.uid;ouvrirCompte()}
   // Le pseudo arrive parfois juste après la connexion : on le met dans la case si elle est encore vide
   else if(!$("cpPs").value&&ses.pseudo&&document.activeElement!=$("cpPs"))$("cpPs").value=ses.pseudo}
