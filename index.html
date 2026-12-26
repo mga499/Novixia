@@ -62,6 +62,17 @@ header.bas{border-color:var(--line)}
 .lien{font-weight:500;border-bottom:1px solid var(--line);padding-bottom:3px;transition:border-color .2s}
 .lien:hover{border-color:var(--bleu2)}
 
+/* Le bouton du compte Balizo, en haut de chaque page : un petit rond (une personne, ou la première lettre du pseudo) */
+.cpte{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#F4F5F8;text-decoration:none;white-space:nowrap}
+.cpte .av{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #2E3240;font-weight:700;font-size:16px;text-transform:uppercase;transition:border-color .2s,background-color .2s}
+.cpte:hover .av{border-color:#97A2FF}
+.cpte.on .av{background:#5566F7;border-color:#5566F7}
+.cpte .av svg{width:17px;height:17px;stroke:#F4F5F8;fill:none;stroke-width:1.4}
+.cpte .ps{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.cpte .ps{display:none}}
+.droite{display:flex;align-items:center;gap:34px}
+@media(max-width:620px){.droite{gap:18px}}
+
 /* ===== Premier écran : le texte sur un panneau uni, le couloir reste visible à côté ===== */
 .hero{min-height:calc(100vh - 74px);display:flex;align-items:flex-end;padding:40px 0 64px}
 .hero>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:38px 40px 40px;max-width:640px}
@@ -167,9 +178,12 @@ footer p a{margin-left:14px;text-decoration:underline}
 
 <header id="hd"><div class="wrap bar">
  <a class="logo" href="#top">Novixia</a>
- <nav class="nav">
-  <a href="#entreprise">L'entreprise</a><a href="#projets">Projets</a><a href="#contact">Contact</a>
- </nav>
+ <div class="droite">
+  <nav class="nav">
+   <a href="#entreprise">L'entreprise</a><a href="#projets">Projets</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="cpte" id="cpte" href="compte.html">Connexion</a>
+ </div>
 </div></header>
 
 <main>
@@ -347,6 +361,30 @@ footer p a{margin-left:14px;text-decoration:underline}
   var obs=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("vu");obs.unobserve(x.target)}})},{threshold:.15});
   for(var j=0;j<blocs.length;j++)obs.observe(blocs[j]);
  }else for(var j=0;j<blocs.length;j++)blocs[j].classList.add("vu");
+})();
+</script>
+<script>
+// Le compte Balizo, visible sur toutes les pages : la session est gardée par le navigateur (la même que sur la page Balizo).
+// Pour se connecter, on passe par la page du compte, puis on revient ici tout seul.
+(function(){var a=document.getElementById("cpte");if(!a)return;
+ var on=false;
+ function lire(){var s=null;try{s=JSON.parse(localStorage.getItem("balizo-session")||"null")}catch(e){}
+  on=!!(s&&s.uid&&s.cle=="ok");var nom=on?(s.pseudo||"Mon compte"):"";
+  a.textContent="";a.classList.toggle("on",on);
+  var i=document.createElement("span");i.className="av";a.appendChild(i);
+  if(!on){i.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg>';a.title="Connexion";a.setAttribute("aria-label","Connexion au compte Balizo");return}
+  i.textContent=nom.trim().charAt(0)||"B";
+  var n=document.createElement("span");n.className="ps";n.textContent=nom;a.appendChild(n);a.title="Mon compte Balizo";a.setAttribute("aria-label","Mon compte Balizo : "+nom)}
+ lire();addEventListener("storage",lire);addEventListener("pageshow",lire);
+ a.addEventListener("click",function(e){
+  try{if(on)sessionStorage.removeItem("nvx-retour");else sessionStorage.setItem("nvx-retour",location.pathname.split("/").pop()||"index.html");sessionStorage.setItem("nvx-passage","1")}catch(x){}
+  // Petit passage en profondeur avant de changer de page
+  var m=document.querySelector("main");
+  if(!m||e.ctrlKey||e.metaKey||e.shiftKey||e.button||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  e.preventDefault();m.style.transformOrigin="50% "+(scrollY+innerHeight/2-m.offsetTop)+"px";
+  m.style.transition="transform .32s cubic-bezier(.6,0,.9,.5),opacity .3s ease-in";m.style.transform="scale(1.09)";m.style.opacity="0";
+  setTimeout(function(){location.href=a.href},300)});
+ addEventListener("pageshow",function(){var m=document.querySelector("main");if(m){m.style.transition="none";m.style.transform="";m.style.opacity=""}});
 })();
 </script>
 </body>
