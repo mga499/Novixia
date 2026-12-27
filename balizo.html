@@ -458,6 +458,8 @@ footer li a{transition:color .3s}footer li a:hover{color:var(--ink)}
 #cpt .inl input{margin:0}
 .cpconf{margin-top:16px;padding:16px 18px;border:1px solid var(--gold);background:var(--bg2)}
 .cpconf p.cpval{margin-bottom:4px}
+#cpt.garde .sbody>*:not(#cpMere){display:none}
+#cpt.garde #cpMere{margin-top:0}
 .cpconf .inl{margin-top:12px}
 .cpatt{margin-top:6px;color:var(--gold2);font-size:15px}
 .cplx{list-style:none;margin:8px 0 0;padding:0}
@@ -833,6 +835,16 @@ o=vec4(c,1.);}`);
     <button type="button" id="accKPerdu">J'ai perdu ma clé</button>
     <button type="button" id="accKNon">Annuler</button>
    </div>
+   <!-- Balizo 8.2 : si le compte demande l'accord de l'appareil mère ou le code mère à chaque connexion -->
+   <form class="accm bz" id="accMe" hidden novalidate>
+    <small>Compte Balizo</small><b>Accord du compte</b>
+    <p class="accnote">Ce compte demande, à chaque connexion, l'accord de son appareil mère ou son code mère.</p>
+    <label>Code mère (20 caractères)<input id="accMeCode" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+    <p class="accerr" id="accMeErr" role="status" hidden></p>
+    <button class="btn" id="accMeGo">Valider le code</button>
+    <button type="button" id="accMeAsk" hidden>Demander à mon appareil mère</button>
+    <button type="button" id="accMeNon">Annuler</button>
+   </form>
    <div class="accm bz" id="accM" hidden>
     <small>Compte Balizo</small><b id="accNom"></b>
     <button type="button" id="accCpt">Mon compte</button>
@@ -928,6 +940,7 @@ o=vec4(c,1.);}`);
     <div class="q"><button aria-expanded="false">Mon pote n'a pas reçu la notification. Pourquoi ?<i></i></button><div class="a"><div><p>Souvent parce qu'Android endort l'appli pour la batterie, ou que les notifications sont coupées. Va dans Potes, puis Paramètres et Notifications : chaque ligne te dit si le réglage est bon.</p></div></div></div>
     <div class="q"><button aria-expanded="false">C'est vraiment gratuit ?<i></i></button><div class="a"><div><p>Oui, l'appli, l'abonnement Pro et les pièces. Il n'y a pas de publicité et tes données ne sont pas vendues.</p></div></div></div>
     <div class="q"><button aria-expanded="false">À quoi servent les pièces ?<i></i></button><div class="a"><div><p>Tu en gagnes avec les quêtes du jour dans l'appli, et tu peux prendre des packs gratuits sur cette page. Tu les dépenses dans la boutique plus haut : couleurs, fonds, écritures et styles de perso. Ce que tu achètes arrive dans l'appli à sa prochaine ouverture.</p></div></div></div>
+    <div class="q"><button aria-expanded="false">À quoi servent l'appareil mère et le code mère ?<i></i></button><div class="a"><div><p>C'est une protection en plus, à activer dans l'appli (onglet Compte). Tu reçois un code de 20 caractères montré une seule fois, et tu peux faire de ton téléphone l'appareil mère. Ensuite, changer le mot de passe ou l'e-mail et ouvrir la page du compte demandent l'accord de l'un des deux, ici comme dans l'appli. Si tu perds les deux, personne ne peut les remplacer, pas même nous.</p></div></div></div>
     <div class="q"><button aria-expanded="false">Comment supprimer mon compte ?<i></i></button><div class="a"><div><p>Écris-nous depuis l'adresse e-mail de ton compte, avec le formulaire plus bas ou par e-mail. Tout est effacé du serveur.</p></div></div></div>
    </div>
   </section>
@@ -999,7 +1012,16 @@ o=vec4(c,1.);}`);
   </form>
   <h4>Clé de sécurité</h4>
   <p class="cpval" id="cpCle"></p>
+  <p class="cpnote" id="cpCleMere" hidden>Appareil mère et code mère : activés. Changer le mot de passe, l'e-mail ou le pseudo demande leur accord. Ça se règle dans l'appli Balizo (Compte, Sécurité).</p>
   <!-- Chaque changement se confirme : la clé si le compte en a une, sinon le mot de passe actuel. Cette boîte se pose sous le changement en cours. -->
+  <div class="cpconf" id="cpMere" hidden role="group" aria-labelledby="cpMereT">
+   <p class="cpval" id="cpMereT"></p>
+   <form id="cpMereF" novalidate>
+    <label>Code mère (20 caractères)<input id="cpMereCode" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+    <div class="inl"><button class="btn" id="cpMereGo">Valider le code</button><button type="button" class="lk" id="cpMereAsk" hidden>Demander à mon appareil mère</button><button type="button" class="lk" id="cpMereNon">Annuler</button></div>
+   </form>
+   <p class="cpmsg" id="cpMereMsg" role="status"></p>
+  </div>
   <div class="cpconf" id="cpConf" hidden role="group" aria-labelledby="cpConfT">
    <p class="cpval" id="cpConfT"></p>
    <form id="cpConfP" novalidate>
@@ -1138,19 +1160,19 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   try{await appel("POST","/auth/v1/logout?scope="+(partout?"global":"local"),null,false,s.jeton)}catch(e){}}
 
  // ----- Haut de page : les petites fenêtres -----
- const FEN=["accF","accT","accK","accM"];
+ const FEN=["accF","accT","accK","accMe","accM"];
  const fermer=()=>{FEN.forEach(f=>$(f).hidden=true);$("accIn").setAttribute("aria-expanded",false);$("accOn").setAttribute("aria-expanded",false)};
  const montrerFen=f=>{fermer();$(f).hidden=false;(f=="accM"?$("accOn"):$("accIn")).setAttribute("aria-expanded",true)};
  function haut(){const on=connecte();$("accIn").hidden=on;$("accOn").hidden=!on;if(!on)$("accM").hidden=true;
   const nom=on?ses.pseudo||"Mon compte":"";$("accPs").textContent=$("accNom").textContent=nom;$("accAv").textContent=nom.trim()[0]||"B";
   $("pkQui").innerHTML=on?"Connecté : <b>"+esc(nom)+"</b>":"";if(!on&&$("cpt").classList.contains("open"))closeAll();pageCompte(on)}
  const dire=(id,t)=>{$(id).textContent=t||"";$(id).hidden=!t};
- function ouvrirConnexion(msg){if(ses&&ses.cle=="code")return ouvrirCode(msg);if(ses&&ses.cle=="attente")return ouvrirCle(msg);
+ function ouvrirConnexion(msg){if(ses&&ses.cle=="code")return ouvrirCode(msg);if(ses&&ses.cle=="attente")return ouvrirCle(msg);if(ses&&ses.cle=="mere")return ouvrirMere(msg);
   montrerFen("accF");dire("accErr",msg);setTimeout(()=>$("accE").focus({preventScroll:true}),30)}
  function ouvrirCle(msg){montrerFen("accK");$("accKAutre").hidden=!(ses&&ses.unDes);$("accKSec").hidden=true;dire("accKErr",msg);$("accKGo").disabled=false;$("accKGo").textContent="Toucher ma clé"}
  function ouvrirCode(msg){montrerFen("accT");$("accTAutre").hidden=!(ses&&ses.unDes);dire("accTErr",msg);secoursT=false;$("accTCode").value="";$("accTCode").maxLength=6;$("accTCode").setAttribute("inputmode","numeric");
   $("accTCode").previousSibling.textContent="Code à 6 chiffres";$("accTGo").disabled=false;$("accTGo").textContent="Valider";setTimeout(()=>$("accTCode").focus({preventScroll:true}),30)}
- $("accIn").addEventListener("click",e=>{e.stopPropagation();($("accF").hidden&&$("accK").hidden&&$("accT").hidden)?ouvrirConnexion():fermer()});
+ $("accIn").addEventListener("click",e=>{e.stopPropagation();($("accF").hidden&&$("accK").hidden&&$("accT").hidden&&$("accMe").hidden)?ouvrirConnexion():fermer()});
  $("accOn").addEventListener("click",e=>{e.stopPropagation();$("accM").hidden?montrerFen("accM"):fermer()});
  $("accPk").addEventListener("click",fermer);
  document.addEventListener("click",e=>{if(!e.target.closest("#acc"))fermer()});
@@ -1161,11 +1183,12 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  // Balizo 7.2 : « les_deux » faux = un des deux suffit ; « cle_dabord » = la clé est demandée en premier.
  const manque=et=>{if(ses)ses.unDes=!!(et.les_deux===false&&et.cle&&et.totp);if(et.ok)return "";
   const code=et.totp&&et.totp_ok===false,cle=et.cle&&!("cle_ok" in et?et.cle_ok:et.ok);
-  return code&&cle?(et.cle_dabord?"attente":"code"):code?"code":cle?"attente":""};
+  // Balizo 8.2 : l'accord de l'appareil mère ou le code mère vient en dernier, après le code et la clé.
+  return code&&cle?(et.cle_dabord?"attente":"code"):code?"code":cle?"attente":et.mere&&et.mere_ok===false?"mere":""};
  $("accKAutre").addEventListener("click",()=>{if(!ses)return;ses.cle="code";garder(ses);ouvrirCode()});
  $("accTAutre").addEventListener("click",()=>{if(!ses)return;ses.cle="attente";garder(ses);ouvrirCle()});
  async function suiteConnexion(){const et=await etatCle(),m=manque(et);
-  if(m){ses.cle=m;garder(ses);haut();m=="code"?ouvrirCode():ouvrirCle();return false}
+  if(m){ses.cle=m;garder(ses);haut();m=="code"?ouvrirCode():m=="mere"?ouvrirMere():ouvrirCle();return false}
   ses.cle="ok";garder(ses);haut();fermer();await charger();return true}
  $("accF").addEventListener("submit",async e=>{e.preventDefault();const email=$("accE").value.trim(),mdp=$("accP").value,b=$("accGo");
   if(!email||!mdp)return dire("accErr","Écris ton e-mail et ton mot de passe.");
@@ -1216,6 +1239,60 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   catch(x){dire("accKErr","Pas de réponse du serveur. Réessaie.")}});
  $("accKNon").addEventListener("click",()=>{fermer();sortir(false)});
 
+ // ----- Balizo 8.2 : l'appareil mère et le code mère -----
+ // Le site ne peut pas être l'appareil mère : il demande le code mère, ou l'accord du téléphone mère (un nombre à comparer).
+ // Un serveur sans cette protection (fonction absente) = compte normal.
+ async function etatMere(){const r=await appel("POST","/rest/v1/rpc/sos_mere_etat",{},true);
+  if(r.ok&&r.json)return r.json;if(r.code==404)return{actif:false,ok:true,frais:true};throw new Error("mere "+r.code)}
+ let mereFin=null,mereTour=0,mereActif=false;
+ const finMere=v=>{mereTour++;const f=mereFin;mereFin=null;if(f)f(v)};
+ const expire=()=>{finMere(false);garder(null);closeAll();haut();ouvrirConnexion("Ta connexion a expiré. Remets ton mot de passe.")};
+ function brancherMere(form,p,dit){const champ=$(p+"Code"),go=$(p+"Go"),ask=$(p+"Ask");
+  form.addEventListener("submit",async e=>{e.preventDefault();const c=champ.value.replace(/[^0-9a-z]/gi,"");
+   if(c.length!=20)return dit("Le code mère fait 20 caractères, en 4 groupes de 5.");
+   if(go.disabled)return;go.disabled=true;dit("");
+   try{if(!await frais()){go.disabled=false;if(ses)throw 0;return expire()}
+    const r=await appel("POST","/rest/v1/rpc/sos_mere_accord_code",{p_code:c},true);
+    if(r.ok&&r.json=="ok"){champ.value="";go.disabled=false;return finMere(true)}
+    dit(r.json=="attente"?"Trop d'erreurs. Attends une heure avant de réessayer.":"Ce code n'est pas bon. Regarde ton papier et recopie-le lettre par lettre.")}
+   catch(x){dit("Pas de réponse du serveur. Réessaie.")}
+   go.disabled=false});
+  ask.addEventListener("click",async()=>{ask.disabled=true;dit("");const tour=++mereTour;
+   try{if(!await frais()){ask.disabled=false;if(ses)throw 0;return expire()}
+    const d=await appel("POST","/rest/v1/rpc/sos_mere_demander",{},true);
+    if(!d.ok||!d.json||!d.json.id){dit("Demande impossible pour l'instant. Sers-toi de ton code mère.");ask.disabled=false;return}
+    dit("Ouvre Balizo sur ton appareil mère. Accepte seulement s'il affiche le nombre "+d.json.nombre+".",true);
+    for(;;){await new Promise(r=>setTimeout(r,2500));if(tour!=mereTour){ask.disabled=false;return}
+     const s=await appel("POST","/rest/v1/rpc/sos_mere_demande_etat",{p_id:d.json.id},true);
+     if(tour!=mereTour){ask.disabled=false;return}
+     if(s.json=="oui"){ask.disabled=false;return finMere(true)}
+     if(s.json=="non"){dit("Ton appareil mère a refusé.");break}
+     if(s.json=="perime"){dit("Pas de réponse à temps. Tu peux redemander.");break}}}
+   catch(x){dit("Pas de réponse du serveur. Réessaie.")}
+   ask.disabled=false})}
+ brancherMere($("accMe"),"accMe",t=>dire("accMeErr",t));
+ brancherMere($("cpMereF"),"cpMere",(t,bon)=>msg("cpMereMsg",t,bon));
+ // À la connexion, après le mot de passe (et le code ou la clé s'il y en a).
+ function ouvrirMere(texte){if(mereFin)finMere(false);montrerFen("accMe");dire("accMeErr",texte);$("accMeCode").value="";$("accMeAsk").hidden=true;
+  etatMere().then(e=>{$("accMeAsk").hidden=!e.appareil}).catch(()=>{});
+  mereFin=v=>{if(v)suiteConnexion().catch(()=>dire("accMeErr","Pas de réponse du serveur. Réessaie."))};
+  setTimeout(()=>$("accMeCode").focus({preventScroll:true}),30)}
+ $("accMeNon").addEventListener("click",()=>{finMere(false);fermer();sortir(false)});
+ // Dans la page du compte. « garde » : toute la page reste cachée tant que l'accord n'est pas donné.
+ // Rend vrai tout de suite si le compte n'a pas cette protection, ou si un accord a été donné il y a moins de 10 minutes.
+ async function accordMere(quoi,ancre,garde,et){
+  if(!et){try{et=await etatMere()}catch(e){return true}}
+  mereActif=!!et.actif;if(!et.actif||et.frais)return true;
+  if(mereFin)finMere(false);
+  const c=$("cpMere");
+  $("cpMereT").textContent="Pour "+quoi+", ton compte demande l'accord de ton appareil mère ou ton code mère.";
+  $("cpMereAsk").hidden=!et.appareil;$("cpMereNon").hidden=!!(garde&&PC);$("cpMereCode").value="";msg("cpMereMsg","");
+  if(garde){$("cpt").classList.add("garde");$("cpt").querySelector(".sbody").prepend(c)}else ancre.after(c);
+  c.hidden=false;c.scrollIntoView({block:"nearest",behavior:"smooth"});
+  setTimeout(()=>$("cpMereCode").focus({preventScroll:true}),40);
+  return new Promise(ok=>{mereFin=v=>{c.hidden=true;$("cpt").classList.remove("garde");ok(v)}})}
+ $("cpMereNon").addEventListener("click",()=>finMere(false));
+
  // ----- Le code de l'appli d'authentification (Balizo 6.6) -----
  // Le serveur rend une nouvelle session (même connexion, niveau aal2) : la clé déjà touchée reste valable.
  let secoursT=false;
@@ -1263,7 +1340,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  const msg=(id,t,bon)=>{$(id).textContent=t||"";$(id).className="cpmsg"+(bon?" bon":"")};
  async function ouvrirCompte(){if(!connecte())return;
   $("cpPs").value=ses.pseudo||"";$("cpMail").textContent=ses.email||"…";$("cpCle").textContent="…";$("cpMdp").reset();$("cpEm").reset();
-  aCle=null;if(attenteConf)attenteConf(false);$("cpMailAtt").hidden=true;
+  aCle=null;if(attenteConf)attenteConf(false);if(mereFin)finMere(false);$("cpMailAtt").hidden=true;$("cpCleMere").hidden=true;
   ["cpPsMsg","cpMMsg","cpEMsg","cpToutMsg"].forEach(i=>msg(i,""));$("cpTout").textContent="Se déconnecter partout";$("cpTout").dataset.sur="";
   openL("cpt");
   try{if(!await frais())return;
@@ -1272,7 +1349,10 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
    attente(u.ok&&u.json&&u.json.new_email);
    aCle=!!et.cle;
    const mq=manque(et);
-   if(mq){ses.cle=mq;garder(ses);closeAll();haut();return mq=="code"?ouvrirCode("Ton compte demande le code de ton appli d'authentification."):ouvrirCle("Ton compte demande ta clé.")}
+   if(mq){ses.cle=mq;garder(ses);closeAll();haut();return mq=="code"?ouvrirCode("Ton compte demande le code de ton appli d'authentification."):mq=="mere"?ouvrirMere():ouvrirCle("Ton compte demande ta clé.")}
+   // Balizo 8.2 : compte protégé par un appareil mère ou un code mère = la page reste fermée sans leur accord.
+   if(!await accordMere("ouvrir cette page",null,true)){if(!PC)closeAll();return}
+   if(mereActif)$("cpCleMere").hidden=false;
    const cl=et.cles||[];
    $("cpCle").textContent=!et.cle?"Pas de clé sur ce compte. Tu peux en ajouter une dans l'appli Balizo (Potes, Réglages, Mon compte).":
     (cl.length>1?cl.length+" clés : ":"Active : ")+cl.map(c=>c.nom).join(", ")+". Codes de secours qui restent : "+(et.secours||0)+". Pour ajouter ou enlever une clé, passe par l'appli."}
@@ -1316,6 +1396,9 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
  // Le compte a une clé : on la touche. Sinon : le mot de passe actuel, vérifié par une connexion d'essai refermée tout de suite.
  let aCle=null,attenteConf=null;
  async function confirmer(quoi,ancre){if(attenteConf)attenteConf(false);
+  // Balizo 8.2 : avec un appareil mère ou un code mère, c'est leur accord qui confirme (il vaut 10 minutes).
+  let em=null;try{em=await etatMere()}catch(e){}
+  if(em&&em.actif)return accordMere(quoi,ancre,false,em);
   if(aCle===null){try{aCle=!!(await etatCle()).cle}catch(e){aCle=false}}
   const c=$("cpConf");ancre.after(c);
   $("cpConfT").textContent=(aCle?"Touche ta clé de sécurité pour ":"Écris ton mot de passe actuel pour ")+quoi+".";
@@ -1351,7 +1434,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   try{if(!await frais())throw 0;
    const r=await appel("PUT","/auth/v1/user",{email:n},true),c=r.json&&(r.json.error_code||r.json.code||"");
    if(r.ok){$("cpEm").reset();attente(n);msg("cpEMsg","C'est envoyé. Un lien de confirmation part vers "+n+" (et parfois aussi vers ton adresse actuelle). Ton e-mail change quand tu as cliqué sur le lien. Ensuite, connecte-toi avec la nouvelle adresse, ici et dans l'appli.",true)}
-   else msg("cpEMsg",c=="email_exists"||/already/i.test(JSON.stringify(r.json||""))?"Cette adresse est déjà prise par un autre compte.":c=="email_address_invalid"?"Cette adresse e-mail n'est pas acceptée.":c=="over_email_send_rate_limit"||r.code==429?"Trop d'e-mails envoyés. Attends un peu avant de réessayer.":"Ça n'a pas marché. Réessaie dans un instant.")}
+   else msg("cpEMsg",c=="email_exists"||/already/i.test(JSON.stringify(r.json||""))?"Cette adresse est déjà prise par un autre compte.":c=="email_address_invalid"?"Cette adresse e-mail n'est pas acceptée.":c=="over_email_send_rate_limit"||r.code==429?"Trop d'e-mails envoyés. Attends un peu avant de réessayer.":mereActif&&(/mere|database error/i.test(JSON.stringify(r.json||""))||r.code>=500)?"Ton compte demande d'abord l'accord de ton appareil mère ou ton code mère. Réessaie.":"Ça n'a pas marché. Réessaie dans un instant.")}
   catch(x){msg("cpEMsg","Pas de réponse du serveur. Réessaie.")}
   b.disabled=false;b.textContent="Changer l'e-mail"});
 
@@ -1365,7 +1448,7 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   try{if(!await frais())throw 0;
    const r=await appel("PUT","/auth/v1/user",{password:n1},true),c=r.json&&(r.json.error_code||r.json.code||"");
    if(r.ok){$("cpMdp").reset();msg("cpMMsg","Ton mot de passe est changé. Sers-t'en la prochaine fois que tu te connectes, ici ou dans l'appli.",true)}
-   else msg("cpMMsg",c=="same_password"?"Le nouveau mot de passe est le même que l'ancien.":c=="weak_password"?"Ce mot de passe est trop simple. Prends-en un plus long.":c=="reauthentication_needed"?"Le serveur demande une vérification en plus. Change ton mot de passe depuis l'appli.":"Ça n'a pas marché. Réessaie dans un instant.")}
+   else msg("cpMMsg",c=="same_password"?"Le nouveau mot de passe est le même que l'ancien.":c=="weak_password"?"Ce mot de passe est trop simple. Prends-en un plus long.":c=="reauthentication_needed"?"Le serveur demande une vérification en plus. Change ton mot de passe depuis l'appli.":mereActif&&(/mere|database error/i.test(JSON.stringify(r.json||""))||r.code>=500)?"Ton compte demande d'abord l'accord de ton appareil mère ou ton code mère. Réessaie.":"Ça n'a pas marché. Réessaie dans un instant.")}
   catch(x){msg("cpMMsg","Pas de réponse du serveur. Réessaie.")}
   b.disabled=false;b.textContent="Changer le mot de passe"});
  // Se déconnecter partout : deux clics, pour ne pas le faire par erreur.

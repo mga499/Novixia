@@ -90,6 +90,8 @@ input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bl
    <label>Encore une fois<input id="nM2" type="password" autocomplete="new-password" maxlength="100"></label>
    <label class="voir"><input type="checkbox" id="nVoir">Montrer le mot de passe</label>
    <label id="nCodeL" hidden>Code de ton appli d'authentification (6 chiffres)<input id="nCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+   <label id="nMereL" hidden>Code mère (20 caractères)<input id="nMere" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+   <p class="intro" id="nMereNote" hidden style="margin-top:10px">Ce compte est protégé par un code mère. Sans lui, le mot de passe ne peut pas être changé ici. Si tu as encore ton appareil mère, change le mot de passe depuis l'appli Balizo.</p>
    <p class="msg" id="nMsg" role="status" hidden></p>
    <button class="btn" id="nOk">Changer le mot de passe</button>
   </form>
@@ -124,7 +126,7 @@ input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bl
 
  // Ce que le lien de l'e-mail a mis dans l'adresse. On l'enlève tout de suite de la barre d'adresse.
  const h=new URLSearchParams(location.hash.replace(/^#/,""));
- let jeton=h.get("type")=="recovery"?h.get("access_token"):null,facteur=null;
+ let jeton=h.get("type")=="recovery"?h.get("access_token"):null,facteur=null,mere=false;
  const erreurLien=h.get("error")||h.get("error_code");
  if(location.hash)try{history.replaceState(null,"",location.pathname)}catch(e){}
 
@@ -148,6 +150,8 @@ input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bl
   if(n1.length<6)return dire("nMsg","Le mot de passe doit faire 6 caractères au moins.");
   if(n1!=n2)return dire("nMsg","Les deux mots de passe ne sont pas pareils.");
   if(facteur&&c.length!=6)return dire("nMsg","Écris le code à 6 chiffres de ton appli d'authentification.");
+  const cm=$("nMere").value.replace(/[^0-9a-z]/gi,"");
+  if(mere&&cm.length!=20)return dire("nMsg","Écris ton code mère : 20 caractères, en 4 groupes de 5.");
   dire("nMsg","");b.disabled=true;b.textContent="Un instant…";
   const fin=()=>{b.disabled=false;b.textContent="Changer le mot de passe"};
   try{
@@ -159,6 +163,10 @@ input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bl
     if(!v.ok||!v.json||!v.json.access_token){$("nCode").value="";
      dire("nMsg",v.code==429||/rate_limit/.test(code(v))?"Trop d'essais. Attends une minute.":"Ce code n'est pas bon. Regarde le code qui s'affiche maintenant dans ton appli.");return fin()}
     jeton=v.json.access_token;facteur=null;$("nCodeL").hidden=true}
+   // Balizo 8.2 : compte protégé par un code mère. Le serveur refuse de changer le mot de passe sans lui.
+   if(mere){const a=await appel("POST","/rest/v1/rpc/sos_mere_accord_code",{p_code:cm},jeton);
+    if(a.code==401){jeton=null;demander(PERIME);return fin()}
+    if(!a.ok||a.json!="ok"){dire("nMsg",a.json=="attente"?"Trop d'erreurs sur le code mère. Attends une heure avant de réessayer.":a.json=="faux"?"Ce code mère n'est pas bon. Regarde ton papier et recopie-le lettre par lettre.":"Le code mère n'a pas pu être vérifié. Réessaie plus tard.");return fin()}}
    const r=await appel("PUT","/auth/v1/user",{password:n1},jeton);
    if(r.ok){$("nM1").value=$("nM2").value="";
     try{await appel("POST","/auth/v1/logout?scope=global",null,jeton)}catch(x){}
@@ -170,6 +178,7 @@ input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bl
    else if(m=="weak_password")dire("nMsg","Ce mot de passe est trop simple. Choisis-en un plus long.");
    else if(r.code==401||r.code==403){jeton=null;demander(PERIME)}
    else if(r.code==429)dire("nMsg","Trop d'essais. Attends quelques minutes.");
+   else if(r.code>=500||/mere|database error/i.test(JSON.stringify(r.json||"")))dire("nMsg","Ce compte demande son code mère pour changer le mot de passe. Recharge la page depuis le lien de l'e-mail.");
    else dire("nMsg","Changement impossible pour l'instant. Réessaie plus tard.")}
   catch(x){dire("nMsg","Pas de réponse du serveur. Vérifie ta connexion internet.")}
   fin()});
@@ -179,6 +188,8 @@ input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bl
     if(u.ok&&u.json){$("nAdr").textContent=u.json.email||"";
      const f=(u.json.factors||[]).find(x=>x.factor_type=="totp"&&x.status=="verified");
      if(f){facteur=f.id;$("nCodeL").hidden=false}
+     try{const m=await appel("POST","/rest/v1/rpc/sos_mere_etat",{},jeton);
+      if(m.ok&&m.json&&m.json.actif){mere=true;$("nMereL").hidden=$("nMereNote").hidden=false}}catch(x){}
      voir("pNouveau");$("nM1").focus()}
     else{jeton=null;demander(PERIME)}}
    catch(x){jeton=null;demander("Pas de réponse du serveur. Vérifie ta connexion internet, puis clique encore sur le lien de l'e-mail.")}}
