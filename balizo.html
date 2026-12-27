@@ -1092,7 +1092,16 @@ $("menub").addEventListener("click",()=>document.body.classList.toggle("menu"));
 $("nav").addEventListener("click",e=>{if(e.target.closest("a"))document.body.classList.remove("menu")});
 
 // ===== Petit message en bas de l'écran =====
-function say(t){$("toastT").textContent=t;const e=$("toast");e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),3200)}
+function say(t,d){$("toastT").textContent=t;const e=$("toast");e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),d||3200)}
+// Retour d'un lien reçu par e-mail (confirmation d'adresse) : on dit si ça a marché, puis on enlève le jeton de l'adresse
+(function(){const h=location.hash.slice(1);if(!/(^|&)(access_token|error|error_code|message)=/.test(h))return;
+ const p=new URLSearchParams(h);let t="";
+ if(p.get("error")||p.get("error_code"))t="Ce lien ne marche plus : il a déjà servi ou il est trop vieux. Demande un nouvel e-mail dans l'appli.";
+ else if(p.get("type")=="signup")t="Ton adresse est confirmée. Tu peux te connecter dans l'appli Balizo.";
+ else if(p.get("type")=="email_change")t="Ta nouvelle adresse est confirmée.";
+ else if(p.get("message"))t="C'est noté. Ouvre aussi le lien envoyé à ton autre adresse pour finir.";
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ if(t)setTimeout(()=>say(t,10000),700)})();
 
 // ===== Questions : ouvrir / fermer en douceur =====
 $("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=b.parentNode,o=!q.classList.contains("open");
