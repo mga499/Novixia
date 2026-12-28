@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://hpebvqylxynjovzzaxke.supabase.co; connect-src 'self' https://hpebvqylxynjovzzaxke.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://hpebvqylxynjovzzaxke.supabase.co; connect-src 'self' https://hpebvqylxynjovzzaxke.supabase.co https://api.pwnedpasswords.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <script>if(top!==self){try{top.location=self.location}catch(e){document.documentElement.style.display="none"}}</script>
 <title>Mon compte Balizo · Novixia</title>
 <meta name="robots" content="noindex">
@@ -1291,6 +1291,10 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   mereFin=v=>{if(v)suiteConnexion().catch(()=>dire("accMeErr","Pas de réponse du serveur. Réessaie."))};
   setTimeout(()=>$("accMeCode").focus({preventScroll:true}),30)}
  $("accMeNon").addEventListener("click",()=>{finMere(false);fermer();sortir(false)});
+ // Balizo 8.3 : on quitte la page → l'accord tout frais est rendu tout de suite (au lieu de durer 10 minutes).
+ addEventListener("pagehide",()=>{if(!mereActif||!ses||!ses.jeton)return;
+  try{fetch(SERVEUR+"/rest/v1/rpc/sos_mere_refermer",{method:"POST",keepalive:true,headers:{apikey:CLE,"Content-Type":"application/json",Authorization:"Bearer "+ses.jeton},body:"{}"}).catch(()=>{})}catch(e){}});
+ addEventListener("pageshow",e=>{if(e.persisted&&mereActif)location.reload()});
  // Dans la page du compte. « garde » : toute la page reste cachée tant que l'accord n'est pas donné.
  // Rend vrai tout de suite si le compte n'a pas cette protection, ou si un accord a été donné il y a moins de 10 minutes.
  async function accordMere(quoi,ancre,garde,et){
@@ -1451,12 +1455,16 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   catch(x){msg("cpEMsg","Pas de réponse du serveur. Réessaie.")}
   b.disabled=false;b.textContent="Changer l'e-mail"});
 
+ // Balizo 8.3 : un mot de passe déjà volé sur un autre site est refusé (liste Have I Been Pwned). Le mot de passe ne part pas :
+ // seuls les 5 premiers caractères de son empreinte sont envoyés. Pas de réponse du service = on laisse passer.
+ const VOLE="Ce mot de passe est dans une liste de mots de passe volés sur d'autres sites. Choisis-en un autre.";
+ async function vole(m){try{const d=new Uint8Array(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(m))),h=Array.from(d,x=>x.toString(16).padStart(2,"0")).join("").toUpperCase(),r=await fetch("https://api.pwnedpasswords.com/range/"+h.slice(0,5));if(!r.ok)return false;const f=h.slice(5);return(await r.text()).split("\n").some(l=>{const q=l.trim().split(":");return q[0]==f&&+q[1]>0})}catch(e){return false}}
  // Mot de passe : le nouveau deux fois, puis la confirmation (clé ou mot de passe actuel).
  $("cpMdp").addEventListener("submit",async e=>{e.preventDefault();const n1=$("cpM1").value,n2=$("cpM2").value,b=$("cpMOk");
   if(!n1)return msg("cpMMsg","Écris ton nouveau mot de passe deux fois.");
   if(n1.length<6)return msg("cpMMsg","Le nouveau mot de passe doit faire 6 caractères au moins.");
   if(n1!=n2)return msg("cpMMsg","Les deux nouveaux mots de passe ne sont pas pareils.");
-  msg("cpMMsg","");if(!await confirmer("changer ton mot de passe",$("cpMMsg")))return;
+  msg("cpMMsg","");if(await vole(n1))return msg("cpMMsg",VOLE);if(!await confirmer("changer ton mot de passe",$("cpMMsg")))return;
   b.disabled=true;b.textContent="Un instant…";
   try{if(!await frais())throw 0;
    const r=await appel("PUT","/auth/v1/user",{password:n1},true),c=r.json&&(r.json.error_code||r.json.code||"");

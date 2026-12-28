@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://hpebvqylxynjovzzaxke.supabase.co; connect-src 'self' https://hpebvqylxynjovzzaxke.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://hpebvqylxynjovzzaxke.supabase.co; connect-src 'self' https://hpebvqylxynjovzzaxke.supabase.co https://api.pwnedpasswords.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <script>if(top!==self){try{top.location=self.location}catch(e){document.documentElement.style.display="none"}}</script>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -146,6 +146,10 @@ input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bl
   b.disabled=false;b.textContent="Envoyer le lien"});
  $("pAutre").addEventListener("click",()=>{$("dEmail").value="";demander();$("dEmail").focus()});
 
+ // Balizo 8.3 : un mot de passe déjà volé sur un autre site est refusé (liste Have I Been Pwned). Le mot de passe ne part pas :
+ // seuls les 5 premiers caractères de son empreinte sont envoyés. Pas de réponse du service = on laisse passer.
+ const VOLE="Ce mot de passe est dans une liste de mots de passe volés sur d'autres sites. Choisis-en un autre.";
+ async function vole(m){try{const d=new Uint8Array(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(m))),h=Array.from(d,x=>x.toString(16).padStart(2,"0")).join("").toUpperCase(),r=await fetch("https://api.pwnedpasswords.com/range/"+h.slice(0,5));if(!r.ok)return false;const f=h.slice(5);return(await r.text()).split("\n").some(l=>{const q=l.trim().split(":");return q[0]==f&&+q[1]>0})}catch(e){return false}}
  $("nVoir").addEventListener("change",e=>{$("nM1").type=$("nM2").type=e.target.checked?"text":"password"});
  $("nForm").addEventListener("submit",async e=>{e.preventDefault();const n1=$("nM1").value,n2=$("nM2").value,c=$("nCode").value.replace(/\D/g,""),b=$("nOk");
   if(!n1)return dire("nMsg","Écris ton nouveau mot de passe deux fois.");
@@ -157,6 +161,7 @@ input:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bl
   dire("nMsg","");b.disabled=true;b.textContent="Un instant…";
   const fin=()=>{b.disabled=false;b.textContent="Changer le mot de passe"};
   try{
+   if(await vole(n1)){dire("nMsg",VOLE);return fin()}
    // Compte protégé par une appli d'authentification : le serveur veut le code avant de changer le mot de passe.
    if(facteur){const ch=await appel("POST","/auth/v1/factors/"+facteur+"/challenge",{},jeton);
     if(ch.code==401||ch.code==403){jeton=null;demander(PERIME);return fin()}
