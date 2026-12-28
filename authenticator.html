@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon Authenticator, tes codes de connexion · Novixia</title>
-<meta name="description" content="Mon Authenticator est une appli gratuite de Novixia pour Android. Elle donne les codes à 6 chiffres de la double vérification. Tes comptes restent chiffrés sur ton appareil.">
+<title>Clavo, tes codes de connexion · Novixia</title>
+<meta name="description" content="Clavo est une appli gratuite de Novixia pour Android. Elle donne les codes à 6 chiffres de la double vérification. Tes comptes restent chiffrés sur ton appareil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
@@ -164,13 +164,13 @@ main{animation:arrive .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 40v
   <div class="hero">
    <div>
     <div class="tetelogo"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#111111"/><path fill="#D4AF37" d="M54,22 L80,32 L80,52 C80,70 68,82 54,88 C40,82 28,70 28,52 L28,32 Z"/><path fill="#111111" d="M54,30 L72,37 L72,52 C72,65 64,74 54,79 C44,74 36,65 36,52 L36,37 Z"/><path fill="#D4AF37" fill-rule="evenodd" d="M48,50 h12 v14 h-12z M50,50 v-4 a4,4 0 0,1 8,0 v4 h-2.5 v-4 a1.5,1.5 0 0,0 -3,0 v4z"/></svg><span class="lab">Un projet Novixia · Android</span></div>
-    <h1>Mon Authenticator.<br>Tes codes à <em>6 chiffres</em>.</h1>
+    <h1>Clavo.<br>Tes codes à <em>6 chiffres</em>.</h1>
     <p>Une appli gratuite qui donne les codes de la double vérification pour tes comptes. Tout reste chiffré sur ton appareil, sans compte à créer.</p>
     <div class="cta"><a href="#telecharger" class="btn">Télécharger</a><a href="#sert" class="lien">À quoi ça sert</a></div>
    </div>
    <div class="scene" aria-hidden="true">
     <div class="tel">
-     <div class="haut"><span>Mon Authenticator</span><small>3 comptes</small></div>
+     <div class="haut"><span>Clavo</span><small>3 comptes</small></div>
      <div id="demo"></div>
      <p class="note">Exemple. Ce ne sont pas de vrais codes.</p>
     </div>
@@ -182,7 +182,7 @@ main{animation:arrive .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 40v
    <div class="deux">
     <div class="monte">
      <p>Beaucoup de sites proposent la double vérification : après ton mot de passe, ils demandent un code à 6 chiffres qui change toutes les 30 secondes.</p>
-     <p>Mon Authenticator fabrique ces codes sur ton téléphone. Quelqu'un qui connaît ton mot de passe ne peut pas entrer sans le code du moment.</p>
+     <p>Clavo fabrique ces codes sur ton téléphone. Quelqu'un qui connaît ton mot de passe ne peut pas entrer sans le code du moment.</p>
      <p>Elle marche avec les sites qui montrent un QR code pour une « appli d'authentification ». Le compte Balizo en fait partie.</p>
     </div>
     <ol class="etapes monte">
@@ -244,7 +244,7 @@ main{animation:arrive .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 40v
 <footer><div class="wrap">
  <div class="pied">
   <div><a class="logo" href="index.html" style="color:var(--ink)">Novixia</a><p style="margin-top:12px">Entreprise de création informatique.<br>Grône, Valais, Suisse.</p></div>
-  <div><h4>Projets</h4><ul><li><a href="index.html#projets">Tous les projets</a></li><li><a href="balizo.html">Balizo</a></li><li><a href="#top">Mon Authenticator</a></li></ul></div>
+  <div><h4>Projets</h4><ul><li><a href="index.html#projets">Tous les projets</a></li><li><a href="balizo.html">Balizo</a></li><li><a href="#top">Clavo</a></li></ul></div>
   <div><h4>Légal</h4><ul><li><a href="legal.html#conditions-site">Conditions du site</a></li><li><a href="legal.html#mentions">Mentions légales</a></li><li><a href="mailto:contact@novixia.ch">contact@novixia.ch</a></li></ul></div>
  </div>
  <p>© 2026 Novixia. Tous droits réservés.</p>
@@ -272,7 +272,7 @@ main{animation:arrive .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 40v
  (async function(){var casier="https://mrfdvhlhaiaadotdxvys.supabase.co/storage/v1/object/public/appli/";
   try{var r=await fetch(casier+"version.json?t="+Date.now());if(!r.ok)throw 0;var v=await r.json();if(!v.fichier)throw 0;
    $("dlAv").textContent="Version "+v.nom+(v.taille?" · "+(v.taille/1048576).toFixed(1).replace(".",",")+" Mo":"");
-   var b=$("dlAb");b.href=casier+encodeURIComponent(v.fichier)+"?download="+encodeURIComponent("Mon-Authenticator-"+v.nom+".apk");b.hidden=false}
+   var b=$("dlAb");b.href=casier+encodeURIComponent(v.fichier)+"?download="+encodeURIComponent("Clavo-"+v.nom+".apk");b.hidden=false}
   catch(e){$("dlAv").textContent="Le téléchargement ne marche pas pour l'instant. Réessaie plus tard."}})();
 
  addEventListener("scroll",function(){$("hd").classList.toggle("bas",scrollY>10)},{passive:true});
