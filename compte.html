@@ -1623,5 +1623,35 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   const but={"#balizo":"balizo","#bqBalizo":"bqBalizo"}[location.hash];
   if(but){const aller=()=>scrollTo({top:scrollY+$(but).getBoundingClientRect().top-90,behavior:"instant"});aller();setTimeout(aller,600)}})()})();
 </script>
+<!-- Nouvel An : du 1er au 10 janvier, un mot « Bonne année » en haut de la page et des confettis pendant 7 secondes. -->
+<style>
+#nouvelAn{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;background:var(--bg2);padding:14px 18px;margin:0 0 28px;color:var(--mut);font-size:15px;line-height:1.5}
+#nouvelAn b{display:block;color:var(--ink);font-size:19px;font-weight:600;margin-bottom:2px}
+#confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style>
+<script>
+(()=>{const j=new Date();
+ if(j.getMonth()!==0||j.getDate()>10||document.body.classList.contains("pagecompte"))return;
+ const h=document.querySelector(".hero");if(!h)return;
+ const m=document.createElement("div");m.id="nouvelAn";
+ const t=document.createElement("b");t.textContent="Bonne année "+j.getFullYear();
+ m.append(t,"Balizo te souhaite une belle année, à toi et à tes potes. Merci d'être là.");
+ h.parentNode.insertBefore(m,h);
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("canvas");c.id="confettis";c.setAttribute("aria-hidden","true");document.body.append(c);
+ const x=c.getContext("2d"),coul=["#5566F7","#E0B43C","#E0567A","#37B37E","#4FB3E8","#F4F5F8"];
+ let L,H;const taille=()=>{const r=Math.min(devicePixelRatio||1,1.5);L=innerWidth;H=innerHeight;c.width=L*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)};
+ taille();addEventListener("resize",taille);
+ const neuf=d=>({x:Math.random()*L,y:d?-Math.random()*H*.7:-12,v:90+Math.random()*120,a:Math.random()*6.28,va:(Math.random()-.5)*7,
+  t:5+Math.random()*5,b:Math.random()*6.28,c:coul[Math.floor(Math.random()*coul.length)]});
+ let p=Array.from({length:L<700?50:90},()=>neuf(true)),debut=0,avant=0;
+ const tour=la=>{if(!debut)debut=avant=la;const pas=Math.min(.05,(la-avant)/1000);avant=la;
+  const encore=la-debut<7000;x.clearRect(0,0,L,H);
+  p=p.filter(k=>{k.y+=k.v*pas;k.a+=k.va*pas;k.b+=2.2*pas;
+   if(k.y>H+12){if(!encore)return false;Object.assign(k,neuf(false))}
+   x.save();x.translate(k.x+Math.sin(k.b)*12,k.y);x.rotate(k.a);x.fillStyle=k.c;x.fillRect(-k.t/2,-k.t/4,k.t,k.t/2);x.restore();return true});
+  if(p.length)requestAnimationFrame(tour);else c.remove()};
+ requestAnimationFrame(tour)})();
+</script>
 </body>
 </html>
